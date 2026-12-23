@@ -82,3 +82,15 @@ export const ShrinkIcon = icon(
   "ShrinkIcon",
   <path d="M13.25 6.5H9.5V2.75M9.5 6.5l4-4M2.75 9.5H6.5v3.75M6.5 9.5l-4 4" />,
 );
+export const CloudUploadIcon = icon(
+  "CloudUploadIcon",
+  <path d="M5 11.75h-.75a2.75 2.75 0 0 1-.4-5.47 4.25 4.25 0 0 1 8.3 0 2.75 2.75 0 0 1-.4 5.47H11M8 14V8M6 9.75 8 7.75l2 2" />,
+);
+export const RetryIcon = icon(
+  "RetryIcon",
+  <path d="M13 8a5 5 0 1 1-1.5-3.57L13 5.75M13 2.75v3h-3" />,
+);
+export const TrashIcon = icon(
+  "TrashIcon",
+  <path d="M2.75 4.25h10.5M6 4.25v-1.5h4v1.5M4 4.25l.5 9h7l.5-9M6.75 7v3.5M9.25 7v3.5" />,
+);

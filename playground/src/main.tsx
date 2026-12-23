@@ -9,7 +9,7 @@ import "./component-styles.ts";
 import {Moon, Sun} from "@gravity-ui/icons";
 import {Button, I18nProvider} from "@heroui/react";
 import {AppLayout, ItemCard, Navbar, Sidebar} from "@tazkarti-tech/ui";
-import {StrictMode, useEffect, useRef, useState, useSyncExternalStore} from "react";
+import {StrictMode, Suspense, use, useEffect, useRef, useState, useSyncExternalStore} from "react";
 import {createRoot} from "react-dom/client";
 
 import {PAGES, SECTIONS} from "./pages.ts";
@@ -87,6 +87,28 @@ function Example({demo, frameQuery, pageId}: ExampleProps) {
         </Lazily>
       )}
     </section>
+  );
+}
+
+const Examples = ({frameQuery, page}: {frameQuery: string; page: Page}) =>
+  use(page.load()).demos.map((demo) => (
+    <Example key={demo.id} demo={demo} frameQuery={frameQuery} pageId={page.id} />
+  ));
+
+function SingleDemo({demoId, page}: {demoId: string; page: Page}) {
+  const demo = use(page.load()).demos.find(({id}) => id === demoId);
+
+  if (!demo) return <p className="p-8">This example does not exist.</p>;
+
+  return (
+    <main
+      className={
+        demo.isFullPage ? "" : "flex min-h-dvh items-center justify-center bg-background p-8"
+      }
+      data-demo={demo.id}
+    >
+      <demo.component />
+    </main>
   );
 }
 
@@ -206,14 +228,9 @@ function Site({dir, onDirChange, onThemeChange, page, theme}: SiteProps) {
               <h1 className="text-2xl font-semibold tracking-tight">{page.title}</h1>
               <p className="text-muted">{page.description}</p>
             </header>
-            {page.demos.map((demo) => (
-              <Example
-                key={`${page.id}/${demo.id}`}
-                demo={demo}
-                frameQuery={`theme=${theme}&dir=${dir}`}
-                pageId={page.id}
-              />
-            ))}
+            <Suspense key={page.id}>
+              <Examples frameQuery={`theme=${theme}&dir=${dir}`} page={page} />
+            </Suspense>
           </>
         ) : (
           <Overview />
@@ -243,25 +260,22 @@ function App() {
   }, [dir, theme]);
 
   const page = PAGES.find(({id}) => id === pageId);
-  const demo = page?.demos.find(({id}) => id === demoId);
 
   return (
     <I18nProvider locale={dir === "rtl" ? "ar-EG" : "en-US"}>
-      {demo ? (
-        <main
-          className={
-            demo.isFullPage ? "" : "flex min-h-dvh items-center justify-center bg-background p-8"
-          }
-          data-demo={demo.id}
-        >
-          <demo.component />
-        </main>
+      {page && demoId ? (
+        <Suspense>
+          <SingleDemo demoId={demoId} page={page} />
+        </Suspense>
       ) : (
         <Site dir={dir} page={page} theme={theme} onDirChange={setDir} onThemeChange={setTheme} />
       )}
     </I18nProvider>
   );
 }
+
+// A tab from before the last deployment asks for files that no longer exist.
+window.addEventListener("vite:preloadError", () => location.reload());
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

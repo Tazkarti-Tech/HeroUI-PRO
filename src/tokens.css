@@ -5,3 +5,27 @@
      @import "@tazkarti-tech/ui/styles.css";
    Every colour, radius and shadow comes from HeroUI theme variables, so themes and dark mode apply. */
 @layer theme, base, components, utilities;
+
+@layer theme {
+  /* Five shades of the accent, from light to dark. Every pair of neighbours can be told apart, and
+     all of them stand out from the surface. Set your own values to use other hues. */
+  :root,
+  .light,
+  .default,
+  [data-theme] {
+    --chart-1: oklch(from var(--accent) 0.77 c h);
+    --chart-2: oklch(from var(--accent) 0.69 c h);
+    --chart-3: oklch(from var(--accent) 0.62 c h);
+    --chart-4: oklch(from var(--accent) 0.47 c h);
+    --chart-5: oklch(from var(--accent) 0.33 c h);
+  }
+
+  .dark,
+  [data-theme="dark"] {
+    --chart-1: oklch(from var(--accent) 0.86 c h);
+    --chart-2: oklch(from var(--accent) 0.76 c h);
+    --chart-3: oklch(from var(--accent) 0.66 c h);
+    --chart-4: oklch(from var(--accent) 0.55 c h);
+    --chart-5: oklch(from var(--accent) 0.45 c h);
+  }
+}

@@ -1,0 +1,50 @@
+@layer components {
+  .chart-base {
+    position: relative;
+    min-width: 0;
+    color: var(--foreground);
+  }
+
+  /* Text anchors swap sides in right-to-left pages, which would move the labels into the plot. */
+  .chart-base .recharts-surface {
+    border-radius: calc(var(--radius) * 0.5);
+    direction: ltr;
+    outline: none;
+  }
+
+  .chart-base .recharts-surface:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .chart-base .recharts-layer,
+  .chart-base .recharts-sector {
+    outline: none;
+  }
+
+  /* `:not([fill])` leaves alone what a `tick` or `label` prop sets. */
+  .chart-base .recharts-text:not([fill]) {
+    fill: var(--foreground);
+  }
+
+  .chart-base :is(.recharts-cartesian-axis-tick-value, .recharts-polar-angle-axis-tick-value, .recharts-polar-radius-axis-tick-value):not([fill]) {
+    fill: var(--muted);
+  }
+
+  .chart-base :is(.recharts-cartesian-axis-tick-value, .recharts-polar-radius-axis-tick-value):not([font-size]) {
+    font-size: 10px;
+  }
+
+  .chart-base :is(.recharts-polar-angle-axis-tick-value, .recharts-pie-label-text):not([font-size]) {
+    font-size: 11px;
+  }
+
+  .chart-base .recharts-pie-label-line {
+    stroke: var(--muted);
+    stroke-opacity: 0.3;
+  }
+
+  .chart-base .recharts-tooltip-wrapper {
+    z-index: 1;
+  }
+}

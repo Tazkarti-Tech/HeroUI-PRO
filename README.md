@@ -1,6 +1,6 @@
 # @tazkarti-tech/ui
 
-Application components for [HeroUI v3](https://heroui.com): agenda, data grid, map, sidebar, app layout and more. They are built on the free `@heroui/react` and React Aria, and take every color, radius and shadow from your HeroUI theme.
+Application components for [HeroUI v3](https://heroui.com): agenda, data grid, charts, map, sidebar, app layout and more. They are built on the free `@heroui/react` and React Aria, and take every color, radius and shadow from your HeroUI theme.
 
 This is an independent implementation. The component names, props and class names follow the public HeroUI Pro documentation, and no HeroUI Pro source code is included.
 
@@ -30,7 +30,9 @@ Then import components from the root, or from their own entry:
 ```tsx
 import {KPI, Sidebar} from "@tazkarti-tech/ui";
 import {DataGrid} from "@tazkarti-tech/ui/data-grid";
-import {Map} from "@tazkarti-tech/ui/map"; // only from its own entry
+// The map and the charts are only in their own entries, as they need an extra package.
+import {Map} from "@tazkarti-tech/ui/map";
+import {AreaChart} from "@tazkarti-tech/ui/area-chart";
 ```
 
 Compound parts such as `Sidebar.MenuItem` also work in Next.js server components.
@@ -42,11 +44,16 @@ Compound parts such as `Sidebar.MenuItem` also work in Next.js server components
 | `Agenda`, `useAgenda` | Day, week and month calendar. Drag to create, move and resize, keyboard actions, swiping, time zones |
 | `ActionBar` | Floating bar for bulk actions |
 | `DataGrid` | Sorting, selection, pinned and resizable columns, row reordering, tree rows, virtualization, infinite loading |
+| `AreaChart`, `BarChart`, `LineChart`, `ComposedChart` | Charts with axes: stacked, grouped, horizontal, dashed or as a sparkline |
+| `PieChart`, `RadarChart`, `RadialChart` | Round charts: donuts, comparisons, gauges and progress rings |
+| `ChartTooltip` | The tooltip of all charts, also for your own content |
+| `DropZone` | File upload by drag and drop, click or paste, with a list of files and their progress |
 | `FloatingToc` | Table of contents that opens from a set of bars |
 | `HoverCard` | Rich preview on hover and focus |
 | `ItemCard`, `ItemCardGroup` | Settings-style rows, as a list or a grid |
 | `KPI`, `KPIGroup` | Metric cards with a value, trend, chart and progress |
 | `Map` | MapLibre map with markers, popups, controls, routes, arcs, clusters, heatmaps and zones |
+| `Stepper`, `useStepperStep` | Steps in a row or a column, clickable or for display only |
 | `Timeline` | Vertical events with a start or centered axis |
 | `Widget` | Dashboard panel with a header, legend and footer |
 | `AgentProgress` | Live task list of an AI agent run |
@@ -99,6 +106,63 @@ Times are `CalendarDateTime` values from `@internationalized/date`. An all-day e
 />
 ```
 
+### Charts
+
+```bash
+npm install recharts
+```
+
+```tsx
+<AreaChart aria-label="Visits per month" data={visits} height={300}>
+  <AreaChart.Grid />
+  <AreaChart.XAxis dataKey="month" />
+  <AreaChart.YAxis />
+  <AreaChart.Area dataKey="app" name="App" stroke="var(--chart-3)" type="monotone" />
+  <AreaChart.Area dataKey="web" name="Web" stroke="var(--chart-5)" type="monotone" />
+  <AreaChart.Tooltip />
+</AreaChart>
+```
+
+The parts are the [Recharts](https://recharts.github.io/en-US/api/) components with defaults for HeroUI, so all of their props work. Version 3.11 or later is needed.
+
+- **Colors:** `--chart-1` to `--chart-5` are shades of your accent, from light to dark. Change them in CSS, or give a series its own `stroke` or `fill`. Series without a color take the shades in a fixed order.
+- **Tooltip:** pass `content={<AreaChart.TooltipContent valueFormatter={format} indicator="line" />}`, or build your own with the parts of `ChartTooltip`.
+- **Horizontal bars:** set `layout="vertical"`, `dataKey` on the `YAxis`, and add an `XAxis`. Use `<BarChart.XAxis hide />` if you do not want to see it.
+- **Gauges:** `<RadialChart.AngleAxis domain={[0, 100]} />` sets the value of a full ring.
+- **Right-to-left pages:** time still runs from left to right. Set `reversed` on the `XAxis` and `orientation="right"` on the `YAxis` to mirror a chart.
+
+### Drop zone
+
+```tsx
+<DropZone>
+  <DropZone.Area onDrop={async (event) => upload(await getDroppedFiles(event))}>
+    <DropZone.Icon />
+    <DropZone.Label>Drag files here or click to browse</DropZone.Label>
+    <DropZone.Trigger />
+  </DropZone.Area>
+  <DropZone.Input multiple accept="image/*,.pdf" onSelect={(files) => upload([...files])} />
+  <DropZone.FileList>
+    {uploads.map(({id, name, progress, size, status}) => (
+      <DropZone.FileItem key={id} status={status}>
+        <DropZone.FileFormatIcon color="red" format="PDF" />
+        <DropZone.FileInfo>
+          <DropZone.FileName>{name}</DropZone.FileName>
+          <DropZone.FileMeta>{formatFileSize(size)}</DropZone.FileMeta>
+        </DropZone.FileInfo>
+        <DropZone.FileProgress value={progress}>
+          <DropZone.FileProgressTrack>
+            <DropZone.FileProgressFill />
+          </DropZone.FileProgressTrack>
+        </DropZone.FileProgress>
+        <DropZone.FileRemoveTrigger onPress={() => remove(id)} />
+      </DropZone.FileItem>
+    ))}
+  </DropZone.FileList>
+</DropZone>
+```
+
+`upload` and `remove` are yours: the component does not send files. Browsers do not apply `accept` to dropped files, so check them with `isAcceptedFile(file, accept)`. `getDroppedFiles` also reads the files in dropped folders.
+
 ### Map
 
 ```bash
@@ -134,7 +198,9 @@ MapLibre's own stylesheet is not needed. `useMap()` gives the MapLibre map for a
 
 ## Differences from the HeroUI Pro documentation
 
-- **KPI:** the chart is a small SVG instead of Recharts, so `tooltip` takes `true` or a render function.
+- **KPI:** `KPI.Chart` is a small SVG instead of Recharts, so `tooltip` takes `true` or a render function. The charts also fit into a KPI card.
+- **Charts:** `RadialChart.TooltipContent` names a ring after the `name` of its row.
+- **Drop zone:** removed files leave with a CSS animation, so Motion is not needed. `getDroppedFiles`, `isAcceptedFile` and `formatFileSize` are additions.
 - **App layout:** resizable panels are built in, without a separate `Resizable` component.
 - **Sidebar:** `side="left"` is the start side, so it is on the right in right-to-left pages.
 - **Data grid:** reordering nested rows needs `getChildren` to return a property of the row. A drop clears the sorting, unless you control it.

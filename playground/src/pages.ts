@@ -1,20 +1,25 @@
 import type {Demo} from "./demo.ts";
 
 export interface Page {
-  demos: Demo[];
   description: string;
   id: string;
+  /** Loads the examples when their page is opened. Returns the same promise each time. */
+  load: () => Promise<{demos: Demo[]}>;
   title: string;
 }
 
-const modules = import.meta.glob<{demos: Demo[]}>("./demos/*.tsx", {eager: true});
+const modules = import.meta.glob<{demos: Demo[]}>("./demos/*.tsx");
 
-const page = (id: string, title: string, description: string): Page => ({
-  demos: modules[`./demos/${id}.tsx`]!.demos,
-  description,
-  id,
-  title,
-});
+function page(id: string, title: string, description: string): Page {
+  let promise: ReturnType<Page["load"]> | undefined;
+
+  return {
+    description,
+    id,
+    load: () => (promise ??= modules[`./demos/${id}.tsx`]!()),
+    title,
+  };
+}
 
 export const SECTIONS: {pages: Page[]; title: string}[] = [
   {
@@ -29,8 +34,22 @@ export const SECTIONS: {pages: Page[]; title: string}[] = [
   },
   {
     pages: [
+      page("area-chart", "Area chart", "Trends with gradient fills, stacked or as a sparkline."),
+      page("bar-chart", "Bar chart", "Grouped, stacked and horizontal bars."),
+      page("line-chart", "Line chart", "Trends of one or more series."),
+      page("composed-chart", "Composed chart", "Bars, lines and areas in one plot."),
+      page("pie-chart", "Pie chart", "Pies, donuts with a label and nested donuts."),
+      page("radar-chart", "Radar chart", "Several measures around a center."),
+      page("radial-chart", "Radial chart", "Rings, gauges and progress."),
+      page("chart-tooltip", "Chart tooltip", "The tooltip of all charts, also for your own."),
+    ],
+    title: "Charts",
+  },
+  {
+    pages: [
       page("app-layout", "App layout", "Page shell with a navbar, sidebar and aside."),
       page("sidebar", "Sidebar", "Nested menus, pages, actions and a mobile sheet."),
+      page("stepper", "Stepper", "Progress through numbered steps, in a row or a column."),
       page("navbar", "Navbar", "Top navigation with a mobile menu."),
       page("floating-toc", "Floating TOC", "Table of contents that opens from a set of bars."),
     ],
@@ -40,6 +59,7 @@ export const SECTIONS: {pages: Page[]; title: string}[] = [
     pages: [
       page("item-card", "Item card group", "Settings-style rows, as a list or a grid."),
       page("timeline", "Timeline", "Vertical events with a start or centered axis."),
+      page("drop-zone", "Drop zone", "File upload by drag and drop, with progress."),
       page("hover-card", "Hover card", "Rich preview on hover and focus."),
       page("action-bar", "Action bar", "Floating bar for bulk actions."),
     ],

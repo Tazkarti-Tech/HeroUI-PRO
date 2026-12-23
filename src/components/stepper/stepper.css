@@ -1,0 +1,275 @@
+@layer components {
+  .stepper {
+    --stepper-indicator-size: 28px;
+    --stepper-separator-size: 2px;
+    --stepper-vertical-gap: 16px;
+    --stepper-active-color: var(--accent);
+    --stepper-complete-color: var(--accent);
+    --stepper-complete-fg: var(--accent-foreground);
+    --stepper-inactive-border: var(--border);
+    --stepper-inactive-fg: var(--muted);
+    display: flex;
+    width: 100%;
+    color: var(--foreground);
+    list-style: none;
+  }
+
+  .stepper--sm {
+    --stepper-indicator-size: 22px;
+    --stepper-vertical-gap: 12px;
+  }
+
+  .stepper--lg {
+    --stepper-indicator-size: 36px;
+    --stepper-vertical-gap: 24px;
+  }
+
+  .stepper--vertical {
+    flex-direction: column;
+  }
+
+  .stepper__step {
+    position: relative;
+    min-width: 0;
+  }
+
+  .stepper__step--horizontal {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .stepper__step--vertical:not(:last-child) {
+    padding-block-end: var(--stepper-vertical-gap);
+  }
+
+  .stepper__step-button {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    border-radius: calc(var(--radius) * 0.75);
+    outline: none;
+  }
+
+  .stepper__step-button--horizontal {
+    max-width: 100%;
+    flex-direction: column;
+    gap: 6px;
+    padding-inline: 4px;
+  }
+
+  .stepper__step-button--vertical {
+    width: 100%;
+    align-items: flex-start;
+    gap: 10px;
+    text-align: start;
+  }
+
+  .stepper__step-button[data-clickable] {
+    cursor: var(--cursor-interactive);
+    transition: opacity 150ms;
+  }
+
+  .stepper__step-button[data-clickable]:active {
+    opacity: 0.7;
+  }
+
+  .stepper__step-button:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .stepper__indicator {
+    display: flex;
+    width: var(--stepper-indicator-size);
+    height: var(--stepper-indicator-size);
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--stepper-inactive-border);
+    border-radius: 50%;
+    color: var(--stepper-inactive-fg);
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    line-height: 1;
+    transition:
+      background-color 250ms,
+      border-color 250ms,
+      color 250ms,
+      opacity 150ms;
+  }
+
+  .stepper__indicator[data-status="active"] {
+    border-color: var(--stepper-active-color);
+    color: var(--stepper-active-color);
+  }
+
+  .stepper__indicator[data-status="complete"] {
+    border-color: var(--stepper-complete-color);
+    background: var(--stepper-complete-color);
+    color: var(--stepper-complete-fg);
+  }
+
+  .stepper__step-button[data-clickable]:hover .stepper__indicator {
+    opacity: 0.8;
+  }
+
+  .stepper__indicator--sm {
+    font-size: 0.625rem;
+  }
+
+  .stepper__indicator--md {
+    font-size: 0.75rem;
+  }
+
+  .stepper__indicator--lg {
+    font-size: 0.875rem;
+  }
+
+  .stepper__checkmark {
+    width: 60%;
+    height: 60%;
+    animation: stepper-check 250ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .stepper__checkmark > path {
+    stroke-dasharray: 14;
+  }
+
+  .stepper__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stepper__icon > svg {
+    width: calc(var(--stepper-indicator-size) * 0.5);
+    height: calc(var(--stepper-indicator-size) * 0.5);
+  }
+
+  .stepper__content {
+    display: flex;
+    min-width: 0;
+    max-width: 100%;
+    flex-direction: column;
+    overflow-wrap: break-word;
+  }
+
+  .stepper__content--horizontal {
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Centres a lone title on the indicator, and lets longer text grow downwards. */
+  .stepper__content--vertical {
+    min-height: var(--stepper-indicator-size);
+    flex: 1;
+    justify-content: center;
+  }
+
+  .stepper__title {
+    font-weight: 500;
+    transition: color 250ms;
+  }
+
+  .stepper__description {
+    color: var(--muted);
+  }
+
+  .stepper__step[data-status="inactive"] .stepper__title {
+    color: var(--muted);
+  }
+
+  .stepper__title--sm {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .stepper__title--md {
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+  }
+
+  .stepper__title--lg {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .stepper__description--sm {
+    font-size: 0.6875rem;
+    line-height: 0.875rem;
+  }
+
+  .stepper__description--md {
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .stepper__description--lg {
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+  }
+
+  .stepper__separator {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  /* Runs from the edge of one circle to the edge of the next. */
+  .stepper__separator--horizontal {
+    top: calc((var(--stepper-indicator-size) - var(--stepper-separator-size)) / 2);
+    width: calc(100% - var(--stepper-indicator-size));
+    inset-inline-start: calc(50% + var(--stepper-indicator-size) / 2);
+  }
+
+  .stepper__separator--vertical {
+    top: var(--stepper-indicator-size);
+    bottom: 0;
+    inset-inline-start: calc((var(--stepper-indicator-size) - var(--stepper-separator-size)) / 2);
+  }
+
+  .stepper__separator-track {
+    background: var(--stepper-inactive-border);
+  }
+
+  .stepper__separator-track--horizontal {
+    height: var(--stepper-separator-size);
+  }
+
+  .stepper__separator-track--vertical {
+    width: var(--stepper-separator-size);
+    height: 100%;
+  }
+
+  .stepper__separator-fill {
+    background: var(--stepper-complete-color);
+  }
+
+  .stepper__separator-fill--horizontal {
+    width: calc(var(--stepper-separator-progress) * 100%);
+    height: 100%;
+    transition: width 350ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .stepper__separator-fill--vertical {
+    height: calc(var(--stepper-separator-progress) * 100%);
+    transition: height 350ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  @keyframes stepper-check {
+    from {
+      opacity: 0;
+      stroke-dashoffset: 14;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stepper :is(.stepper__step-button, .stepper__indicator, .stepper__title, .stepper__separator-fill) {
+      transition: none;
+    }
+
+    .stepper__checkmark {
+      animation: none;
+    }
+  }
+}

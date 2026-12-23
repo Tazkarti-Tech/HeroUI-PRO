@@ -2,7 +2,7 @@
   "name": "@tazkarti-tech/ui",
   "version": "0.1.0",
   "private": true,
-  "description": "Application components for HeroUI v3: agenda, data grid, map, sidebar, app layout and more.",
+  "description": "Application components for HeroUI v3: agenda, data grid, charts, map, sidebar, app layout and more.",
   "type": "module",
   "sideEffects": [
     "**/*.css",
@@ -45,10 +45,14 @@
     "react-aria": "^3.54.0",
     "react-aria-components": "^1.23.0",
     "react-dom": ">=19",
+    "recharts": "^3.11.0",
     "tailwindcss": ">=4"
   },
   "peerDependenciesMeta": {
     "maplibre-gl": {
+      "optional": true
+    },
+    "recharts": {
       "optional": true
     }
   },
@@ -69,6 +73,7 @@
     "react-aria": "^3.54.0",
     "react-aria-components": "^1.23.0",
     "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.5",

@@ -6,6 +6,7 @@ import {
   AgentProgress,
   AppLayout,
   DataGrid,
+  DropZone,
   FloatingToc,
   HoverCard,
   ItemCard,
@@ -15,11 +16,14 @@ import {
   Loader,
   Navbar,
   Sidebar,
+  Stepper,
   Timeline,
   useAgenda,
   Widget,
 } from "@tazkarti-tech/ui";
+import {BarChart} from "@tazkarti-tech/ui/bar-chart";
 import {Map} from "@tazkarti-tech/ui/map";
+import {PieChart} from "@tazkarti-tech/ui/pie-chart";
 import {renderToString} from "react-dom/server";
 import {expect, it} from "vitest";
 
@@ -37,6 +41,11 @@ function Week() {
 
   return <Agenda {...agenda} />;
 }
+
+const rows = [
+  {month: "Jan", sales: 4},
+  {month: "Feb", sales: 7},
+];
 
 const CASES = {
   ActionBar: <ActionBar isOpen>Actions</ActionBar>,
@@ -67,6 +76,22 @@ const CASES = {
       data={[{id: "1"}]}
       getRowId={(row) => row.id}
     />
+  ),
+  DropZone: (
+    <DropZone>
+      <DropZone.Area>
+        <DropZone.Label>Drop files</DropZone.Label>
+        <DropZone.Trigger />
+      </DropZone.Area>
+      <DropZone.Input />
+      <DropZone.FileList>
+        <DropZone.FileItem status="complete">
+          <DropZone.FileFormatIcon format="PDF" />
+          <DropZone.FileName>Plan.pdf</DropZone.FileName>
+          <DropZone.FileRemoveTrigger />
+        </DropZone.FileItem>
+      </DropZone.FileList>
+    </DropZone>
   ),
   FloatingToc: (
     <FloatingToc>
@@ -104,6 +129,20 @@ const CASES = {
       </Map.Controls>
     </Map>
   ),
+  PieChart: (
+    <PieChart>
+      <PieChart.Pie data={rows} dataKey="sales" nameKey="month" />
+    </PieChart>
+  ),
+  Stepper: (
+    <Stepper>
+      <Stepper.Step>
+        <Stepper.Indicator />
+        <Stepper.Title>Seats</Stepper.Title>
+        <Stepper.Separator />
+      </Stepper.Step>
+    </Stepper>
+  ),
   Timeline: (
     <Timeline>
       <Timeline.Item>One</Timeline.Item>
@@ -114,4 +153,15 @@ const CASES = {
 
 it.each(Object.entries(CASES))("%s renders on a server", (_, element) => {
   expect(renderToString(element)).toContain("data-slot");
+});
+
+// Recharts draws in the browser, so the page must not jump when it does.
+it("keeps the space of a chart free on the server", () => {
+  const chart = (
+    <BarChart data={rows} height={200}>
+      <BarChart.Bar dataKey="sales" />
+    </BarChart>
+  );
+
+  expect(renderToString(chart)).toContain('style="height:200px;width:100%"');
 });
