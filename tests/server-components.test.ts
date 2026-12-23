@@ -33,12 +33,15 @@ it("puts compound components together outside client files", () => {
 
 // Not every project installs these, so the main entry has to load without them.
 it("keeps optional packages out of the main entry", () => {
-  const optional = files.filter(({code}) => /from "(?:recharts|maplibre-gl)[/"]/.test(code));
+  const optional = files.filter(({code}) =>
+    /from "(?:recharts|maplibre-gl|embla-carousel(?:-react)?|react-resizable-panels)[/"]/.test(code),
+  );
   const folders = new Set(optional.map(({name}) => name.split("/").at(-2)!));
   const root = files.find(({name}) => name === "../src/index.ts")!.code;
 
   expect(folders).toContain("chart");
   expect(folders).toContain("map");
-  expect([...folders].filter((folder) => !/^(?:map|chart|.+-chart)$/.test(folder))).toEqual([]);
-  expect(root).not.toMatch(/components\/(?:map|[a-z]+-chart)\//);
+  expect(folders).toContain("carousel");
+  expect(folders).toContain("resizable");
+  for (const folder of folders) expect(root).not.toContain(`components/${folder}/`);
 });

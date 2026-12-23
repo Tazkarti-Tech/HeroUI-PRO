@@ -1,0 +1,143 @@
+@layer components {
+  /* Read with a default, so that the variables can also be set on an ancestor. */
+  .holo-card {
+    --_width: var(--holo-card-width, 302px);
+    --_height: var(--holo-card-height, 453px);
+    --_radius: var(--holo-card-radius, 20px);
+    --_bleed: var(--holo-card-bleed, 36px);
+    --_pattern: var(
+      --holo-card-pattern,
+      repeating-linear-gradient(
+        108deg,
+        rgb(255 92 138) 0,
+        rgb(255 206 92) 9px,
+        rgb(120 255 150) 18px,
+        rgb(92 214 255) 27px,
+        rgb(150 120 255) 36px,
+        rgb(255 92 138) 45px
+      )
+    );
+
+    position: relative;
+    flex-shrink: 0;
+    width: calc(var(--_width) + var(--_bleed) * 2);
+    height: calc(var(--_height) + var(--_bleed) * 2);
+  }
+
+  .holo-card[data-active="true"] {
+    perspective: var(--holo-card-perspective, 600px);
+  }
+
+  .holo-card[data-tilt-on-touch] {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .holo-card__rotator {
+    width: 100%;
+    height: 100%;
+  }
+
+  .holo-card[data-active="true"] > .holo-card__rotator {
+    transform: rotateX(var(--holo-card-rotate-x, 0deg)) rotateY(var(--holo-card-rotate-y, 0deg))
+      scale(var(--holo-card-scale, 1));
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .holo-card__frame {
+    width: 100%;
+    height: 100%;
+    padding: var(--_bleed);
+    overflow: hidden;
+  }
+
+  .holo-card__surface {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: var(--_radius);
+    background: var(
+      --holo-card-gradient,
+      linear-gradient(160deg, rgb(52 50 42), rgb(28 28 34) 55%, rgb(18 18 30))
+    );
+    color: white;
+    isolation: isolate;
+  }
+
+  .holo-card__image,
+  .holo-card__pattern,
+  .holo-card__content,
+  .holo-card__shine,
+  .holo-card__shine-pattern {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .holo-card__image {
+    max-width: none;
+    object-fit: cover;
+  }
+
+  .holo-card__inset {
+    position: absolute;
+    inset: 8px;
+    z-index: 3;
+    border: 1px solid var(--holo-card-inset-color, rgb(255 255 255 / 6%));
+    border-radius: calc(var(--_radius) - 8px);
+    pointer-events: none;
+  }
+
+  .holo-card__pattern {
+    background-image: var(--_pattern);
+    background-position: center;
+    background-size: var(--holo-card-pattern-size, auto);
+    opacity: var(--holo-card-texture-opacity, 0.1);
+    mix-blend-mode: soft-light;
+    pointer-events: none;
+  }
+
+  .holo-card__content {
+    z-index: 2;
+    display: flex;
+    text-shadow: var(--holo-card-content-text-shadow, 0 2px 6px rgb(0 0 0 / 35%));
+    pointer-events: none;
+  }
+
+  /* The layer lets the pointer through, but links and buttons on it still work. */
+  .holo-card__content :is(a, button) {
+    pointer-events: auto;
+  }
+
+  .holo-card[data-active="true"] .holo-card__content[data-parallax] {
+    transform: translate(var(--holo-card-shift-x, 0), var(--holo-card-shift-y, 0));
+  }
+
+  .holo-card__shine {
+    z-index: 1;
+    background: radial-gradient(
+      farthest-corner circle at var(--holo-card-pointer-x, 50%) var(--holo-card-pointer-y, 50%),
+      rgb(255 255 255 / 60%) 0%,
+      rgb(255 255 255 / 25%) 30%,
+      rgb(0 0 0 / 30%) 100%
+    );
+    opacity: calc(var(--holo-card-opacity, 0) * var(--holo-card-shine-opacity, 1));
+    mix-blend-mode: overlay;
+    pointer-events: none;
+  }
+
+  .holo-card__shine-pattern {
+    background-image: var(--holo-card-shine-pattern, var(--_pattern));
+    background-position: var(--holo-card-background-x, 50%) var(--holo-card-background-y, 50%);
+    background-size: var(--holo-card-pattern-size, auto);
+    opacity: var(--holo-card-pattern-opacity, 0.9);
+    mask-image: radial-gradient(
+      farthest-side circle at var(--holo-card-pointer-x, 50%) var(--holo-card-pointer-y, 50%),
+      black 0%,
+      rgb(0 0 0 / 35%) 60%,
+      transparent 120%
+    );
+  }
+}

@@ -56,6 +56,15 @@ Compound parts such as `Sidebar.MenuItem` also work in Next.js server components
 | `Stepper`, `useStepperStep` | Steps in a row or a column, clickable or for display only |
 | `Timeline` | Vertical events with a start or centered axis |
 | `Widget` | Dashboard panel with a header, legend and footer |
+| `ListView` | Rows with selection, actions, drag to reorder and thousands of items |
+| `Kanban`, `useKanban`, `useKanbanColumn` | Cards that move between columns by drag or keyboard |
+| `FileTree`, `useFileTree`, `useFileTreeDrag` | Nested folders with selection, a filter and drag and drop |
+| `Command` | Search palette for pages and actions |
+| `ContextMenu` | Right-click or long-press menu, with submenus |
+| `Resizable` | Panels with a border that people can drag, which can remember their sizes |
+| `Carousel`, `useCarousel` | Slides with arrows, dots and thumbnails |
+| `HoloCard` | A card that tilts and shines under the pointer |
+| `EmojiPicker` | Searchable emoji with skin tones and categories |
 | `CellColorPicker`, `CellSelect`, `CellSlider`, `CellSwitch` | Controls as rows of a settings panel |
 | `CheckboxButtonGroup`, `RadioButtonGroup` | Checkboxes and radios as large cards |
 | `NativeSelect`, `InlineSelect` | The browser's own select, and a select inside text |
@@ -172,6 +181,28 @@ The parts are the [Recharts](https://recharts.github.io/en-US/api/) components w
 
 `upload` and `remove` are yours: the component does not send files. Browsers do not apply `accept` to dropped files, so check them with `isAcceptedFile(file, accept)`. `getDroppedFiles` also reads the files in dropped folders.
 
+### Carousel and resizable panels
+
+These two need their own packages, so they are not in the main entry:
+
+```bash
+npm install embla-carousel embla-carousel-react   # Carousel
+npm install react-resizable-panels                # Resizable
+```
+
+```tsx
+import {Carousel} from "@tazkarti-tech/ui/carousel";
+import {Resizable} from "@tazkarti-tech/ui/resizable";
+```
+
+### Emoji
+
+`EmojiPicker` shows the emoji that you give it. A list with every emoji up to Unicode 15, with English names and search words, is in an entry of its own because of its size (about 30 kB compressed):
+
+```tsx
+import {EMOJI_CATEGORIES, EMOJIS} from "@tazkarti-tech/ui/emoji-data";
+```
+
 ### Map
 
 ```bash
@@ -210,7 +241,9 @@ MapLibre's own stylesheet is not needed. `useMap()` gives the MapLibre map for a
 - **KPI:** `KPI.Chart` is a small SVG instead of Recharts, so `tooltip` takes `true` or a render function. The charts also fit into a KPI card.
 - **Charts:** `RadialChart.TooltipContent` names a ring after the `name` of its row.
 - **Drop zone:** removed files leave with a CSS animation, so Motion is not needed. `getDroppedFiles`, `isAcceptedFile` and `formatFileSize` are additions.
-- **App layout:** resizable panels are built in, without a separate `Resizable` component.
+- **App layout:** resizable panels are built in, so it does not need `react-resizable-panels`.
+- **Kanban and holo card:** Motion is not needed, so its props are not accepted.
+- **Emoji picker:** `EmojiPicker.Search`, `withSkinTone` and the emoji data are additions.
 - **Sidebar:** `side="left"` is the start side, so it is on the right in right-to-left pages.
 - **Data grid:** reordering nested rows needs `getChildren` to return a property of the row. A drop clears the sorting, unless you control it.
 - **Agenda:** touch scrolls and swipes instead of dragging events. `getMonthRowLayout` returns `{items, rowCount}`.

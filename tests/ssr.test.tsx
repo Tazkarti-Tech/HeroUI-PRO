@@ -9,13 +9,18 @@ import {
   CellSwitch,
   DataGrid,
   DropZone,
+  EmojiPicker,
   EmptyState,
+  FileTree,
   FloatingToc,
+  HoloCard,
   HoverCard,
   ItemCard,
   ItemCardGroup,
   KPI,
+  Kanban,
   KPIGroup,
+  ListView,
   Loader,
   Navbar,
   NumberStepper,
@@ -28,8 +33,10 @@ import {
   Widget,
 } from "@tazkarti-tech/ui";
 import {BarChart} from "@tazkarti-tech/ui/bar-chart";
+import {Carousel} from "@tazkarti-tech/ui/carousel";
 import {Map} from "@tazkarti-tech/ui/map";
 import {PieChart} from "@tazkarti-tech/ui/pie-chart";
+import {Resizable} from "@tazkarti-tech/ui/resizable";
 import {renderToString} from "react-dom/server";
 import {expect, it} from "vitest";
 
@@ -147,6 +154,46 @@ const CASES = {
       </KPI>
     </KPIGroup>
   ),
+  Carousel: (
+    <Carousel opts={{loop: true}}>
+      <Carousel.Content>
+        <Carousel.Item>One</Carousel.Item>
+      </Carousel.Content>
+      <Carousel.Next />
+    </Carousel>
+  ),
+  EmojiPicker: (
+    <EmojiPicker>
+      <EmojiPicker.Trigger>
+        <EmojiPicker.Value />
+      </EmojiPicker.Trigger>
+      <EmojiPicker.Popover>
+        <EmojiPicker.Content>
+          <EmojiPicker.Grid>
+            <EmojiPicker.Item id="⚽">⚽</EmojiPicker.Item>
+          </EmojiPicker.Grid>
+        </EmojiPicker.Content>
+      </EmojiPicker.Popover>
+    </EmojiPicker>
+  ),
+  FileTree: (
+    <FileTree aria-label="Files">
+      <FileTree.Item id="a" title="a.ts" />
+    </FileTree>
+  ),
+  HoloCard: <HoloCard>Card</HoloCard>,
+  Kanban: (
+    <Kanban>
+      <Kanban.CardList aria-label="Planned">
+        <Kanban.Card id="a">A</Kanban.Card>
+      </Kanban.CardList>
+    </Kanban>
+  ),
+  ListView: (
+    <ListView aria-label="Files" selectionMode="multiple">
+      <ListView.Item id="a">A</ListView.Item>
+    </ListView>
+  ),
   Loader: <Loader />,
   Map: (
     <Map center={[31.2, 30]} zoom={10}>
@@ -171,6 +218,13 @@ const CASES = {
         <NumberStepper.IncrementButton />
       </NumberStepper.Group>
     </NumberStepper>
+  ),
+  Resizable: (
+    <Resizable autoSaveId="app">
+      <Resizable.Panel>A</Resizable.Panel>
+      <Resizable.Handle />
+      <Resizable.Panel>B</Resizable.Panel>
+    </Resizable>
   ),
   Rating: <Rating aria-label="Match" defaultValue={3} />,
   Stepper: (

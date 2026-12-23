@@ -1,0 +1,149 @@
+@layer components {
+  .resizable {
+    --resizable-handle-size: 1px;
+    --resizable-handle-hit-area: 8px;
+    --resizable-handle-color: var(--separator);
+    --resizable-handle-color-hover: var(--separator-secondary);
+    --resizable-handle-color-active: var(--accent);
+    --resizable-indicator-pill-width: 6px;
+    --resizable-indicator-pill-height: 32px;
+    --resizable-indicator-drag-size: 12px;
+  }
+
+  .resizable__panel {
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .resizable__handle {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+    background: var(--resizable-handle-color);
+    transition: background-color 150ms;
+  }
+
+  /* The line is thin, so the area to grab reaches past it. */
+  .resizable__handle::before {
+    content: "";
+    position: absolute;
+  }
+
+  .resizable__handle--horizontal {
+    width: var(--resizable-handle-size);
+  }
+
+  .resizable__handle--horizontal::before {
+    inset-block: 0;
+    inset-inline: calc((var(--resizable-handle-size) - var(--resizable-handle-hit-area)) / 2);
+  }
+
+  .resizable__handle--vertical {
+    height: var(--resizable-handle-size);
+  }
+
+  .resizable__handle--vertical::before {
+    inset-block: calc((var(--resizable-handle-size) - var(--resizable-handle-hit-area)) / 2);
+    inset-inline: 0;
+  }
+
+  .resizable__handle--secondary {
+    --resizable-handle-color: var(--separator-secondary);
+    --resizable-handle-color-hover: var(--separator-tertiary);
+  }
+
+  .resizable__handle--tertiary {
+    --resizable-handle-color: var(--separator-tertiary);
+    --resizable-handle-color-hover: var(--separator-tertiary);
+  }
+
+  .resizable__handle[data-separator="hover"] {
+    background: var(--resizable-handle-color-hover);
+  }
+
+  .resizable__handle[data-separator="active"] {
+    background: var(--resizable-handle-color-active);
+  }
+
+  .resizable__handle:focus-visible {
+    background: var(--focus);
+    box-shadow: 0 0 0 1px var(--focus);
+  }
+
+  .resizable__handle--handle,
+  .resizable__handle--handle[data-separator] {
+    background: none;
+    box-shadow: none;
+  }
+
+  .resizable__handle--handle:focus-visible .resizable__handle-indicator {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+  }
+
+  .resizable__handle[data-separator="disabled"],
+  .resizable__handle[aria-disabled="true"] {
+    opacity: var(--disabled-opacity);
+  }
+
+  .resizable__handle-indicator {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    transition:
+      background-color 150ms,
+      transform 150ms;
+  }
+
+  .resizable__handle-indicator--pill {
+    width: var(--resizable-indicator-pill-width);
+    height: var(--resizable-indicator-pill-height);
+    border-radius: 999px;
+    background: var(--resizable-pill-color, var(--default-hover));
+  }
+
+  .resizable__handle--vertical .resizable__handle-indicator--pill {
+    width: var(--resizable-indicator-pill-height);
+    height: var(--resizable-indicator-pill-width);
+  }
+
+  .resizable__handle[data-separator="active"] .resizable__handle-indicator--pill {
+    background: var(--resizable-handle-color-active);
+  }
+
+  .resizable__handle-indicator--drag {
+    padding: 0.25rem 0.125rem;
+    border-radius: 0.25rem;
+    background: var(--default);
+    box-shadow: 0 0 0 1px var(--resizable-handle-color);
+    color: var(--muted);
+  }
+
+  .resizable__handle--vertical .resizable__handle-indicator--drag {
+    transform: rotate(90deg);
+  }
+
+  .resizable__handle-indicator-icon {
+    width: var(--resizable-indicator-drag-size);
+    height: var(--resizable-indicator-drag-size);
+  }
+
+  @media (pointer: coarse) {
+    .resizable {
+      --resizable-handle-hit-area: 24px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .resizable__handle,
+    .resizable__handle-indicator {
+      transition: none;
+    }
+  }
+}

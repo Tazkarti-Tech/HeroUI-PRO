@@ -1,0 +1,88 @@
+@layer components {
+  .context-menu__trigger {
+    position: relative;
+    display: inline-block;
+    -webkit-touch-callout: none;
+  }
+
+  .context-menu__trigger:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* Otherwise a long press also starts selecting text. */
+  @media (pointer: coarse) {
+    .context-menu__trigger:not([data-disabled]) {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+  }
+
+  .context-menu__anchor {
+    position: absolute;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+  }
+
+  .context-menu__popover {
+    /* On a phone, a menu and its submenu still fit next to each other. */
+    min-width: min(12rem, (100vw - 2.5rem) / 2);
+    max-width: min(20rem, 100vw - 1.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: calc(var(--radius) * 2);
+    outline: none;
+    background: var(--overlay);
+    color: var(--overlay-foreground);
+    box-shadow: var(--overlay-shadow);
+    transform-origin: var(--trigger-anchor-point);
+  }
+
+  .context-menu__popover[data-entering] {
+    animation: context-menu-in 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .context-menu__popover[data-exiting] {
+    animation: context-menu-out 100ms ease-in forwards;
+  }
+
+  .context-menu__menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding: 0.375rem;
+    outline: none;
+  }
+
+  .context-menu__separator {
+    height: 1px;
+    margin: 0.25rem 0.5rem;
+    border: 0;
+    background: var(--separator);
+  }
+
+  .context-menu__menu .menu-item > kbd:last-child {
+    margin-inline-start: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .context-menu__popover {
+      animation: none !important;
+    }
+  }
+
+  @keyframes context-menu-in {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+  }
+
+  @keyframes context-menu-out {
+    to {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+  }
+}

@@ -1,0 +1,241 @@
+@layer components {
+  .command__backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    height: var(--visual-viewport-height);
+  }
+
+  .command__backdrop[data-entering] {
+    animation: command-fade 150ms ease-out;
+  }
+
+  .command__backdrop[data-exiting] {
+    animation: command-fade 100ms ease-in reverse forwards;
+  }
+
+  .command__backdrop--opaque {
+    background: rgb(0 0 0 / 50%);
+  }
+
+  .command__backdrop--blur {
+    background: rgb(0 0 0 / 30%);
+    backdrop-filter: blur(12px);
+  }
+
+  .command__container {
+    --command-width: 32rem;
+    --command-height: 356px;
+
+    display: flex;
+    flex-direction: column;
+    align-self: flex-start;
+    width: min(var(--command-width), 100% - 2rem);
+    max-height: calc(100% - 2rem);
+    margin-top: min(15vh, 100% - var(--command-height) - 1rem);
+    outline: none;
+  }
+
+  .command__container--sm {
+    --command-width: 24rem;
+    --command-height: 300px;
+  }
+
+  .command__container--lg {
+    --command-width: 36rem;
+    --command-height: 440px;
+  }
+
+  .command__container[data-entering] {
+    animation: command-zoom 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .command__container[data-exiting] {
+    animation: command-zoom 100ms ease-in reverse forwards;
+  }
+
+  .command__dialog {
+    display: flex;
+    flex-direction: column;
+    max-height: var(--command-height);
+    min-height: 0;
+    overflow: hidden;
+    border-radius: calc(var(--radius) * 2);
+    outline: none;
+    background: var(--overlay);
+    color: var(--overlay-foreground);
+    box-shadow: var(--overlay-shadow);
+  }
+
+  .command__header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.75rem 0.75rem 0;
+    font-size: 0.75rem;
+  }
+
+  .command__input-group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 3rem;
+    padding-inline: 1rem;
+    border-bottom: 1px solid var(--separator);
+  }
+
+  .command__input-group-prefix,
+  .command__input-group-suffix {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.375rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  .command__input {
+    flex: 1;
+    min-width: 0;
+    padding-block: 0.75rem;
+    border: 0;
+    outline: none;
+    background: none;
+    color: inherit;
+    font-size: 0.875rem;
+  }
+
+  .command__input::placeholder {
+    color: var(--field-placeholder);
+  }
+
+  .command__input::-webkit-search-cancel-button,
+  .command__input::-webkit-search-decoration {
+    display: none;
+  }
+
+  .command__input-group[data-empty] .command__input-group-clear-button {
+    visibility: hidden;
+  }
+
+  .command__list {
+    flex: 1;
+    min-height: 0;
+    padding: 0.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    outline: none;
+    scroll-padding-block: 0.5rem;
+  }
+
+  .command__item {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.25rem;
+    padding: 0.375rem 0.625rem;
+    border-radius: calc(var(--radius) * 1.25);
+    outline: none;
+    color: inherit;
+    font-size: 0.875rem;
+    text-decoration: none;
+    cursor: var(--cursor-interactive);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .command__item > svg {
+    flex-shrink: 0;
+    color: var(--muted);
+  }
+
+  .command__item[data-hovered],
+  .command__item[data-focused] {
+    background: var(--default);
+  }
+
+  .command__item[data-pressed] {
+    background: var(--default-hover);
+  }
+
+  .command__item[data-disabled] {
+    opacity: var(--disabled-opacity);
+    cursor: default;
+  }
+
+  .command__item > kbd:last-child {
+    margin-inline-start: auto;
+  }
+
+  .command__group:not(:first-child) {
+    margin-top: 0.5rem;
+  }
+
+  .command__group-heading {
+    padding: 0.375rem 0.625rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .command__separator {
+    height: 1px;
+    margin: 0.5rem;
+    border: 0;
+    background: var(--separator);
+  }
+
+  .command__empty {
+    padding: 2rem 1rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  .command__footer {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.5rem;
+    padding: 0.375rem 1rem;
+    border-top: 1px solid var(--separator);
+    background: color-mix(in oklab, var(--default) 50%, transparent);
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  /* Without this, iOS zooms the page in when the field gets focus. */
+  @media (pointer: coarse) {
+    .command__input {
+      font-size: 1rem;
+    }
+
+    .command__item {
+      min-height: 2.75rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .command__backdrop,
+    .command__container {
+      animation: none !important;
+    }
+  }
+
+  @keyframes command-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes command-zoom {
+    from {
+      opacity: 0;
+      transform: translateY(-0.75rem) scale(0.95);
+    }
+  }
+}
