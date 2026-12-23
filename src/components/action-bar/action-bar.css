@@ -1,0 +1,93 @@
+@layer components {
+  .action-bar {
+    position: fixed;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    padding-inline: calc(var(--spacing) * 4);
+    animation: action-bar-enter 280ms cubic-bezier(0.32, 0.72, 0, 1);
+    inset-block-end: max(calc(var(--spacing) * 6), env(safe-area-inset-bottom));
+    inset-inline: 0;
+    pointer-events: none;
+  }
+
+  .action-bar[data-exiting] {
+    animation: action-bar-exit 160ms ease-in forwards;
+  }
+
+  .action-bar__wrapper {
+    display: flex;
+    max-width: 100%;
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+    overflow-x: auto;
+    padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2);
+    border-radius: calc(var(--radius) * 4);
+    pointer-events: auto;
+    scrollbar-width: none;
+  }
+
+  .action-bar__wrapper .separator--vertical {
+    height: 1rem;
+    align-self: center;
+  }
+
+  .action-bar[data-orientation="vertical"] .action-bar__wrapper {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .action-bar__prefix,
+  .action-bar__content,
+  .action-bar__suffix {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--spacing);
+  }
+
+  .action-bar[data-orientation="vertical"] :is(.action-bar__prefix, .action-bar__content, .action-bar__suffix) {
+    flex-direction: column;
+  }
+
+  @media (width < 40rem) {
+    .action-bar__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .action-bar {
+      animation-name: action-bar-fade;
+    }
+
+    .action-bar[data-exiting] {
+      animation: action-bar-fade 120ms ease-in reverse forwards;
+    }
+  }
+}
+
+@keyframes action-bar-enter {
+  from {
+    opacity: 0;
+    transform: translateY(100%) scale(0.96);
+  }
+}
+
+@keyframes action-bar-exit {
+  to {
+    opacity: 0;
+    transform: translateY(60%) scale(0.97);
+  }
+}
+
+@keyframes action-bar-fade {
+  from {
+    opacity: 0;
+  }
+}

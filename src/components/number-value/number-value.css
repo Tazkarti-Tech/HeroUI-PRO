@@ -1,0 +1,17 @@
+@layer components {
+  .number-value {
+    display: inline-flex;
+    align-items: baseline;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A prefix is written after the number in the markup, so order puts it first. */
+  .number-value__prefix {
+    order: -1;
+    margin-inline-end: 0.25em;
+  }
+
+  .number-value__suffix {
+    margin-inline-start: 0.25em;
+  }
+}

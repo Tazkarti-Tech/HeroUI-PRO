@@ -1,0 +1,112 @@
+@layer components {
+  .item-card-group-root {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 3);
+  }
+
+  .item-card-group__header {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-inline: calc(var(--spacing) * 4);
+  }
+
+  .item-card-group__title {
+    color: var(--foreground);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+  }
+
+  .item-card-group__description {
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .item-card-group--list {
+    display: flex;
+    flex-direction: column;
+    overflow: clip;
+    border-radius: min(32px, calc(var(--radius) * 3));
+  }
+
+  .item-card-group--list.item-card-group--default {
+    background: var(--surface);
+    box-shadow: var(--surface-shadow);
+  }
+
+  .item-card-group--list.item-card-group--secondary {
+    background: var(--surface-secondary);
+  }
+
+  .item-card-group--list.item-card-group--tertiary {
+    background: var(--surface-tertiary);
+  }
+
+  .item-card-group--list.item-card-group--outline {
+    border: 1px solid var(--border);
+  }
+
+  .item-card-group--list.item-card-group--transparent {
+    border-radius: 0;
+  }
+
+  /* In a list the group is the surface, so its cards become plain rows with dividers. */
+  .item-card-group--list > .item-card {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .item-card-group--list > .item-card:not(:first-child) {
+    border-block-start: 1px solid var(--separator);
+  }
+
+  .item-card-group--list > :is(button, a).item-card:focus-visible {
+    border-radius: calc(var(--radius) * 2);
+    outline-offset: -2px;
+  }
+
+  @media (hover: hover) {
+    .item-card-group--list > :is(button, a).item-card:hover {
+      background: color-mix(in oklab, var(--default) 50%, transparent);
+    }
+  }
+
+  .item-card-group--grid {
+    display: grid;
+    gap: calc(var(--spacing) * 3);
+    grid-template-columns: repeat(var(--item-card-group-columns, 2), minmax(0, 1fr));
+  }
+
+  .item-card-group--grid.item-card-group--secondary > .item-card {
+    background: var(--surface-secondary);
+    box-shadow: none;
+  }
+
+  .item-card-group--grid.item-card-group--tertiary > .item-card {
+    background: var(--surface-tertiary);
+    box-shadow: none;
+  }
+
+  .item-card-group--grid.item-card-group--outline > .item-card {
+    border: 1px solid var(--border);
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .item-card-group--grid.item-card-group--transparent > .item-card {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  @media (width < 40rem) {
+    .item-card-group--grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

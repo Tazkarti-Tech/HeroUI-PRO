@@ -1,0 +1,21 @@
+@layer components {
+  .trend-chip {
+    flex-shrink: 0;
+    gap: 0.25rem;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .trend-chip__indicator,
+  .trend-chip__indicator > svg {
+    width: 0.75em;
+    height: 0.75em;
+    flex-shrink: 0;
+  }
+
+  .trend-chip__prefix,
+  .trend-chip__suffix {
+    color: var(--muted);
+    font-weight: 400;
+  }
+}

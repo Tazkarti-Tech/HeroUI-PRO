@@ -1,0 +1,7 @@
+/* @tazkarti-tech/ui
+   Import after Tailwind and HeroUI:
+     @import "tailwindcss";
+     @import "@heroui/styles";
+     @import "@tazkarti-tech/ui/styles.css";
+   Every colour, radius and shadow comes from HeroUI theme variables, so themes and dark mode apply. */
+@layer theme, base, components, utilities;

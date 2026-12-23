@@ -1,0 +1,188 @@
+@layer components {
+  .kpi {
+    --kpi-padding: calc(var(--spacing) * 4);
+    min-width: 0;
+    gap: calc(var(--spacing) * 4);
+    padding: var(--kpi-padding);
+    color: var(--foreground);
+  }
+
+  .kpi__header {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+  }
+
+  /* Leaves room for the action button in the corner. */
+  .kpi:has(> .kpi__actions) > .kpi__header {
+    padding-inline-end: calc(var(--spacing) * 7);
+  }
+
+  .kpi__header > .kpi__trend {
+    margin-inline-start: auto;
+  }
+
+  .kpi__icon {
+    display: flex;
+    width: calc(var(--spacing) * 8);
+    height: calc(var(--spacing) * 8);
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius);
+    background: var(--default);
+  }
+
+  .kpi__icon > svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .kpi__icon[data-status="success"] {
+    background: var(--success-soft);
+    color: var(--success);
+  }
+
+  .kpi__icon[data-status="warning"] {
+    background: var(--warning-soft);
+    color: var(--warning);
+  }
+
+  .kpi__icon[data-status="danger"] {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+
+  .kpi__title {
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kpi__actions {
+    position: absolute;
+    inset-block-start: 10px;
+    inset-inline-end: 10px;
+  }
+
+  .kpi__content {
+    display: grid;
+    align-items: center;
+    column-gap: calc(var(--spacing) * 2);
+    grid-template-columns: minmax(0, 1fr) auto;
+    row-gap: var(--spacing);
+  }
+
+  .kpi__value {
+    overflow: hidden;
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 2rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .kpi__progress {
+    grid-column: 1 / -1;
+  }
+
+  .kpi__chart {
+    --kpi-chart-fade: 10%;
+    position: relative;
+    min-width: 0;
+  }
+
+  /* Directly in the card the chart bleeds to the side and bottom edges. */
+  .kpi > .kpi__chart {
+    margin-block-start: var(--spacing);
+    margin-inline: calc(var(--kpi-padding) * -1);
+  }
+
+  .kpi > .kpi__chart:last-child {
+    margin-block-end: calc(var(--kpi-padding) * -1);
+  }
+
+  .kpi__chart-plot {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    mask-image: linear-gradient(to right, transparent, #000 var(--kpi-chart-fade), #000 calc(100% - var(--kpi-chart-fade)), transparent);
+  }
+
+  [dir="rtl"] .kpi__chart-plot,
+  [dir="rtl"] .kpi__chart-cursor {
+    direction: ltr;
+  }
+
+  .kpi__chart-cursor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .kpi__chart-cursor::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--kpi-point-x);
+    width: 1px;
+    background: var(--border);
+    content: "";
+  }
+
+  .kpi__chart-dot {
+    position: absolute;
+    top: var(--kpi-point-y);
+    left: var(--kpi-point-x);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 0 2px var(--surface);
+    translate: -50% -50%;
+  }
+
+  .kpi__chart-tooltip {
+    position: absolute;
+    z-index: 1;
+    top: var(--kpi-point-y);
+    left: var(--kpi-point-x);
+    padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2.5);
+    border-radius: calc(var(--radius) * 1.5);
+    background: var(--overlay);
+    box-shadow: var(--overlay-shadow);
+    color: var(--overlay-foreground);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    line-height: 1rem;
+    translate: 10px -50%;
+    white-space: nowrap;
+  }
+
+  .kpi__chart-tooltip[data-side="start"] {
+    translate: calc(-100% - 10px) -50%;
+  }
+
+  .kpi__separator {
+    width: auto;
+    margin-inline: calc(var(--kpi-padding) * -1);
+  }
+
+  .kpi__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 2);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}

@@ -1,0 +1,166 @@
+@layer components {
+  .floating-toc__trigger {
+    --floating-toc-bar-width: 16px;
+    --floating-toc-bar-active-width: 24px;
+    --floating-toc-bar-height: 2px;
+    --floating-toc-bar-level-step: 3px;
+    --floating-toc-bar-gap: 12px;
+    display: inline-flex;
+    width: 32px;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: calc(var(--spacing) * 1) var(--spacing);
+    border-radius: calc(var(--radius) * 0.75);
+    cursor: var(--cursor-interactive);
+    outline: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .floating-toc__trigger[data-placement="left"] {
+    align-items: flex-start;
+  }
+
+  .floating-toc__trigger:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* The gap belongs to the bars, so the pointer never falls between two of them. */
+  .floating-toc__bar {
+    display: flex;
+    width: calc(var(--floating-toc-bar-width) - (var(--floating-toc-level, 1) - 1) * var(--floating-toc-bar-level-step));
+    height: calc(var(--floating-toc-bar-height) + var(--floating-toc-bar-gap));
+    align-items: center;
+    transition: width 200ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .floating-toc__bar::after {
+    width: 100%;
+    height: var(--floating-toc-bar-height);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--foreground) 22%, transparent);
+    content: "";
+    transition: background-color 200ms ease;
+  }
+
+  .floating-toc__trigger:is(:hover, [aria-expanded="true"]) .floating-toc__bar:not([data-active])::after {
+    background: color-mix(in oklab, var(--foreground) 38%, transparent);
+  }
+
+  .floating-toc__bar[data-active] {
+    width: calc(var(--floating-toc-bar-active-width) - (var(--floating-toc-level, 1) - 1) * var(--floating-toc-bar-level-step));
+  }
+
+  .floating-toc__bar[data-active]::after {
+    background: var(--accent);
+  }
+
+  .floating-toc__content {
+    --floating-toc-item-indent: 0.75rem;
+    --floating-toc-slide-x: 0;
+    --floating-toc-slide-y: 0;
+    display: flex;
+    min-width: 12rem;
+    max-width: min(20rem, calc(100vw - 2rem));
+    max-height: min(24rem, 70vh);
+    flex-direction: column;
+    gap: 1px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: calc(var(--spacing) * 1.5);
+    border-radius: calc(var(--radius) * 2.5);
+    background: var(--overlay);
+    box-shadow: var(--overlay-shadow);
+    color: var(--overlay-foreground);
+    outline: none;
+    scrollbar-width: thin;
+    transform-origin: var(--trigger-anchor-point);
+  }
+
+  .floating-toc__content[data-placement="left"] {
+    --floating-toc-slide-x: 6px;
+  }
+
+  .floating-toc__content[data-placement="right"] {
+    --floating-toc-slide-x: -6px;
+  }
+
+  .floating-toc__content[data-placement="top"] {
+    --floating-toc-slide-y: 6px;
+  }
+
+  .floating-toc__content[data-placement="bottom"] {
+    --floating-toc-slide-y: -6px;
+  }
+
+  .floating-toc__content[data-entering] {
+    animation: floating-toc-enter 180ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .floating-toc__content[data-exiting] {
+    animation: floating-toc-enter 110ms ease-in reverse;
+  }
+
+  .floating-toc__item {
+    flex-shrink: 0;
+    overflow: hidden;
+    padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 2.5);
+    border-radius: calc(var(--radius) * 1.5);
+    color: var(--muted);
+    cursor: var(--cursor-interactive);
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+    outline: none;
+    padding-inline-start: calc(var(--spacing) * 2.5 + (var(--floating-toc-level, 1) - 1) * var(--floating-toc-item-indent));
+    text-align: start;
+    text-overflow: ellipsis;
+    transition: background-color 120ms ease, color 120ms ease;
+    white-space: nowrap;
+  }
+
+  .floating-toc__item:is(:hover, [data-hovered="true"]) {
+    background: var(--default);
+    color: var(--foreground);
+  }
+
+  .floating-toc__item:is(:active, [data-pressed="true"]) {
+    background: var(--default-hover);
+  }
+
+  .floating-toc__item[data-active] {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .floating-toc__item:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+
+  .floating-toc__item:is(:disabled, [aria-disabled="true"]) {
+    cursor: var(--cursor-disabled);
+    opacity: var(--disabled-opacity);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .floating-toc__bar,
+    .floating-toc__bar::after,
+    .floating-toc__item {
+      transition: none;
+    }
+
+    .floating-toc__content {
+      --floating-toc-slide-x: 0 !important;
+      --floating-toc-slide-y: 0 !important;
+    }
+  }
+}
+
+@keyframes floating-toc-enter {
+  from {
+    opacity: 0;
+    transform: translate(var(--floating-toc-slide-x), var(--floating-toc-slide-y));
+  }
+}

@@ -1,0 +1,9 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+@source "../../src";
+
+html,
+body,
+#root {
+  min-height: 100%;
+}

@@ -1,0 +1,55 @@
+@layer components {
+  .kpi-group {
+    display: flex;
+    width: 100%;
+    overflow: clip;
+    border-radius: min(32px, calc(var(--radius) * 3));
+    background: var(--surface);
+    box-shadow: var(--surface-shadow);
+  }
+
+  .kpi-group > .kpi {
+    flex: 1 1 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .kpi-group__separator {
+    flex-shrink: 0;
+    background: var(--separator);
+  }
+
+  .kpi-group--horizontal > .kpi-group__separator {
+    width: 1px;
+    margin-block: calc(var(--spacing) * 4);
+  }
+
+  .kpi-group--vertical {
+    flex-direction: column;
+  }
+
+  .kpi-group--vertical > .kpi-group__separator {
+    height: 1px;
+  }
+
+  /* Inside a Widget the widget already draws the surface. */
+  .widget__content > .kpi-group {
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  @media (width < 40rem) {
+    .kpi-group--horizontal {
+      flex-direction: column;
+    }
+
+    .kpi-group--horizontal > .kpi-group__separator {
+      width: auto;
+      height: 1px;
+      margin-block: 0;
+      margin-inline: calc(var(--spacing) * 4);
+    }
+  }
+}

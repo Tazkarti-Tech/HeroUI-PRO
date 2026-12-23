@@ -1,0 +1,116 @@
+@layer components {
+  .item-card {
+    position: relative;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
+    padding: calc(var(--spacing) * 3) calc(var(--spacing) * 4);
+    border-radius: min(32px, calc(var(--radius) * 3));
+    color: var(--foreground);
+    text-align: start;
+  }
+
+  .item-card--default {
+    background: var(--surface);
+    box-shadow: var(--surface-shadow);
+  }
+
+  .item-card--secondary {
+    background: var(--surface-secondary);
+  }
+
+  .item-card--tertiary {
+    background: var(--surface-tertiary);
+  }
+
+  .item-card--outline {
+    border: 1px solid var(--border);
+  }
+
+  .item-card__icon {
+    display: flex;
+    width: calc(var(--spacing) * 9);
+    height: calc(var(--spacing) * 9);
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: calc(var(--radius) * 1.25);
+    background: var(--default);
+  }
+
+  .item-card--secondary > .item-card__icon,
+  .item-card--tertiary > .item-card__icon {
+    background: color-mix(in oklab, var(--surface) 70%, transparent);
+  }
+
+  .item-card__icon > svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .item-card__content {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .item-card__title,
+  .item-card__description {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .item-card__title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+  }
+
+  .item-card__description {
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .item-card__action {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+  }
+
+  .item-card__action > svg {
+    width: 1rem;
+    height: 1rem;
+    color: var(--muted);
+  }
+
+  /* Pressable cards: rendered as a button or a link through the render prop. */
+  :is(button, a).item-card {
+    cursor: var(--cursor-interactive);
+    outline: none;
+    transition: background-color 150ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (hover: hover) {
+    :is(button, a).item-card:hover {
+      background: var(--surface-hover);
+    }
+  }
+
+  :is(button, a).item-card:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  :is(button, a).item-card:is(:disabled, [aria-disabled="true"]) {
+    opacity: var(--disabled-opacity);
+    pointer-events: none;
+  }
+}

@@ -1,0 +1,482 @@
+@layer components {
+  .agent-progress {
+    --agent-progress-duration: 150ms;
+    --agent-progress-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --agent-progress-status-duration: 200ms;
+    --agent-progress-check-duration: 250ms;
+    --agent-progress-check-delay: 50ms;
+    --agent-progress-check-ease: cubic-bezier(0.33, 1, 0.68, 1);
+    --agent-progress-indicator-duration: 200ms;
+    --agent-progress-spring: linear(0, 0.139 10%, 0.375 20%, 0.584 30%, 0.739 40%, 0.843 50%, 0.909 60%, 0.948 70%, 0.972 80%, 0.989 90%, 1);
+    --agent-progress-spring-duration: 350ms;
+    --agent-progress-unfold-delay: 0s;
+    --agent-progress-enter-duration: 240ms;
+    --agent-progress-enter-offset: var(--spacing);
+    --agent-progress-enter-stagger: 40ms;
+    --agent-progress-inset: calc(var(--spacing) * 4);
+    --agent-progress-header-gap: calc(var(--spacing) * 3);
+    --agent-progress-mark-size: calc(var(--spacing) * 5);
+    --agent-progress-active-inset: var(--spacing);
+    --agent-progress-line: color-mix(in oklab, var(--foreground) 16%, transparent);
+    --agent-progress-line-pending: color-mix(in oklab, var(--foreground) 32%, transparent);
+    --agent-progress-row: calc(var(--spacing) * 8);
+    width: 100%;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .agent-progress--card {
+    overflow: clip;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) * 2.5);
+    background: var(--surface);
+    color: var(--surface-foreground);
+  }
+
+  .agent-progress--plain {
+    --agent-progress-inset: 0px;
+  }
+
+  .agent-progress--sm {
+    --agent-progress-header-gap: calc(var(--spacing) * 2);
+    --agent-progress-mark-size: calc(var(--spacing) * 4);
+    --agent-progress-active-inset: calc(var(--spacing) * 0.75);
+    --agent-progress-row: calc(var(--spacing) * 7);
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  /* Header: [mark] [text] [action and chevron], shared by the row, heading and button. */
+  .agent-progress__header-row,
+  .agent-progress__heading,
+  .agent-progress__header {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .agent-progress__header-row > .agent-progress__heading,
+  .agent-progress__heading > .agent-progress__header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    grid-template-columns: subgrid;
+  }
+
+  .agent-progress__header {
+    align-items: center;
+    padding: calc(var(--spacing) * 3.5) var(--agent-progress-inset);
+    background: transparent;
+    outline: none;
+    row-gap: calc(var(--spacing) * 0.5);
+    text-align: start;
+    transition: background-color var(--agent-progress-duration) var(--agent-progress-ease);
+  }
+
+  .agent-progress--plain .agent-progress__header {
+    padding-block: calc(var(--spacing) * 0.5);
+  }
+
+  .agent-progress--card .agent-progress__header[data-hovered] {
+    background: color-mix(in oklab, var(--default) 45%, transparent);
+  }
+
+  .agent-progress--card .agent-progress__header[data-pressed] {
+    background: color-mix(in oklab, var(--default) 75%, transparent);
+  }
+
+  .agent-progress__header[data-focus-visible] {
+    border-radius: calc(var(--radius) * 2.4);
+    box-shadow: none;
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+
+  .agent-progress--plain .agent-progress__header[data-focus-visible] {
+    border-radius: calc(var(--radius) * 0.75);
+    outline-offset: 2px;
+  }
+
+  .agent-progress__title {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    font-weight: 500;
+    grid-column: 1 / 3;
+    grid-row: 1;
+    -webkit-line-clamp: 2;
+  }
+
+  .agent-progress__status-mark {
+    --agent-progress-mark-size: calc(var(--spacing) * 4);
+    --agent-progress-active-inset: calc(var(--spacing) * 0.75);
+    display: flex;
+    width: var(--agent-progress-mark-size);
+    height: var(--agent-progress-mark-size);
+    align-items: center;
+    justify-content: center;
+    grid-column: 1;
+    grid-row: 2;
+    margin-inline-end: calc(var(--spacing) * 1.5);
+  }
+
+  .agent-progress__status-icon,
+  .agent-progress__task-icon {
+    width: calc(var(--agent-progress-mark-size) * 0.8);
+    height: calc(var(--agent-progress-mark-size) * 0.8);
+  }
+
+  .agent-progress__summary {
+    display: flex;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    grid-column: 1 / 3;
+    grid-row: 2;
+    line-height: 1rem;
+    white-space: nowrap;
+  }
+
+  .agent-progress__status-mark ~ .agent-progress__summary {
+    grid-column: 2;
+  }
+
+  .agent-progress__summary-status {
+    flex-shrink: 0;
+    color: var(--foreground);
+    font-weight: 500;
+  }
+
+  .agent-progress__summary-detail {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .agent-progress__summary-status:not([data-hidden]) + .agent-progress__summary-detail::before {
+    margin-inline: 0.375em;
+    content: "·";
+    content: "·" / "";
+  }
+
+  .agent-progress__summary-status[data-hidden],
+  .agent-progress__task-status,
+  .agent-progress__announcer {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .agent-progress__indicator {
+    width: 1rem;
+    height: 1rem;
+    color: var(--muted);
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    justify-self: end;
+    margin-inline-start: var(--agent-progress-header-gap);
+    transition: rotate var(--agent-progress-indicator-duration) var(--agent-progress-ease);
+  }
+
+  .agent-progress__header-action {
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    align-self: center;
+    gap: calc(var(--spacing) * 2);
+    grid-column: 3;
+    grid-row: 1;
+    margin-inline: var(--agent-progress-header-gap) calc(var(--agent-progress-inset) + var(--agent-progress-header-gap) + 1rem);
+  }
+
+  .agent-progress__content {
+    transition:
+      height var(--agent-progress-spring-duration) var(--agent-progress-spring),
+      opacity var(--agent-progress-duration) var(--agent-progress-ease);
+  }
+
+  .agent-progress__body {
+    padding: calc(var(--spacing) * 2.25) var(--agent-progress-inset);
+    border-block-start: 1px solid var(--separator);
+  }
+
+  .agent-progress__list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .agent-progress__task {
+    display: flex;
+    gap: calc(var(--spacing) * 2);
+  }
+
+  .agent-progress__task-indicator {
+    position: relative;
+    display: flex;
+    width: var(--agent-progress-mark-size);
+    flex-shrink: 0;
+    align-items: center;
+    flex-direction: column;
+    padding-block-start: calc((var(--agent-progress-row) - var(--agent-progress-mark-size)) / 2);
+  }
+
+  /* The line reaches from below this mark to above the next one. */
+  .agent-progress__task:not(:last-child) > .agent-progress__task-indicator::after {
+    width: 1px;
+    flex: 1;
+    background: var(--agent-progress-line);
+    content: "";
+    margin-block: 3px calc((var(--agent-progress-row) - var(--agent-progress-mark-size)) / -2 + 3px);
+  }
+
+  .agent-progress__task:not(:last-child):not([data-status="complete"], [data-status="skipped"]) > .agent-progress__task-indicator::after {
+    background: repeating-linear-gradient(to bottom, var(--agent-progress-line-pending) 0 3px, transparent 3px 6px);
+  }
+
+  .agent-progress__task-mark {
+    position: relative;
+    display: flex;
+    width: var(--agent-progress-mark-size);
+    height: var(--agent-progress-mark-size);
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--muted);
+  }
+
+  .agent-progress__task-mark[data-animated] {
+    animation: agent-progress-mark var(--agent-progress-status-duration) var(--agent-progress-ease);
+  }
+
+  .agent-progress__task-mark > svg:not(.agent-progress__task-icon) {
+    width: 60%;
+    height: 60%;
+  }
+
+  .agent-progress__task-mark[data-status="pending"] > svg {
+    width: 75%;
+    height: 75%;
+    stroke-dasharray: 1.8 1.7;
+    stroke-width: 1.25;
+  }
+
+  .agent-progress__task-mark:is([data-status="complete"], [data-status="skipped"], [data-status="interrupted"]) {
+    background: var(--default);
+  }
+
+  .agent-progress__task-mark[data-status="complete"][data-animated] > svg path {
+    animation: agent-progress-check var(--agent-progress-check-duration) var(--agent-progress-check-ease) var(--agent-progress-check-delay) backwards;
+    stroke-dasharray: 14;
+  }
+
+  .agent-progress__task-mark[data-status="error"] {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+
+  .agent-progress__task-mark[data-status="requires-action"] {
+    background: var(--warning-soft);
+    color: var(--warning);
+  }
+
+  .agent-progress__task-mark[data-status="interrupted"]::before {
+    width: 35%;
+    height: 35%;
+    border-radius: 1px;
+    background: currentColor;
+    content: "";
+  }
+
+  .agent-progress__task-mark[data-status="active"] {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .agent-progress__task-mark[data-status="active"]::before {
+    position: absolute;
+    border: 1.75px solid color-mix(in oklab, currentColor 25%, transparent);
+    border-radius: 50%;
+    border-block-start-color: currentColor;
+    border-inline-end-color: currentColor;
+    animation: agent-progress-spin 800ms linear infinite;
+    content: "";
+    inset: var(--agent-progress-active-inset);
+  }
+
+  .agent-progress__task-body {
+    position: relative;
+    display: grid;
+    min-width: 0;
+    flex: 1;
+    align-content: start;
+    column-gap: calc(var(--spacing) * 3);
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: calc((var(--agent-progress-row) - 1lh) / 2);
+  }
+
+  .agent-progress__task-body > * {
+    grid-column: 1 / -1;
+  }
+
+  .agent-progress__task-body > .agent-progress__task-title {
+    grid-column: 1;
+    grid-row: 1;
+    overflow-wrap: anywhere;
+    transition: color var(--agent-progress-duration) var(--agent-progress-ease);
+  }
+
+  .agent-progress__task:is([data-status="pending"], [data-status="skipped"]) .agent-progress__task-title {
+    color: var(--muted);
+  }
+
+  .agent-progress__task:is([data-status="active"], [data-status="requires-action"]) .agent-progress__task-title {
+    font-weight: 500;
+  }
+
+  .agent-progress__task-body > .agent-progress__task-meta {
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .agent-progress__task-description {
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .agent-progress__task[data-status="error"] .agent-progress__task-description {
+    color: var(--danger);
+  }
+
+  .agent-progress__task[data-status="requires-action"] {
+    --agent-progress-unfold-delay: var(--agent-progress-duration);
+  }
+
+  .agent-progress__task-actions-frame {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+
+  .agent-progress__task-actions-frame[data-entering] {
+    animation: agent-progress-unfold var(--agent-progress-spring-duration) var(--agent-progress-spring) var(--agent-progress-unfold-delay) backwards;
+  }
+
+  .agent-progress__task-actions-frame[data-entering] > .agent-progress__task-actions {
+    overflow: clip;
+  }
+
+  .agent-progress__task-actions {
+    display: flex;
+    min-height: 0;
+    flex-wrap: wrap;
+    gap: calc(var(--spacing) * 2);
+    padding-block-start: calc(var(--spacing) * 2);
+  }
+
+  .agent-progress__task-content {
+    padding-block-start: calc(var(--spacing) * 2);
+  }
+
+  .agent-progress__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+    padding: calc(var(--spacing) * 3) var(--agent-progress-inset);
+    border-block-start: 1px solid var(--separator);
+  }
+
+  .agent-progress :is(.agent-progress__status-mark, .agent-progress__summary-status, .agent-progress__summary-detail, .agent-progress__header-action, .agent-progress__footer)[data-entering] {
+    animation: agent-progress-fade var(--agent-progress-status-duration) var(--agent-progress-ease);
+  }
+
+  .agent-progress :is(.agent-progress__task, .agent-progress__task-content)[data-entering] {
+    animation: agent-progress-rise var(--agent-progress-enter-duration) var(--agent-progress-ease) backwards;
+    animation-delay: calc(var(--agent-progress-enter-index, 0) * var(--agent-progress-enter-stagger));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .agent-progress {
+      --agent-progress-check-duration: 0s;
+      --agent-progress-check-delay: 0s;
+      --agent-progress-enter-duration: 200ms;
+      --agent-progress-enter-offset: 0px;
+      --agent-progress-indicator-duration: 0s;
+      --agent-progress-spring-duration: 1ms;
+    }
+
+    .agent-progress__header {
+      transition: none;
+    }
+
+    .agent-progress__task-mark[data-animated] {
+      animation-name: agent-progress-fade;
+    }
+
+    .agent-progress__task-mark[data-status="active"]::before {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .agent-progress__task-mark {
+      border: 1px solid CanvasText;
+      color: CanvasText;
+    }
+
+    .agent-progress__task-mark[data-status="active"] {
+      border-color: Highlight;
+      color: Highlight;
+    }
+  }
+}
+
+@keyframes agent-progress-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes agent-progress-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes agent-progress-mark {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+@keyframes agent-progress-check {
+  from {
+    stroke-dashoffset: 14;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes agent-progress-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--agent-progress-enter-offset);
+  }
+}
+
+@keyframes agent-progress-unfold {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}

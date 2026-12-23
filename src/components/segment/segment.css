@@ -1,0 +1,109 @@
+@layer components {
+  .segment {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    padding: 2px;
+    border-radius: calc(var(--radius) * 3);
+    background: var(--fill, var(--default));
+  }
+
+  .segment__item {
+    position: relative;
+    display: inline-flex;
+    height: 2rem;
+    flex: 1 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding-inline: 0.75rem;
+    border-radius: calc(var(--radius) * 3);
+    color: var(--muted);
+    cursor: var(--cursor-interactive);
+    font-size: 0.875rem;
+    font-weight: 500;
+    isolation: isolate;
+    outline: none;
+    transition: color 150ms ease, opacity 150ms ease;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .segment__item--sm {
+    height: 1.75rem;
+    padding-inline: 0.625rem;
+    font-size: 0.75rem;
+  }
+
+  .segment__item--lg {
+    height: 2.5rem;
+    padding-inline: 1rem;
+  }
+
+  .segment__item svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+  }
+
+  .segment__item[data-hovered]:not([data-selected]) {
+    opacity: 0.7;
+  }
+
+  .segment__item[data-selected] {
+    color: var(--segment-foreground);
+  }
+
+  .segment__item--ghost[data-selected] {
+    color: var(--accent-foreground);
+  }
+
+  .segment__item[data-focus-visible] {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+  }
+
+  .segment__item[data-disabled] {
+    cursor: var(--cursor-disabled);
+    opacity: var(--disabled-opacity);
+  }
+
+  .segment__indicator {
+    position: absolute;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--segment);
+    box-shadow: var(--surface-shadow);
+    inset: 0;
+    transition: translate 220ms cubic-bezier(0.32, 0.72, 0, 1), width 220ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .segment__indicator--ghost {
+    background: var(--accent);
+    box-shadow: none;
+  }
+
+  .segment--ghost {
+    background: transparent;
+  }
+
+  .segment__separator {
+    position: absolute;
+    width: 1px;
+    height: 40%;
+    background: var(--separator);
+    inset-inline-start: 0;
+  }
+
+  .segment__item[data-selected] > .segment__separator,
+  .segment__item[data-selected] + .segment__item > .segment__separator {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .segment__item,
+    .segment__indicator {
+      transition: none;
+    }
+  }
+}
