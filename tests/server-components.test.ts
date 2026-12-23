@@ -1,12 +1,17 @@
 // @vitest-environment node
-import {readdirSync, readFileSync} from "node:fs";
 import {expect, it} from "vitest";
 
-const src = new URL("../src/", import.meta.url);
-const files = readdirSync(src, {encoding: "utf8", recursive: true})
-  .filter((name) => /\.tsx?$/.test(name))
-  .map((name) => ({code: readFileSync(new URL(name, src), "utf8"), name}));
+const sources = import.meta.glob<string>("../src/**/*.{ts,tsx}", {
+  eager: true,
+  import: "default",
+  query: "?raw",
+});
+const files = Object.entries(sources).map(([name, code]) => ({code, name}));
 const isClient = (code: string) => code.startsWith('"use client"');
+
+it("finds the source files", () => {
+  expect(files.length).toBeGreaterThan(40);
+});
 
 it("marks every file that runs React as client code", () => {
   const unmarked = files.filter(({code}) => {
