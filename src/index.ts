@@ -2,6 +2,7 @@ export * from "./components/action-bar/index.ts";
 export * from "./components/agent-progress/index.ts";
 export * from "./components/app-layout/index.ts";
 export * from "./components/chat-loader/index.ts";
+export * from "./components/data-grid/index.ts";
 export * from "./components/floating-toc/index.ts";
 export * from "./components/hover-card/index.ts";
 export * from "./components/item-card-group/index.ts";
