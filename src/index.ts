@@ -1,4 +1,5 @@
 export * from "./components/action-bar/index.ts";
+export * from "./components/agenda/index.ts";
 export * from "./components/agent-progress/index.ts";
 export * from "./components/app-layout/index.ts";
 export * from "./components/chat-loader/index.ts";
