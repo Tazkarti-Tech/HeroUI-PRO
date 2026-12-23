@@ -19,7 +19,7 @@ export interface ItemCardGroupProps extends ComponentPropsWithRef<"div"> {
   columns?: 2 | 3;
 }
 
-function ItemCardGroupRoot({
+export function ItemCardGroupRoot({
   children,
   className,
   columns = 2,
@@ -65,7 +65,7 @@ function ItemCardGroupRoot({
 }
 ItemCardGroupRoot.displayName = "ItemCardGroup";
 
-function ItemCardGroupHeader({className, ...props}: ComponentPropsWithRef<"div">) {
+export function ItemCardGroupHeader({className, ...props}: ComponentPropsWithRef<"div">) {
   return (
     <div
       className={cx("item-card-group__header", className)}
@@ -76,7 +76,7 @@ function ItemCardGroupHeader({className, ...props}: ComponentPropsWithRef<"div">
 }
 ItemCardGroupHeader.displayName = "ItemCardGroup.Header";
 
-function ItemCardGroupTitle({className, ...props}: ComponentPropsWithRef<"h3">) {
+export function ItemCardGroupTitle({className, ...props}: ComponentPropsWithRef<"h3">) {
   const {titleId} = use(GroupContext);
 
   return (
@@ -90,7 +90,7 @@ function ItemCardGroupTitle({className, ...props}: ComponentPropsWithRef<"h3">) 
 }
 ItemCardGroupTitle.displayName = "ItemCardGroup.Title";
 
-function ItemCardGroupDescription({className, ...props}: ComponentPropsWithRef<"p">) {
+export function ItemCardGroupDescription({className, ...props}: ComponentPropsWithRef<"p">) {
   return (
     <p
       className={cx("item-card-group__description", className)}
@@ -100,10 +100,3 @@ function ItemCardGroupDescription({className, ...props}: ComponentPropsWithRef<"
   );
 }
 ItemCardGroupDescription.displayName = "ItemCardGroup.Description";
-
-export const ItemCardGroup = Object.assign(ItemCardGroupRoot, {
-  Description: ItemCardGroupDescription,
-  Header: ItemCardGroupHeader,
-  Root: ItemCardGroupRoot,
-  Title: ItemCardGroupTitle,
-});

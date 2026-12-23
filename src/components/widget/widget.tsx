@@ -10,22 +10,22 @@ import {cx} from "../../utils/cx.ts";
 export interface WidgetProps
   extends ComponentPropsWithRef<"div">, Pick<DOMRenderProps<"div", undefined>, "render"> {}
 
-function WidgetRoot({className, ...props}: WidgetProps) {
+export function WidgetRoot({className, ...props}: WidgetProps) {
   return <dom.div className={cx("widget", className)} data-slot="widget" {...props} />;
 }
 WidgetRoot.displayName = "Widget";
 
-function WidgetHeader({className, ...props}: ComponentPropsWithRef<"div">) {
+export function WidgetHeader({className, ...props}: ComponentPropsWithRef<"div">) {
   return <div className={cx("widget__header", className)} data-slot="widget-header" {...props} />;
 }
 WidgetHeader.displayName = "Widget.Header";
 
-function WidgetTitle({className, ...props}: ComponentPropsWithRef<"span">) {
+export function WidgetTitle({className, ...props}: ComponentPropsWithRef<"span">) {
   return <span className={cx("widget__title", className)} data-slot="widget-title" {...props} />;
 }
 WidgetTitle.displayName = "Widget.Title";
 
-function WidgetDescription({className, ...props}: ComponentPropsWithRef<"span">) {
+export function WidgetDescription({className, ...props}: ComponentPropsWithRef<"span">) {
   return (
     <span
       className={cx("widget__description", className)}
@@ -36,17 +36,17 @@ function WidgetDescription({className, ...props}: ComponentPropsWithRef<"span">)
 }
 WidgetDescription.displayName = "Widget.Description";
 
-function WidgetContent({className, ...props}: ComponentPropsWithRef<"div">) {
+export function WidgetContent({className, ...props}: ComponentPropsWithRef<"div">) {
   return <div className={cx("widget__content", className)} data-slot="widget-content" {...props} />;
 }
 WidgetContent.displayName = "Widget.Content";
 
-function WidgetFooter({className, ...props}: ComponentPropsWithRef<"div">) {
+export function WidgetFooter({className, ...props}: ComponentPropsWithRef<"div">) {
   return <div className={cx("widget__footer", className)} data-slot="widget-footer" {...props} />;
 }
 WidgetFooter.displayName = "Widget.Footer";
 
-function WidgetLegend({className, ...props}: ComponentPropsWithRef<"div">) {
+export function WidgetLegend({className, ...props}: ComponentPropsWithRef<"div">) {
   return <div className={cx("widget__legend", className)} data-slot="widget-legend" {...props} />;
 }
 WidgetLegend.displayName = "Widget.Legend";
@@ -56,7 +56,7 @@ export interface WidgetLegendItemProps extends Omit<ComponentPropsWithRef<"div">
   color: string;
 }
 
-function WidgetLegendItem({children, className, color, ...props}: WidgetLegendItemProps) {
+export function WidgetLegendItem({children, className, color, ...props}: WidgetLegendItemProps) {
   return (
     <div
       className={cx("widget__legend-item", className)}
@@ -73,14 +73,3 @@ function WidgetLegendItem({children, className, color, ...props}: WidgetLegendIt
   );
 }
 WidgetLegendItem.displayName = "Widget.LegendItem";
-
-export const Widget = Object.assign(WidgetRoot, {
-  Content: WidgetContent,
-  Description: WidgetDescription,
-  Footer: WidgetFooter,
-  Header: WidgetHeader,
-  Legend: WidgetLegend,
-  LegendItem: WidgetLegendItem,
-  Root: WidgetRoot,
-  Title: WidgetTitle,
-});

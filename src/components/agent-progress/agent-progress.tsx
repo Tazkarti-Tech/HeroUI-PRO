@@ -168,7 +168,7 @@ export interface AgentProgressProps extends Omit<DisclosureProps, "children"> {
   size?: "sm" | "md";
 }
 
-function AgentProgressRoot({
+export function AgentProgressRoot({
   children,
   className,
   collapseOnComplete = true,
@@ -289,7 +289,7 @@ export interface AgentProgressHeaderProps extends DisclosureTriggerProps {
   ref?: Ref<HTMLButtonElement>;
 }
 
-function AgentProgressHeader({className, headingLevel = 3, ...props}: AgentProgressHeaderProps) {
+export function AgentProgressHeader({className, headingLevel = 3, ...props}: AgentProgressHeaderProps) {
   return (
     <Disclosure.Heading className="agent-progress__heading" level={headingLevel}>
       <Disclosure.Trigger
@@ -302,7 +302,7 @@ function AgentProgressHeader({className, headingLevel = 3, ...props}: AgentProgr
 }
 AgentProgressHeader.displayName = "AgentProgress.Header";
 
-function AgentProgressHeaderRow({className, ...props}: ComponentPropsWithRef<"div">) {
+export function AgentProgressHeaderRow({className, ...props}: ComponentPropsWithRef<"div">) {
   return (
     <div
       className={cx("agent-progress__header-row", className)}
@@ -313,7 +313,7 @@ function AgentProgressHeaderRow({className, ...props}: ComponentPropsWithRef<"di
 }
 AgentProgressHeaderRow.displayName = "AgentProgress.HeaderRow";
 
-function AgentProgressHeaderAction({className, ...props}: ComponentPropsWithRef<"div">) {
+export function AgentProgressHeaderAction({className, ...props}: ComponentPropsWithRef<"div">) {
   return (
     <Entering
       as="div"
@@ -325,7 +325,7 @@ function AgentProgressHeaderAction({className, ...props}: ComponentPropsWithRef<
 }
 AgentProgressHeaderAction.displayName = "AgentProgress.HeaderAction";
 
-function AgentProgressTitle({className, ...props}: ComponentPropsWithRef<"span">) {
+export function AgentProgressTitle({className, ...props}: ComponentPropsWithRef<"span">) {
   return (
     <span
       className={cx("agent-progress__title", className)}
@@ -375,7 +375,7 @@ function useHasChanged(value: unknown) {
   return hasChanged || value !== initial;
 }
 
-function AgentProgressStatusMark({children, className, ...props}: ComponentPropsWithRef<"span">) {
+export function AgentProgressStatusMark({children, className, ...props}: ComponentPropsWithRef<"span">) {
   const {status} = useRoot();
   const hasChanged = useHasChanged(status);
 
@@ -404,7 +404,7 @@ export interface AgentProgressSummaryProps extends ComponentPropsWithRef<"span">
   statusLabel?: ReactNode;
 }
 
-function AgentProgressSummary({
+export function AgentProgressSummary({
   children,
   className,
   statusLabel,
@@ -444,7 +444,7 @@ function AgentProgressSummary({
 }
 AgentProgressSummary.displayName = "AgentProgress.Summary";
 
-function AgentProgressIndicator({className, ...props}: DisclosureIndicatorProps) {
+export function AgentProgressIndicator({className, ...props}: DisclosureIndicatorProps) {
   return (
     <Disclosure.Indicator
       aria-hidden="true"
@@ -459,7 +459,7 @@ export interface AgentProgressContentProps extends DisclosureContentProps {
   ref?: Ref<HTMLDivElement>;
 }
 
-function AgentProgressContent({children, className, ref, ...props}: AgentProgressContentProps) {
+export function AgentProgressContent({children, className, ref, ...props}: AgentProgressContentProps) {
   const {contentRef} = useRoot();
 
   return (
@@ -479,7 +479,7 @@ export interface AgentProgressListProps extends ComponentPropsWithRef<"ol"> {
   statusLabel?: (renderProps: AgentProgressTaskStatusLabelRenderProps) => ReactNode;
 }
 
-function AgentProgressList({className, statusLabel, ...props}: AgentProgressListProps) {
+export function AgentProgressList({className, statusLabel, ...props}: AgentProgressListProps) {
   return (
     <ListContext value={statusLabel}>
       <ol
@@ -503,7 +503,7 @@ export interface AgentProgressTaskProps extends ComponentPropsWithRef<"li"> {
   elapsed?: ReactNode;
 }
 
-function AgentProgressTask({
+export function AgentProgressTask({
   activeLabel,
   children,
   className,
@@ -578,7 +578,7 @@ export interface AgentProgressTaskIndicatorProps extends Omit<
   children?: ReactNode | ((renderProps: AgentProgressTaskIndicatorRenderProps) => ReactNode);
 }
 
-function AgentProgressTaskIndicator({
+export function AgentProgressTaskIndicator({
   children,
   className,
   ...props
@@ -606,7 +606,7 @@ function AgentProgressTaskIndicator({
 }
 AgentProgressTaskIndicator.displayName = "AgentProgress.TaskIndicator";
 
-function AgentProgressTaskTitle({
+export function AgentProgressTaskTitle({
   children,
   className,
   ref,
@@ -627,7 +627,7 @@ function AgentProgressTaskTitle({
 }
 AgentProgressTaskTitle.displayName = "AgentProgress.TaskTitle";
 
-function AgentProgressTaskDescription({className, ...props}: ComponentPropsWithRef<"div">) {
+export function AgentProgressTaskDescription({className, ...props}: ComponentPropsWithRef<"div">) {
   return (
     <div
       className={cx("agent-progress__task-description", className)}
@@ -638,7 +638,7 @@ function AgentProgressTaskDescription({className, ...props}: ComponentPropsWithR
 }
 AgentProgressTaskDescription.displayName = "AgentProgress.TaskDescription";
 
-function AgentProgressTaskMeta({children, className, ...props}: ComponentPropsWithRef<"div">) {
+export function AgentProgressTaskMeta({children, className, ...props}: ComponentPropsWithRef<"div">) {
   const {elapsed} = useTask();
   const content = children ?? elapsed;
 
@@ -656,7 +656,7 @@ function AgentProgressTaskMeta({children, className, ...props}: ComponentPropsWi
 }
 AgentProgressTaskMeta.displayName = "AgentProgress.TaskMeta";
 
-function AgentProgressTaskActions({className, ...props}: ComponentPropsWithRef<"div">) {
+export function AgentProgressTaskActions({className, ...props}: ComponentPropsWithRef<"div">) {
   return (
     <Entering as="div" className="agent-progress__task-actions-frame">
       <div
@@ -669,7 +669,7 @@ function AgentProgressTaskActions({className, ...props}: ComponentPropsWithRef<"
 }
 AgentProgressTaskActions.displayName = "AgentProgress.TaskActions";
 
-function AgentProgressTaskContent({className, ...props}: ComponentPropsWithRef<"div">) {
+export function AgentProgressTaskContent({className, ...props}: ComponentPropsWithRef<"div">) {
   return (
     <Entering
       as="div"
@@ -681,7 +681,7 @@ function AgentProgressTaskContent({className, ...props}: ComponentPropsWithRef<"
 }
 AgentProgressTaskContent.displayName = "AgentProgress.TaskContent";
 
-function AgentProgressFooter({className, ...props}: ComponentPropsWithRef<"div">) {
+export function AgentProgressFooter({className, ...props}: ComponentPropsWithRef<"div">) {
   return (
     <Entering
       as="div"
@@ -692,24 +692,3 @@ function AgentProgressFooter({className, ...props}: ComponentPropsWithRef<"div">
   );
 }
 AgentProgressFooter.displayName = "AgentProgress.Footer";
-
-export const AgentProgress = Object.assign(AgentProgressRoot, {
-  Content: AgentProgressContent,
-  Footer: AgentProgressFooter,
-  Header: AgentProgressHeader,
-  HeaderAction: AgentProgressHeaderAction,
-  HeaderRow: AgentProgressHeaderRow,
-  Indicator: AgentProgressIndicator,
-  List: AgentProgressList,
-  Root: AgentProgressRoot,
-  StatusMark: AgentProgressStatusMark,
-  Summary: AgentProgressSummary,
-  Task: AgentProgressTask,
-  TaskActions: AgentProgressTaskActions,
-  TaskContent: AgentProgressTaskContent,
-  TaskDescription: AgentProgressTaskDescription,
-  TaskIndicator: AgentProgressTaskIndicator,
-  TaskMeta: AgentProgressTaskMeta,
-  TaskTitle: AgentProgressTaskTitle,
-  Title: AgentProgressTitle,
-});

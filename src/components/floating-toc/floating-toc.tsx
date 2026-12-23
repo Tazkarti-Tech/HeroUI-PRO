@@ -47,7 +47,7 @@ export interface FloatingTocProps {
   closeDelay?: number;
 }
 
-function FloatingTocRoot({
+export function FloatingTocRoot({
   children,
   closeDelay = 300,
   defaultOpen = false,
@@ -84,7 +84,7 @@ function FloatingTocRoot({
 }
 FloatingTocRoot.displayName = "FloatingToc";
 
-function FloatingTocTrigger({className, ref, ...props}: ComponentPropsWithRef<"span">) {
+export function FloatingTocTrigger({className, ref, ...props}: ComponentPropsWithRef<"span">) {
   const {focusOnOpen, isOpen, placement, setOpen, triggerMode, triggerRef} =
     useFloatingToc("FloatingToc.Trigger");
   const spanRef = useObjectRef(ref);
@@ -137,7 +137,7 @@ export interface FloatingTocBarProps extends ComponentPropsWithRef<"span"> {
   level?: number;
 }
 
-function FloatingTocBar({active, className, level, style, ...props}: FloatingTocBarProps) {
+export function FloatingTocBar({active, className, level, style, ...props}: FloatingTocBarProps) {
   return (
     <span
       aria-hidden="true"
@@ -159,7 +159,7 @@ export interface FloatingTocContentProps extends Omit<
   ref?: React.Ref<HTMLElement>;
 }
 
-function FloatingTocContent({
+export function FloatingTocContent({
   "aria-label": ariaLabel = "Table of contents",
   children,
   className,
@@ -233,7 +233,7 @@ export interface FloatingTocItemProps extends ComponentPropsWithRef<"button"> {
   level?: number;
 }
 
-function FloatingTocItem({active, className, level, style, ...props}: FloatingTocItemProps) {
+export function FloatingTocItem({active, className, level, style, ...props}: FloatingTocItemProps) {
   return (
     <button
       aria-current={active ? "location" : undefined}
@@ -248,11 +248,3 @@ function FloatingTocItem({active, className, level, style, ...props}: FloatingTo
   );
 }
 FloatingTocItem.displayName = "FloatingToc.Item";
-
-export const FloatingToc = Object.assign(FloatingTocRoot, {
-  Bar: FloatingTocBar,
-  Content: FloatingTocContent,
-  Item: FloatingTocItem,
-  Root: FloatingTocRoot,
-  Trigger: FloatingTocTrigger,
-});

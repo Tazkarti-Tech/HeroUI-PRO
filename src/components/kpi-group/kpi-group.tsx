@@ -9,7 +9,7 @@ export interface KPIGroupProps extends ComponentPropsWithRef<"div"> {
   orientation?: "horizontal" | "vertical";
 }
 
-function KPIGroupRoot({className, orientation = "horizontal", ...props}: KPIGroupProps) {
+export function KPIGroupRoot({className, orientation = "horizontal", ...props}: KPIGroupProps) {
   return (
     <div
       className={cx("kpi-group", `kpi-group--${orientation}`, className)}
@@ -22,7 +22,7 @@ function KPIGroupRoot({className, orientation = "horizontal", ...props}: KPIGrou
 }
 KPIGroupRoot.displayName = "KPIGroup";
 
-function KPIGroupSeparator({className, ...props}: ComponentPropsWithRef<"span">) {
+export function KPIGroupSeparator({className, ...props}: ComponentPropsWithRef<"span">) {
   return (
     <span
       aria-hidden="true"
@@ -33,8 +33,3 @@ function KPIGroupSeparator({className, ...props}: ComponentPropsWithRef<"span">)
   );
 }
 KPIGroupSeparator.displayName = "KPIGroup.Separator";
-
-export const KPIGroup = Object.assign(KPIGroupRoot, {
-  Root: KPIGroupRoot,
-  Separator: KPIGroupSeparator,
-});

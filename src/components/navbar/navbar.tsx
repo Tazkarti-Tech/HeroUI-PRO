@@ -107,7 +107,7 @@ export interface NavbarProps extends ComponentPropsWithRef<"nav"> {
 
 const HEIGHTS: Record<NavbarSize, string> = {lg: "5rem", md: "4rem", sm: "3rem"};
 
-function NavbarRoot({
+export function NavbarRoot({
   children,
   className,
   defaultMenuOpen = false,
@@ -171,7 +171,7 @@ function NavbarRoot({
 }
 NavbarRoot.displayName = "Navbar";
 
-function NavbarHeader({className, ...props}: ComponentPropsWithRef<"header">) {
+export function NavbarHeader({className, ...props}: ComponentPropsWithRef<"header">) {
   const {maxWidth, size} = useNavbarContext("Navbar.Header");
 
   return (
@@ -192,12 +192,12 @@ NavbarHeader.displayName = "Navbar.Header";
 export interface NavbarBrandProps
   extends ComponentPropsWithRef<"div">, Pick<DOMRenderProps<"div", undefined>, "render"> {}
 
-function NavbarBrand({className, ...props}: NavbarBrandProps) {
+export function NavbarBrand({className, ...props}: NavbarBrandProps) {
   return <dom.div className={cx("navbar__brand", className)} data-slot="navbar-brand" {...props} />;
 }
 NavbarBrand.displayName = "Navbar.Brand";
 
-function NavbarContent({className, ...props}: ComponentPropsWithRef<"div">) {
+export function NavbarContent({className, ...props}: ComponentPropsWithRef<"div">) {
   return <div className={cx("navbar__content", className)} data-slot="navbar-content" {...props} />;
 }
 NavbarContent.displayName = "Navbar.Content";
@@ -250,7 +250,7 @@ function NavigationControl({
   return forceReload ? <RouterProvider navigate={hardNavigate}>{link}</RouterProvider> : link;
 }
 
-function NavbarItem(props: NavbarItemProps) {
+export function NavbarItem(props: NavbarItemProps) {
   const {size} = useNavbarContext("Navbar.Item");
 
   return (
@@ -259,12 +259,12 @@ function NavbarItem(props: NavbarItemProps) {
 }
 NavbarItem.displayName = "Navbar.Item";
 
-function NavbarLabel({className, ...props}: ComponentPropsWithRef<"span">) {
+export function NavbarLabel({className, ...props}: ComponentPropsWithRef<"span">) {
   return <span className={cx("navbar__label", className)} data-slot="navbar-label" {...props} />;
 }
 NavbarLabel.displayName = "Navbar.Label";
 
-function NavbarSeparator({className, ...props}: SeparatorProps) {
+export function NavbarSeparator({className, ...props}: SeparatorProps) {
   return (
     <Separator
       className={cx("navbar__separator", className as string | undefined)}
@@ -276,7 +276,7 @@ function NavbarSeparator({className, ...props}: SeparatorProps) {
 }
 NavbarSeparator.displayName = "Navbar.Separator";
 
-function NavbarSpacer({className, ...props}: ComponentPropsWithRef<"div">) {
+export function NavbarSpacer({className, ...props}: ComponentPropsWithRef<"div">) {
   return (
     <div
       aria-hidden="true"
@@ -298,7 +298,7 @@ export interface NavbarMenuToggleProps extends Omit<
   ref?: React.Ref<HTMLButtonElement>;
 }
 
-function NavbarMenuToggle({
+export function NavbarMenuToggle({
   children,
   className,
   srLabel = "Toggle navigation menu",
@@ -327,7 +327,7 @@ function NavbarMenuToggle({
 }
 NavbarMenuToggle.displayName = "Navbar.MenuToggle";
 
-function NavbarMenu({className, ...props}: ComponentPropsWithRef<"div">) {
+export function NavbarMenu({className, ...props}: ComponentPropsWithRef<"div">) {
   const {isMenuOpen, menuId} = useNavbarContext("Navbar.Menu");
   const ref = useRef<HTMLDivElement>(null);
   const {isExiting, isMounted} = usePresence(isMenuOpen, ref);
@@ -348,7 +348,7 @@ function NavbarMenu({className, ...props}: ComponentPropsWithRef<"div">) {
 }
 NavbarMenu.displayName = "Navbar.Menu";
 
-function NavbarMenuItem({onPress, ...props}: NavbarItemProps) {
+export function NavbarMenuItem({onPress, ...props}: NavbarItemProps) {
   const {setMenuOpen, size} = useNavbarContext("Navbar.MenuItem");
 
   return (
@@ -364,17 +364,3 @@ function NavbarMenuItem({onPress, ...props}: NavbarItemProps) {
   );
 }
 NavbarMenuItem.displayName = "Navbar.MenuItem";
-
-export const Navbar = Object.assign(NavbarRoot, {
-  Brand: NavbarBrand,
-  Content: NavbarContent,
-  Header: NavbarHeader,
-  Item: NavbarItem,
-  Label: NavbarLabel,
-  Menu: NavbarMenu,
-  MenuItem: NavbarMenuItem,
-  MenuToggle: NavbarMenuToggle,
-  Root: NavbarRoot,
-  Separator: NavbarSeparator,
-  Spacer: NavbarSpacer,
-});

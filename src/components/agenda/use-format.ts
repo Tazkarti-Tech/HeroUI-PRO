@@ -1,3 +1,5 @@
+"use client";
+
 import type {CalendarDate, CalendarDateTime} from "@internationalized/date";
 import type {AgendaTimeRange, AgendaView} from "./types.ts";
 

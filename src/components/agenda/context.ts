@@ -1,3 +1,5 @@
+"use client";
+
 import type {CalendarDate} from "@internationalized/date";
 import type {PointerEvent as ReactPointerEvent, RefObject} from "react";
 import type {AgendaFormat} from "./use-format.ts";

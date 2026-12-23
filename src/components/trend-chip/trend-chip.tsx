@@ -6,6 +6,7 @@ import type {ComponentPropsWithRef, ReactNode} from "react";
 import {Chip} from "@heroui/react";
 import {Children, createContext, isValidElement, use} from "react";
 
+import {isElementOf} from "../../utils/children.ts";
 import {cx} from "../../utils/cx.ts";
 import {ArrowDownIcon, ArrowUpIcon} from "../../utils/icons.tsx";
 
@@ -23,7 +24,7 @@ export interface TrendChipProps extends Omit<ChipProps, "children" | "color" | "
   children?: ReactNode;
 }
 
-function TrendChipRoot({
+export function TrendChipRoot({
   children,
   className,
   size = "sm",
@@ -33,11 +34,8 @@ function TrendChipRoot({
 }: TrendChipProps) {
   const parts = Children.toArray(children);
   const isPart = (child: ReactNode) =>
-    isValidElement(child) &&
-    (child.type === TrendChipIndicator ||
-      child.type === TrendChipPrefix ||
-      child.type === TrendChipSuffix);
-  const find = (type: unknown) => parts.filter((part) => isValidElement(part) && part.type === type);
+    [TrendChipIndicator, TrendChipPrefix, TrendChipSuffix].some((type) => isElementOf(child, type));
+  const find = (type: unknown) => parts.filter((part) => isElementOf(part, type));
   const indicator = find(TrendChipIndicator);
 
   return (
@@ -65,7 +63,7 @@ TrendChipRoot.displayName = "TrendChip";
 
 export type TrendChipIndicatorProps = ComponentPropsWithRef<"svg">;
 
-function TrendChipIndicator({children, className, ...props}: TrendChipIndicatorProps) {
+export function TrendChipIndicator({children, className, ...props}: TrendChipIndicatorProps) {
   const trend = use(TrendContext);
   const shared = {
     "aria-hidden": true,
@@ -88,7 +86,7 @@ TrendChipIndicator.displayName = "TrendChip.Indicator";
 
 export type TrendChipAffixProps = ComponentPropsWithRef<"span">;
 
-function TrendChipPrefix({className, ...props}: TrendChipAffixProps) {
+export function TrendChipPrefix({className, ...props}: TrendChipAffixProps) {
   return (
     <span
       className={cx("trend-chip__prefix", className)}
@@ -99,7 +97,7 @@ function TrendChipPrefix({className, ...props}: TrendChipAffixProps) {
 }
 TrendChipPrefix.displayName = "TrendChip.Prefix";
 
-function TrendChipSuffix({className, ...props}: TrendChipAffixProps) {
+export function TrendChipSuffix({className, ...props}: TrendChipAffixProps) {
   return (
     <span
       className={cx("trend-chip__suffix", className)}
@@ -109,10 +107,3 @@ function TrendChipSuffix({className, ...props}: TrendChipAffixProps) {
   );
 }
 TrendChipSuffix.displayName = "TrendChip.Suffix";
-
-export const TrendChip = Object.assign(TrendChipRoot, {
-  Indicator: TrendChipIndicator,
-  Prefix: TrendChipPrefix,
-  Root: TrendChipRoot,
-  Suffix: TrendChipSuffix,
-});

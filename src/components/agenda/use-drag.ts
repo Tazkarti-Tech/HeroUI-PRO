@@ -1,3 +1,5 @@
+"use client";
+
 import type {PointerEvent as ReactPointerEvent, RefObject} from "react";
 import type {AgendaDrag} from "./context.ts";
 import type {AgendaEvent, AgendaTimeRange, UseAgendaReturn} from "./types.ts";

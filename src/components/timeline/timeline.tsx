@@ -60,7 +60,7 @@ export interface TimelineProps extends ComponentPropsWithRef<"ol"> {
   itemAlign?: TimelineAlign;
 }
 
-function TimelineRoot({
+export function TimelineRoot({
   axis = "start",
   children,
   className,
@@ -111,7 +111,7 @@ export interface TimelineItemProps extends ComponentPropsWithRef<"li"> {
   side?: TimelineSide;
 }
 
-function TimelineItem({
+export function TimelineItem({
   align: alignProp,
   children,
   className,
@@ -150,7 +150,7 @@ function TimelineItem({
 }
 TimelineItem.displayName = "Timeline.Item";
 
-function TimelineRail({children, className, ...props}: ComponentPropsWithRef<"span">) {
+export function TimelineRail({children, className, ...props}: ComponentPropsWithRef<"span">) {
   return (
     <span className={cx("timeline__rail", className)} data-slot="timeline-rail" {...props}>
       {children ?? (
@@ -169,7 +169,7 @@ export interface TimelineMarkerProps extends ComponentPropsWithRef<"span"> {
   status?: TimelineStatus;
 }
 
-function TimelineMarker({children, className, status, ...props}: TimelineMarkerProps) {
+export function TimelineMarker({children, className, status, ...props}: TimelineMarkerProps) {
   const {size} = use(TimelineContext);
   const item = use(TimelineItemContext);
 
@@ -193,7 +193,7 @@ export interface TimelineConnectorProps extends ComponentPropsWithRef<"span"> {
   force?: boolean;
 }
 
-function TimelineConnector({className, force = false, ...props}: TimelineConnectorProps) {
+export function TimelineConnector({className, force = false, ...props}: TimelineConnectorProps) {
   const item = use(TimelineItemContext);
 
   if (item?.isLast && !force) return null;
@@ -213,7 +213,7 @@ export interface TimelineContentProps extends ComponentPropsWithRef<"div"> {
   side?: TimelineSide;
 }
 
-function TimelineContent({className, side, ...props}: TimelineContentProps) {
+export function TimelineContent({className, side, ...props}: TimelineContentProps) {
   const item = use(TimelineItemContext);
 
   return (
@@ -226,12 +226,3 @@ function TimelineContent({className, side, ...props}: TimelineContentProps) {
   );
 }
 TimelineContent.displayName = "Timeline.Content";
-
-export const Timeline = Object.assign(TimelineRoot, {
-  Connector: TimelineConnector,
-  Content: TimelineContent,
-  Item: TimelineItem,
-  Marker: TimelineMarker,
-  Rail: TimelineRail,
-  Root: TimelineRoot,
-});

@@ -1,3 +1,5 @@
+"use client";
+
 import type {CSSProperties, RefObject} from "react";
 import type {PinnedTableLayout} from "./pinned-table-layout.ts";
 

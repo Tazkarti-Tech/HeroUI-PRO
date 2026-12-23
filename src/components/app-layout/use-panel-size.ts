@@ -1,3 +1,5 @@
+"use client";
+
 import type {KeyboardEvent, PointerEvent, RefObject} from "react";
 
 import {useCallback, useEffect, useLayoutEffect, useRef, useState} from "react";

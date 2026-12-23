@@ -16,7 +16,7 @@ export interface ActionBarProps extends Omit<ToolbarProps, "children" | "classNa
   className?: string;
 }
 
-function ActionBarRoot({
+export function ActionBarRoot({
   "aria-label": ariaLabel = "Actions",
   children,
   className,
@@ -68,9 +68,6 @@ const part = (name: "prefix" | "content" | "suffix", displayName: string) => {
   return Part;
 };
 
-export const ActionBar = Object.assign(ActionBarRoot, {
-  Content: part("content", "ActionBar.Content"),
-  Prefix: part("prefix", "ActionBar.Prefix"),
-  Root: ActionBarRoot,
-  Suffix: part("suffix", "ActionBar.Suffix"),
-});
+export const ActionBarContent = part("content", "ActionBar.Content");
+export const ActionBarPrefix = part("prefix", "ActionBar.Prefix");
+export const ActionBarSuffix = part("suffix", "ActionBar.Suffix");

@@ -24,7 +24,7 @@ export interface HoverCardProps {
   isDisabled?: boolean;
 }
 
-function HoverCardRoot({
+export function HoverCardRoot({
   children,
   closeDelay = 300,
   defaultOpen,
@@ -54,7 +54,7 @@ const FOCUSABLE = "a[href], button, input, select, textarea, [tabindex]:not([tab
  * Wraps any content. When the content has its own link or button that stays the tab stop,
  * otherwise the wrapper becomes focusable so keyboard users can open the card too.
  */
-function HoverCardTrigger({children, className, ref, ...props}: ComponentPropsWithRef<"span">) {
+export function HoverCardTrigger({children, className, ref, ...props}: ComponentPropsWithRef<"span">) {
   const triggerRef = useObjectRef(ref);
   const [ownsFocus, setOwnsFocus] = useState(true);
   const {focusableProps} = useFocusable({}, triggerRef);
@@ -92,7 +92,7 @@ export interface HoverCardContentProps extends Omit<
   ref?: React.Ref<HTMLElement>;
 }
 
-function HoverCardContent({
+export function HoverCardContent({
   className,
   offset = 8,
   placement = "top",
@@ -115,7 +115,7 @@ export interface HoverCardArrowProps extends Omit<OverlayArrowProps, "children">
   ref?: React.Ref<HTMLDivElement>;
 }
 
-function HoverCardArrow({children, className, ...props}: HoverCardArrowProps) {
+export function HoverCardArrow({children, className, ...props}: HoverCardArrowProps) {
   return (
     <OverlayArrow
       className={composeClass(className, "hover-card__arrow")}
@@ -131,10 +131,3 @@ function HoverCardArrow({children, className, ...props}: HoverCardArrowProps) {
   );
 }
 HoverCardArrow.displayName = "HoverCard.Arrow";
-
-export const HoverCard = Object.assign(HoverCardRoot, {
-  Arrow: HoverCardArrow,
-  Content: HoverCardContent,
-  Root: HoverCardRoot,
-  Trigger: HoverCardTrigger,
-});

@@ -29,22 +29,6 @@ import {
   SidebarSurfaceContext,
   useSidebar,
 } from "./context.ts";
-import {
-  SidebarMenu,
-  SidebarMenuAction,
-  SidebarMenuActions,
-  SidebarMenuChip,
-  SidebarMenuHeader,
-  SidebarMenuIcon,
-  SidebarMenuIndicator,
-  SidebarMenuItem,
-  SidebarMenuItemContent,
-  SidebarMenuLabel,
-  SidebarMenuSection,
-  SidebarMenuTrigger,
-  SidebarSubmenu,
-} from "./sidebar-menu.tsx";
-import {SidebarPage, SidebarPages} from "./sidebar-pages.tsx";
 
 export interface SidebarProviderProps extends ComponentPropsWithRef<"div"> {
   open?: boolean;
@@ -65,7 +49,7 @@ export interface SidebarProviderProps extends ComponentPropsWithRef<"div"> {
   toggleShortcut?: string | false | null;
 }
 
-function SidebarProvider({
+export function SidebarProvider({
   children,
   className,
   collapsible = "icon",
@@ -140,7 +124,7 @@ const DESKTOP = {isMobileSheet: false, isRail: false};
 const RAIL = {isMobileSheet: false, isRail: true};
 const MOBILE_SHEET = {isMobileSheet: true, isRail: false};
 
-function SidebarRoot({className, ...props}: ComponentPropsWithRef<"aside">) {
+export function SidebarRoot({className, ...props}: ComponentPropsWithRef<"aside">) {
   const {collapsible, isOpen, side, variant} = useSidebar();
   const isOffcanvas = collapsible === "offcanvas";
   const state = {
@@ -178,14 +162,14 @@ function SidebarRoot({className, ...props}: ComponentPropsWithRef<"aside">) {
 }
 SidebarRoot.displayName = "Sidebar";
 
-function SidebarHeader({className, ...props}: ComponentPropsWithRef<"div">) {
+export function SidebarHeader({className, ...props}: ComponentPropsWithRef<"div">) {
   return (
     <div className={cx("sidebar__header", className)} data-slot="sidebar-header" {...props} />
   );
 }
 SidebarHeader.displayName = "Sidebar.Header";
 
-function SidebarContent({className, ...props}: ScrollShadowProps) {
+export function SidebarContent({className, ...props}: ScrollShadowProps) {
   return (
     <ScrollShadow
       hideScrollBar
@@ -197,7 +181,7 @@ function SidebarContent({className, ...props}: ScrollShadowProps) {
 }
 SidebarContent.displayName = "Sidebar.Content";
 
-function SidebarFooter({className, ...props}: ComponentPropsWithRef<"div">) {
+export function SidebarFooter({className, ...props}: ComponentPropsWithRef<"div">) {
   return (
     <div className={cx("sidebar__footer", className)} data-slot="sidebar-footer" {...props} />
   );
@@ -209,7 +193,7 @@ export interface SidebarGroupProps extends ComponentPropsWithRef<"div"> {
   closeMobileOnAction?: boolean;
 }
 
-function SidebarGroup({className, closeMobileOnAction = true, ...props}: SidebarGroupProps) {
+export function SidebarGroup({className, closeMobileOnAction = true, ...props}: SidebarGroupProps) {
   const id = useId();
   const [hasLabel, setHasLabel] = useState(false);
   const labelId = hasLabel ? id : undefined;
@@ -229,7 +213,7 @@ function SidebarGroup({className, closeMobileOnAction = true, ...props}: Sidebar
 }
 SidebarGroup.displayName = "Sidebar.Group";
 
-function SidebarGroupLabel({className, ...props}: ComponentPropsWithRef<"div">) {
+export function SidebarGroupLabel({className, ...props}: ComponentPropsWithRef<"div">) {
   const label = use(SidebarLabelContext);
 
   useLayoutEffect(() => {
@@ -249,7 +233,7 @@ function SidebarGroupLabel({className, ...props}: ComponentPropsWithRef<"div">) 
 }
 SidebarGroupLabel.displayName = "Sidebar.GroupLabel";
 
-function SidebarSeparator({className, ...props}: SeparatorProps) {
+export function SidebarSeparator({className, ...props}: SeparatorProps) {
   return (
     <Separator
       className={cx("sidebar__separator", className as string | undefined)}
@@ -260,7 +244,7 @@ function SidebarSeparator({className, ...props}: SeparatorProps) {
 }
 SidebarSeparator.displayName = "Sidebar.Separator";
 
-function SidebarTrigger({children, className, onPress, ...props}: ButtonProps) {
+export function SidebarTrigger({children, className, onPress, ...props}: ButtonProps) {
   const {isMobile, isMobileOpen, isOpen, side, toggleSidebar} = useSidebar();
 
   return (
@@ -285,7 +269,7 @@ function SidebarTrigger({children, className, onPress, ...props}: ButtonProps) {
 }
 SidebarTrigger.displayName = "Sidebar.Trigger";
 
-function SidebarRail({className, onClick, ...props}: ComponentPropsWithRef<"button">) {
+export function SidebarRail({className, onClick, ...props}: ComponentPropsWithRef<"button">) {
   const {collapsible, isOpen, side, toggleSidebar} = useSidebar();
 
   if (collapsible === "none") return null;
@@ -310,7 +294,7 @@ function SidebarRail({className, onClick, ...props}: ComponentPropsWithRef<"butt
 }
 SidebarRail.displayName = "Sidebar.Rail";
 
-function SidebarMain({className, ...props}: ComponentPropsWithRef<"main">) {
+export function SidebarMain({className, ...props}: ComponentPropsWithRef<"main">) {
   const {variant} = useSidebar();
 
   return (
@@ -329,7 +313,7 @@ export interface SidebarMobileProps extends ComponentPropsWithRef<"div"> {
   backdrop?: SheetBackdropProps["variant"];
 }
 
-function SidebarMobile({
+export function SidebarMobile({
   "aria-label": ariaLabel = "Navigation",
   backdrop = "blur",
   className,
@@ -375,7 +359,7 @@ export interface SidebarTooltipProps {
   closeDelay?: number;
 }
 
-function SidebarTooltip({
+export function SidebarTooltip({
   children,
   closeDelay = 0,
   content,
@@ -395,34 +379,3 @@ function SidebarTooltip({
   );
 }
 SidebarTooltip.displayName = "Sidebar.Tooltip";
-
-export const Sidebar = Object.assign(SidebarRoot, {
-  Content: SidebarContent,
-  Footer: SidebarFooter,
-  Group: SidebarGroup,
-  GroupLabel: SidebarGroupLabel,
-  Header: SidebarHeader,
-  Main: SidebarMain,
-  Menu: SidebarMenu,
-  MenuAction: SidebarMenuAction,
-  MenuActions: SidebarMenuActions,
-  MenuChip: SidebarMenuChip,
-  MenuHeader: SidebarMenuHeader,
-  MenuIcon: SidebarMenuIcon,
-  MenuIndicator: SidebarMenuIndicator,
-  MenuItem: SidebarMenuItem,
-  MenuItemContent: SidebarMenuItemContent,
-  MenuLabel: SidebarMenuLabel,
-  MenuSection: SidebarMenuSection,
-  MenuTrigger: SidebarMenuTrigger,
-  Mobile: SidebarMobile,
-  Page: SidebarPage,
-  Pages: SidebarPages,
-  Provider: SidebarProvider,
-  Rail: SidebarRail,
-  Root: SidebarRoot,
-  Separator: SidebarSeparator,
-  Submenu: SidebarSubmenu,
-  Tooltip: SidebarTooltip,
-  Trigger: SidebarTrigger,
-});

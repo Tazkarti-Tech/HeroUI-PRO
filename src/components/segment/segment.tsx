@@ -33,7 +33,7 @@ export interface SegmentProps extends Omit<
   onSelectionChange?: (key: Key) => void;
 }
 
-function SegmentRoot({
+export function SegmentRoot({
   className,
   defaultSelectedKey,
   onSelectionChange,
@@ -75,7 +75,7 @@ export interface SegmentItemProps extends Omit<ToggleButtonProps, "children"> {
   ref?: React.Ref<HTMLButtonElement>;
 }
 
-function SegmentItem({children, className, ...props}: SegmentItemProps) {
+export function SegmentItem({children, className, ...props}: SegmentItemProps) {
   const {size, variant} = use(SegmentContext);
 
   return (
@@ -103,7 +103,7 @@ function SegmentItem({children, className, ...props}: SegmentItemProps) {
 }
 SegmentItem.displayName = "Segment.Item";
 
-function SegmentSeparator({className, ...props}: ComponentPropsWithRef<"span">) {
+export function SegmentSeparator({className, ...props}: ComponentPropsWithRef<"span">) {
   return (
     <span
       aria-hidden="true"
@@ -114,9 +114,3 @@ function SegmentSeparator({className, ...props}: ComponentPropsWithRef<"span">) 
   );
 }
 SegmentSeparator.displayName = "Segment.Separator";
-
-export const Segment = Object.assign(SegmentRoot, {
-  Item: SegmentItem,
-  Root: SegmentRoot,
-  Separator: SegmentSeparator,
-});

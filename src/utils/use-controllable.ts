@@ -1,3 +1,5 @@
+"use client";
+
 import {useCallback, useRef, useState} from "react";
 
 /** State that is owned by the component until a `value` is passed. */

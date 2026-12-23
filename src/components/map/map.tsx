@@ -11,26 +11,6 @@ import {useEffect, useImperativeHandle, useMemo, useRef, useState} from "react";
 
 import {cx} from "../../utils/cx.ts";
 import {MapContext, removeMap} from "./context.ts";
-import {
-  MapCompassControl,
-  MapControlButton,
-  MapControlGroup,
-  MapControls,
-  MapControlSeparator,
-  MapFullscreenControl,
-  MapLocateControl,
-  MapZoomControl,
-} from "./controls.tsx";
-import {MapArc, MapClusterLayer, MapHeatmap, MapRoute, MapZone} from "./layers.tsx";
-import {
-  MapMarker,
-  MapMarkerContent,
-  MapMarkerDot,
-  MapMarkerLabel,
-  MapMarkerPopup,
-  MapMarkerTooltip,
-} from "./marker.tsx";
-import {MapPopup} from "./popup.tsx";
 import {useStable} from "./use-layers.ts";
 import {useMapTheme} from "./use-map-theme.ts";
 
@@ -112,7 +92,7 @@ const isSameViewport = (current: MapViewport, next: Partial<MapViewport>) =>
     (key) => next[key] === undefined || next[key] === current[key],
   );
 
-function MapRoot({
+export function MapRoot({
   "aria-label": ariaLabel,
   center,
   children,
@@ -271,27 +251,3 @@ function MapRoot({
   );
 }
 MapRoot.displayName = "Map";
-
-export const Map = Object.assign(MapRoot, {
-  Arc: MapArc,
-  ClusterLayer: MapClusterLayer,
-  CompassControl: MapCompassControl,
-  ControlButton: MapControlButton,
-  ControlGroup: MapControlGroup,
-  Controls: MapControls,
-  ControlSeparator: MapControlSeparator,
-  FullscreenControl: MapFullscreenControl,
-  Heatmap: MapHeatmap,
-  LocateControl: MapLocateControl,
-  Marker: MapMarker,
-  MarkerContent: MapMarkerContent,
-  MarkerDot: MapMarkerDot,
-  MarkerLabel: MapMarkerLabel,
-  MarkerPopup: MapMarkerPopup,
-  MarkerTooltip: MapMarkerTooltip,
-  Popup: MapPopup,
-  Root: MapRoot,
-  Route: MapRoute,
-  Zone: MapZone,
-  ZoomControl: MapZoomControl,
-});

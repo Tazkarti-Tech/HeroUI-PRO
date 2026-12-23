@@ -1,3 +1,5 @@
+"use client";
+
 import type {ComponentPropsWithRef, CSSProperties, KeyboardEvent, PointerEvent} from "react";
 import type {AgendaEvent} from "./types.ts";
 

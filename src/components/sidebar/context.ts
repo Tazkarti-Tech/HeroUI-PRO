@@ -1,3 +1,5 @@
+"use client";
+
 import type {Navigate} from "../../utils/navigation.ts";
 
 import {createContext, use} from "react";

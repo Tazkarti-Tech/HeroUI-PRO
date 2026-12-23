@@ -16,24 +16,8 @@ import {ChevronLeftIcon, ChevronRightIcon} from "../../utils/icons.tsx";
 import {Segment} from "../segment/index.ts";
 
 import {AgendaContext, AgendaDragContext, useAgendaContext} from "./context.ts";
-import {
-  AgendaMonthCell,
-  AgendaMonthEvent,
-  AgendaMonthGrid,
-  AgendaMonthRow,
-  AgendaMonthSpanningEvent,
-} from "./month-grid.tsx";
-import {
-  AgendaAllDayEvent,
-  AgendaAllDayLabel,
-  AgendaAllDaySection,
-  AgendaCurrentTimeIndicator,
-  AgendaDayColumn,
-  AgendaDayColumns,
-  AgendaTimedEvent,
-  AgendaTimeGrid,
-  AgendaWeekHeader,
-} from "./time-grid.tsx";
+import {AgendaMonthGrid} from "./month-grid.tsx";
+import {AgendaAllDaySection, AgendaTimeGrid, AgendaWeekHeader} from "./time-grid.tsx";
 import {useDrag} from "./use-drag.ts";
 import {useFormat} from "./use-format.ts";
 import {useSwipe} from "./use-swipe.ts";
@@ -124,7 +108,7 @@ function splitProps({
 /** The event to focus once the caller has applied a change from the keyboard. */
 type PendingFocus = {id: string} | (AgendaTimeRange & {known: Set<string>});
 
-function AgendaRoot<E extends AgendaEvent>(props: AgendaProps<E>) {
+export function AgendaRoot<E extends AgendaEvent>(props: AgendaProps<E>) {
   const [agenda, {children, className, ref, style, ...divProps}] = splitProps(
     props as unknown as AgendaProps,
   );
@@ -247,7 +231,7 @@ AgendaRoot.displayName = "Agenda";
 
 export interface AgendaHeaderProps extends ComponentPropsWithRef<"header"> {}
 
-function AgendaHeader({children, className, ...props}: AgendaHeaderProps) {
+export function AgendaHeader({children, className, ...props}: AgendaHeaderProps) {
   return (
     <header className={cx("agenda__header", className)} data-slot="agenda-header" {...props}>
       {children ?? (
@@ -264,7 +248,7 @@ AgendaHeader.displayName = "Agenda.Header";
 
 export interface AgendaHeadingProps extends ComponentPropsWithRef<"h1"> {}
 
-function AgendaHeading({children, className, ...props}: AgendaHeadingProps) {
+export function AgendaHeading({children, className, ...props}: AgendaHeadingProps) {
   const {date, format, view, visibleDays} = useAgendaContext();
   // A week across two months is named after the one with more days in it.
   const shown = view === "month" ? date : visibleDays[Math.floor(visibleDays.length / 2)]!;
@@ -287,7 +271,7 @@ export interface AgendaViewSelectorProps extends Omit<
   "defaultSelectedKey" | "onSelectionChange" | "selectedKey"
 > {}
 
-function AgendaViewSelector({
+export function AgendaViewSelector({
   children,
   className,
   size = "sm",
@@ -317,7 +301,7 @@ AgendaViewSelector.displayName = "Agenda.ViewSelector";
 
 export interface AgendaNavigationProps extends DivProps {}
 
-function AgendaNavigation({children, className, ...props}: AgendaNavigationProps) {
+export function AgendaNavigation({children, className, ...props}: AgendaNavigationProps) {
   return (
     <div className={cx("agenda__navigation", className)} data-slot="agenda-navigation" {...props}>
       {children ?? (
@@ -336,7 +320,7 @@ export interface AgendaNavButtonProps extends Omit<ButtonProps, "slot"> {
   slot: "previous" | "next";
 }
 
-function AgendaNavButton({children, className, onPress, slot, ...props}: AgendaNavButtonProps) {
+export function AgendaNavButton({children, className, onPress, slot, ...props}: AgendaNavButtonProps) {
   const {goToNext, goToPrevious} = useAgendaContext();
   const isPrevious = slot === "previous";
 
@@ -361,7 +345,7 @@ AgendaNavButton.displayName = "Agenda.NavButton";
 
 export interface AgendaTodayButtonProps extends ButtonProps {}
 
-function AgendaTodayButton({children, className, onPress, ...props}: AgendaTodayButtonProps) {
+export function AgendaTodayButton({children, className, onPress, ...props}: AgendaTodayButtonProps) {
   const {format, goToToday} = useAgendaContext();
 
   return (
@@ -383,7 +367,7 @@ AgendaTodayButton.displayName = "Agenda.TodayButton";
 
 export interface AgendaBodyProps extends DivProps {}
 
-function AgendaBody({children, className, ...props}: AgendaBodyProps) {
+export function AgendaBody({children, className, ...props}: AgendaBodyProps) {
   const {view} = useAgendaContext();
   const isMonth = view === "month";
 
@@ -407,28 +391,3 @@ function AgendaBody({children, className, ...props}: AgendaBodyProps) {
   );
 }
 AgendaBody.displayName = "Agenda.Body";
-
-export const Agenda = Object.assign(AgendaRoot, {
-  AllDayEvent: AgendaAllDayEvent,
-  AllDayLabel: AgendaAllDayLabel,
-  AllDaySection: AgendaAllDaySection,
-  Body: AgendaBody,
-  CurrentTimeIndicator: AgendaCurrentTimeIndicator,
-  DayColumn: AgendaDayColumn,
-  DayColumns: AgendaDayColumns,
-  Event: AgendaTimedEvent,
-  Header: AgendaHeader,
-  Heading: AgendaHeading,
-  MonthCell: AgendaMonthCell,
-  MonthEvent: AgendaMonthEvent,
-  MonthGrid: AgendaMonthGrid,
-  MonthRow: AgendaMonthRow,
-  MonthSpanningEvent: AgendaMonthSpanningEvent,
-  NavButton: AgendaNavButton,
-  Navigation: AgendaNavigation,
-  Root: AgendaRoot,
-  TimeGrid: AgendaTimeGrid,
-  TodayButton: AgendaTodayButton,
-  ViewSelector: AgendaViewSelector,
-  WeekHeader: AgendaWeekHeader,
-});

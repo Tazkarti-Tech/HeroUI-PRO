@@ -107,7 +107,7 @@ export function splitNumberProps<T extends NumberFormatProps>(props: T) {
   ] as const;
 }
 
-function NumberValueRoot(props: NumberValueProps) {
+export function NumberValueRoot(props: NumberValueProps) {
   const [format, {children, className, ...rest}] = splitNumberProps(props);
   const formatted = useFormattedNumber(format);
 
@@ -132,7 +132,7 @@ NumberValueRoot.displayName = "NumberValue";
 
 export type NumberValueAffixProps = ComponentPropsWithRef<"span">;
 
-const NumberValuePrefix = ({className, ...props}: NumberValueAffixProps) => (
+export const NumberValuePrefix = ({className, ...props}: NumberValueAffixProps) => (
   <span
     className={cx("number-value__prefix", className)}
     data-slot="number-value-prefix"
@@ -142,7 +142,7 @@ const NumberValuePrefix = ({className, ...props}: NumberValueAffixProps) => (
 
 NumberValuePrefix.displayName = "NumberValue.Prefix";
 
-const NumberValueSuffix = ({className, ...props}: NumberValueAffixProps) => (
+export const NumberValueSuffix = ({className, ...props}: NumberValueAffixProps) => (
   <span
     className={cx("number-value__suffix", className)}
     data-slot="number-value-suffix"
@@ -151,9 +151,3 @@ const NumberValueSuffix = ({className, ...props}: NumberValueAffixProps) => (
 );
 
 NumberValueSuffix.displayName = "NumberValue.Suffix";
-
-export const NumberValue = Object.assign(NumberValueRoot, {
-  Prefix: NumberValuePrefix,
-  Root: NumberValueRoot,
-  Suffix: NumberValueSuffix,
-});

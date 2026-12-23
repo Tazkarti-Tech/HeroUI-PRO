@@ -1,3 +1,5 @@
+"use client";
+
 import {composeRenderProps} from "react-aria-components";
 
 export type ClassValue = string | false | null | undefined;

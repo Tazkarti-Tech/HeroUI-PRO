@@ -57,7 +57,7 @@ export interface LoaderProps
   "aria-label"?: string;
 }
 
-function LoaderRoot({
+export function LoaderRoot({
   "aria-label": ariaLabel,
   children,
   className,
@@ -114,7 +114,7 @@ function LoaderRoot({
 }
 LoaderRoot.displayName = "Loader";
 
-function LoaderIndicator({children, className, ...props}: ComponentPropsWithRef<"svg">) {
+export function LoaderIndicator({children, className, ...props}: ComponentPropsWithRef<"svg">) {
   const {variant} = use(LoaderContext);
 
   return (
@@ -132,7 +132,7 @@ function LoaderIndicator({children, className, ...props}: ComponentPropsWithRef<
 }
 LoaderIndicator.displayName = "Loader.Indicator";
 
-function LoaderLabel({className, ...props}: ComponentPropsWithRef<"span">) {
+export function LoaderLabel({className, ...props}: ComponentPropsWithRef<"span">) {
   const {registerLabel} = use(LoaderContext);
 
   useLayoutEffect(() => registerLabel(), [registerLabel]);
@@ -140,9 +140,3 @@ function LoaderLabel({className, ...props}: ComponentPropsWithRef<"span">) {
   return <span className={cx("loader__label", className)} data-slot="loader-label" {...props} />;
 }
 LoaderLabel.displayName = "Loader.Label";
-
-export const Loader = Object.assign(LoaderRoot, {
-  Indicator: LoaderIndicator,
-  Label: LoaderLabel,
-  Root: LoaderRoot,
-});

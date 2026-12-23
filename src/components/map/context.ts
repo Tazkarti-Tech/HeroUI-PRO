@@ -1,3 +1,5 @@
+"use client";
+
 import type {Map as MapLibreMap} from "maplibre-gl";
 import type * as MapLibre from "maplibre-gl";
 import type {RefObject} from "react";

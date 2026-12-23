@@ -1,3 +1,5 @@
+"use client";
+
 import type {Key, LayoutInfo} from "react-aria-components";
 
 import {useLayoutEffect} from "react";

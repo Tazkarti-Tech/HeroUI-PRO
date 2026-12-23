@@ -1,3 +1,5 @@
+"use client";
+
 import {useCallback, useSyncExternalStore} from "react";
 
 /** Subscribes to a media query. Returns `false` on the server and during hydration. */

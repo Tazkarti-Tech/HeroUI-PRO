@@ -15,7 +15,7 @@ export interface ItemCardProps
   variant?: ItemCardVariant;
 }
 
-function ItemCardRoot({className, variant = "default", ...props}: ItemCardProps) {
+export function ItemCardRoot({className, variant = "default", ...props}: ItemCardProps) {
   return (
     <dom.div
       className={cx("item-card", `item-card--${variant}`, className)}
@@ -26,26 +26,26 @@ function ItemCardRoot({className, variant = "default", ...props}: ItemCardProps)
 }
 ItemCardRoot.displayName = "ItemCard";
 
-function ItemCardIcon({className, ...props}: ComponentPropsWithRef<"div">) {
+export function ItemCardIcon({className, ...props}: ComponentPropsWithRef<"div">) {
   return <div className={cx("item-card__icon", className)} data-slot="item-card-icon" {...props} />;
 }
 ItemCardIcon.displayName = "ItemCard.Icon";
 
-function ItemCardContent({className, ...props}: ComponentPropsWithRef<"div">) {
+export function ItemCardContent({className, ...props}: ComponentPropsWithRef<"div">) {
   return (
     <div className={cx("item-card__content", className)} data-slot="item-card-content" {...props} />
   );
 }
 ItemCardContent.displayName = "ItemCard.Content";
 
-function ItemCardTitle({className, ...props}: ComponentPropsWithRef<"span">) {
+export function ItemCardTitle({className, ...props}: ComponentPropsWithRef<"span">) {
   return (
     <span className={cx("item-card__title", className)} data-slot="item-card-title" {...props} />
   );
 }
 ItemCardTitle.displayName = "ItemCard.Title";
 
-function ItemCardDescription({className, ...props}: ComponentPropsWithRef<"span">) {
+export function ItemCardDescription({className, ...props}: ComponentPropsWithRef<"span">) {
   return (
     <span
       className={cx("item-card__description", className)}
@@ -56,18 +56,9 @@ function ItemCardDescription({className, ...props}: ComponentPropsWithRef<"span"
 }
 ItemCardDescription.displayName = "ItemCard.Description";
 
-function ItemCardAction({className, ...props}: ComponentPropsWithRef<"div">) {
+export function ItemCardAction({className, ...props}: ComponentPropsWithRef<"div">) {
   return (
     <div className={cx("item-card__action", className)} data-slot="item-card-action" {...props} />
   );
 }
 ItemCardAction.displayName = "ItemCard.Action";
-
-export const ItemCard = Object.assign(ItemCardRoot, {
-  Action: ItemCardAction,
-  Content: ItemCardContent,
-  Description: ItemCardDescription,
-  Icon: ItemCardIcon,
-  Root: ItemCardRoot,
-  Title: ItemCardTitle,
-});

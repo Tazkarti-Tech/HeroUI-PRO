@@ -120,7 +120,7 @@ export interface AppLayoutProps extends Omit<
   resizableAutoSaveId?: string;
 }
 
-function AppLayoutRoot({
+export function AppLayoutRoot({
   aside,
   asideDefaultSize = 20,
   asideMaxSize = 40,
@@ -436,7 +436,7 @@ export interface AppLayoutMenuToggleProps extends ButtonProps {
   tooltipProps?: AppLayoutTooltipProps;
 }
 
-function AppLayoutMenuToggle({
+export function AppLayoutMenuToggle({
   children,
   className,
   onPress,
@@ -478,7 +478,7 @@ export interface AppLayoutAsideTriggerProps extends ButtonProps {
   ref?: React.Ref<HTMLButtonElement>;
 }
 
-function AppLayoutAsideTrigger({
+export function AppLayoutAsideTrigger({
   children,
   className,
   closedTooltip,
@@ -519,14 +519,7 @@ function AppLayoutAsideTrigger({
 AppLayoutAsideTrigger.displayName = "AppLayout.AsideTrigger";
 
 /** Marks other content for the mobile aside sheet. `AppLayout` renders it there. */
-function AppLayoutMobileAside(_props: Pick<ComponentPropsWithRef<"div">, "children">) {
+export function AppLayoutMobileAside(_props: Pick<ComponentPropsWithRef<"div">, "children">) {
   return null;
 }
 AppLayoutMobileAside.displayName = "AppLayout.MobileAside";
-
-export const AppLayout = Object.assign(AppLayoutRoot, {
-  AsideTrigger: AppLayoutAsideTrigger,
-  MenuToggle: AppLayoutMenuToggle,
-  MobileAside: AppLayoutMobileAside,
-  Root: AppLayoutRoot,
-});

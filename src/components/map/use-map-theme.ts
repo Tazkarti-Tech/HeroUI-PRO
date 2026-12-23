@@ -1,3 +1,5 @@
+"use client";
+
 import type {MapTheme} from "./context.ts";
 
 import {useSyncExternalStore} from "react";

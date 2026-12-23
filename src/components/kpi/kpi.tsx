@@ -1,7 +1,7 @@
 "use client";
 
 import type {NumberValueProps} from "../number-value/number-value.tsx";
-import type {TrendChipProps} from "../trend-chip/trend-chip.tsx";
+import type {TrendChipProps} from "../trend-chip/index.ts";
 import type {SparkPoint} from "./sparkline.ts";
 import type {ButtonProps, CardProps, SeparatorProps} from "@heroui/react";
 import type {ComponentPropsWithRef, CSSProperties, PointerEvent, ReactNode} from "react";
@@ -12,7 +12,7 @@ import {createContext, use, useId, useMemo, useState} from "react";
 import {cx} from "../../utils/cx.ts";
 import {DotsVerticalIcon} from "../../utils/icons.tsx";
 import {splitNumberProps, useFormattedNumber} from "../number-value/number-value.tsx";
-import {TrendChip} from "../trend-chip/trend-chip.tsx";
+import {TrendChip} from "../trend-chip/index.ts";
 import {buildSparkline} from "./sparkline.ts";
 
 export type KPIStatus = "success" | "warning" | "danger";
@@ -21,7 +21,7 @@ const KPIContext = createContext<{titleId?: string}>({});
 
 export type KPIProps = CardProps;
 
-function KPIRoot({className, render, ...props}: KPIProps) {
+export function KPIRoot({className, render, ...props}: KPIProps) {
   const titleId = useId();
 
   return (
@@ -38,7 +38,7 @@ function KPIRoot({className, render, ...props}: KPIProps) {
 }
 KPIRoot.displayName = "KPI";
 
-function KPIHeader({className, ...props}: ComponentPropsWithRef<"div">) {
+export function KPIHeader({className, ...props}: ComponentPropsWithRef<"div">) {
   return <div className={cx("kpi__header", className)} data-slot="kpi-header" {...props} />;
 }
 KPIHeader.displayName = "KPI.Header";
@@ -47,7 +47,7 @@ export interface KPIIconProps extends ComponentPropsWithRef<"div"> {
   status?: KPIStatus;
 }
 
-function KPIIcon({className, status, ...props}: KPIIconProps) {
+export function KPIIcon({className, status, ...props}: KPIIconProps) {
   return (
     <div
       className={cx("kpi__icon", className)}
@@ -59,7 +59,7 @@ function KPIIcon({className, status, ...props}: KPIIconProps) {
 }
 KPIIcon.displayName = "KPI.Icon";
 
-function KPITitle({className, ...props}: ComponentPropsWithRef<"dt">) {
+export function KPITitle({className, ...props}: ComponentPropsWithRef<"dt">) {
   const {titleId} = use(KPIContext);
 
   return (
@@ -68,7 +68,7 @@ function KPITitle({className, ...props}: ComponentPropsWithRef<"dt">) {
 }
 KPITitle.displayName = "KPI.Title";
 
-function KPIContent({className, ...props}: ComponentPropsWithRef<"div">) {
+export function KPIContent({className, ...props}: ComponentPropsWithRef<"div">) {
   return <div className={cx("kpi__content", className)} data-slot="kpi-content" {...props} />;
 }
 KPIContent.displayName = "KPI.Content";
@@ -78,7 +78,7 @@ export interface KPIValueProps extends Omit<NumberValueProps, "children" | "ref"
   ref?: React.Ref<HTMLElement>;
 }
 
-function KPIValue(props: KPIValueProps) {
+export function KPIValue(props: KPIValueProps) {
   const [format, {children, className, ...rest}] = splitNumberProps(props);
   const formatted = useFormattedNumber(format);
 
@@ -90,7 +90,7 @@ function KPIValue(props: KPIValueProps) {
 }
 KPIValue.displayName = "KPI.Value";
 
-function KPITrend({className, ...props}: TrendChipProps) {
+export function KPITrend({className, ...props}: TrendChipProps) {
   return (
     <TrendChip
       className={cx("kpi__trend", className as string | undefined)}
@@ -108,7 +108,7 @@ export interface KPIProgressProps extends ComponentPropsWithRef<"div"> {
   status?: KPIStatus;
 }
 
-function KPIProgress({
+export function KPIProgress({
   "aria-label": ariaLabel,
   className,
   status = "success",
@@ -136,7 +136,7 @@ KPIProgress.displayName = "KPI.Progress";
 
 export interface KPIActionsProps extends ButtonProps {}
 
-function KPIActions({children, className, ...props}: KPIActionsProps) {
+export function KPIActions({children, className, ...props}: KPIActionsProps) {
   return (
     <div className="kpi__actions" data-slot="kpi-actions">
       <Button
@@ -183,7 +183,7 @@ export interface KPIChartProps extends Omit<ComponentPropsWithRef<"div">, "color
   baseValue?: number;
 }
 
-function KPIChart({
+export function KPIChart({
   baseValue,
   className,
   color = "currentColor",
@@ -290,7 +290,7 @@ function KPIChart({
 }
 KPIChart.displayName = "KPI.Chart";
 
-function KPISeparator({className, ...props}: SeparatorProps) {
+export function KPISeparator({className, ...props}: SeparatorProps) {
   return (
     <Separator
       className={cx("kpi__separator", className as string | undefined)}
@@ -301,22 +301,7 @@ function KPISeparator({className, ...props}: SeparatorProps) {
 }
 KPISeparator.displayName = "KPI.Separator";
 
-function KPIFooter({className, ...props}: ComponentPropsWithRef<"div">) {
+export function KPIFooter({className, ...props}: ComponentPropsWithRef<"div">) {
   return <div className={cx("kpi__footer", className)} data-slot="kpi-footer" {...props} />;
 }
 KPIFooter.displayName = "KPI.Footer";
-
-export const KPI = Object.assign(KPIRoot, {
-  Actions: KPIActions,
-  Chart: KPIChart,
-  Content: KPIContent,
-  Footer: KPIFooter,
-  Header: KPIHeader,
-  Icon: KPIIcon,
-  Progress: KPIProgress,
-  Root: KPIRoot,
-  Separator: KPISeparator,
-  Title: KPITitle,
-  Trend: KPITrend,
-  Value: KPIValue,
-});
