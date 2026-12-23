@@ -1,0 +1,219 @@
+@layer components {
+  .prompt-suggestion {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .prompt-suggestion__header,
+  .prompt-suggestion__group-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .prompt-suggestion__title,
+  .prompt-suggestion__description,
+  .prompt-suggestion__group-label,
+  .prompt-suggestion__group-description {
+    margin: 0;
+  }
+
+  .prompt-suggestion__title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 2rem;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  .prompt-suggestion__group-label {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5rem;
+  }
+
+  .prompt-suggestion__description,
+  .prompt-suggestion__group-description {
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+
+  .prompt-suggestion__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .prompt-suggestion__items--pill {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .prompt-suggestion__items--card {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: 0.75rem;
+  }
+
+  .prompt-suggestion__item {
+    display: flex;
+    min-width: 0;
+    border: 0;
+    outline: none;
+    color: inherit;
+    font-size: 0.875rem;
+    text-align: start;
+    text-decoration: none;
+    cursor: var(--cursor-interactive);
+    transition:
+      background-color 150ms var(--ease-out),
+      transform 250ms var(--ease-out);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .prompt-suggestion__item--pill {
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 100%;
+    min-height: 2.5rem;
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: min(20px, calc(var(--radius) * 2));
+    background: transparent;
+    line-height: 1.25rem;
+  }
+
+  .prompt-suggestion__item--card {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: min(24px, calc(var(--radius) * 2.5));
+    background: var(--surface);
+    box-shadow: var(--surface-shadow);
+  }
+
+  .prompt-suggestion__item--pill[data-hovered] {
+    background: var(--default);
+  }
+
+  .prompt-suggestion__item--card[data-hovered] {
+    background: color-mix(in oklab, var(--surface), var(--default) 50%);
+  }
+
+  .prompt-suggestion__item[data-pressed] {
+    transform: scale(0.98);
+  }
+
+  .prompt-suggestion__item[data-focus-visible] {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .prompt-suggestion__item[data-disabled] {
+    opacity: var(--disabled-opacity);
+    cursor: var(--cursor-disabled);
+  }
+
+  .prompt-suggestion__item-label {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .prompt-suggestion__item-label > svg {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .prompt-suggestion__item-end-icon {
+    flex-shrink: 0;
+    width: 0.875rem;
+    height: 0.875rem;
+    color: var(--muted);
+    opacity: 0;
+    transform: rotate(45deg) translateY(0.125rem);
+    transition:
+      opacity 150ms var(--ease-out),
+      transform 150ms var(--ease-out);
+  }
+
+  .prompt-suggestion__item-end-icon:dir(rtl) {
+    transform: rotate(-45deg) translateY(0.125rem);
+  }
+
+  [data-hovered] > .prompt-suggestion__item-end-icon,
+  [data-focus-visible] > .prompt-suggestion__item-end-icon {
+    opacity: 1;
+    transform: rotate(45deg);
+  }
+
+  [data-hovered] > .prompt-suggestion__item-end-icon:dir(rtl),
+  [data-focus-visible] > .prompt-suggestion__item-end-icon:dir(rtl) {
+    transform: rotate(-45deg);
+  }
+
+  .prompt-suggestion__item-header {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .prompt-suggestion__item-title {
+    font-weight: 500;
+    line-height: 1.25rem;
+  }
+
+  .prompt-suggestion__item-description {
+    color: var(--muted);
+    line-height: 1.25rem;
+    overflow-wrap: anywhere;
+  }
+
+  .prompt-suggestion__item-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    /* Keeps the footers of cards in a row on one line. */
+    margin-block-start: auto;
+  }
+
+  .prompt-suggestion__item-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .prompt-suggestion__item-meta {
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  @media (pointer: coarse) {
+    .prompt-suggestion__item--pill {
+      min-height: 2.75rem;
+    }
+
+    /* There is no hover that could show it. */
+    .prompt-suggestion__item-end-icon {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .prompt-suggestion__item,
+    .prompt-suggestion__item-end-icon {
+      transition: none;
+    }
+  }
+}

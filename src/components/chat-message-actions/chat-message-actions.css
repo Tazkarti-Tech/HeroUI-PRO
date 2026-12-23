@@ -1,0 +1,50 @@
+@layer components {
+  .chat-message-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.125rem;
+    /* The icons line up with the text above, not the edges of the buttons. */
+    margin-inline-start: -0.5rem;
+    opacity: 0.7;
+    transition: opacity 150ms var(--ease-out);
+  }
+
+  .chat-message-actions:hover,
+  .chat-message-actions:focus-within {
+    opacity: 1;
+  }
+
+  .button.chat-message__action {
+    width: 2rem;
+    height: 2rem;
+    color: var(--muted);
+  }
+
+  .button.chat-message__action[data-hovered],
+  .button.chat-message__action[data-selected] {
+    color: var(--foreground);
+  }
+
+  .button.chat-message__action[data-selected] path {
+    fill: color-mix(in oklab, currentColor 20%, transparent);
+  }
+
+  .button .chat-message-actions__icon.chat-message-actions__icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  @media (pointer: coarse) {
+    .button.chat-message__action {
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chat-message-actions {
+      transition: none;
+    }
+  }
+}

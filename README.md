@@ -75,6 +75,17 @@ Compound parts such as `Sidebar.MenuItem` also work in Next.js server components
 | `EmptyState` | What a list shows before it has anything in it |
 | `TextShimmer` | A light that runs over a label while work goes on |
 | `AgentProgress` | Live task list of an AI agent run |
+| `ChatConversation` | Scrolling chat that follows new messages, with a button back to the end |
+| `ChatMessage`, `ChatMessageActions` | Messages of a person and of a model, with copy, rating and other buttons |
+| `ChatListView` | List of conversations with rename, pin and delete |
+| `ChatAttachment`, `ChatAttachmentGroup`, `ChatAttachmentInput` | Files and pictures with their upload, as a row or a stack, by button, drop or paste |
+| `ChatSource`, `ChatTool` | Links that an answer is based on, and calls of a tool with their input and output |
+| `Reasoning`, `ChainOfThought` | What a model thinks before it answers, as text or as steps |
+| `ApprovalCard` | Questions from a model, one at a time |
+| `PromptInput`, `PromptSuggestion` | Field for prompts with files, mentions, commands and a queue, and ideas for prompts |
+| `ModelSelector` | Pick a model and its effort level |
+| `Markdown`, `StreamMarkdown` | Answers with lists, tables and code, also while they are being written |
+| `CodeBlock` | Code in color with a copy button |
 | `Loader`, `ChatLoader` | 14 loader animations, and chat skeletons |
 | `AppLayout`, `Navbar` | Page shell with a navbar, sidebar, aside and mobile sheets |
 | `Sidebar` | Collapsible navigation with nested menus, pages, actions and a mobile sheet |
@@ -195,6 +206,32 @@ import {Carousel} from "@tazkarti-tech/ui/carousel";
 import {Resizable} from "@tazkarti-tech/ui/resizable";
 ```
 
+### Chat
+
+`Markdown` and `CodeBlock` need their own packages, so they are not in the main entry:
+
+```bash
+npm install shiki                                    # CodeBlock
+npm install shiki react-markdown remark-gfm marked   # Markdown
+```
+
+```tsx
+import {ChatConversation, ChatMessage, PromptInput} from "@tazkarti-tech/ui";
+import {StreamMarkdown} from "@tazkarti-tech/ui/markdown";
+
+<ChatMessage.Assistant>
+  <ChatMessage.Body>
+    <ChatMessage.Content>
+      <StreamMarkdown animated isAnimating={isStreaming}>
+        {answer}
+      </StreamMarkdown>
+    </ChatMessage.Content>
+  </ChatMessage.Body>
+</ChatMessage.Assistant>;
+```
+
+The parts only draw the chat. Requests to a model and the storage of messages stay in your app, so any provider works.
+
 ### Emoji
 
 `EmojiPicker` shows the emoji that you give it. A list with every emoji up to Unicode 15, with English names and search words, is in an entry of its own because of its size (about 30 kB compressed):
@@ -244,6 +281,10 @@ MapLibre's own stylesheet is not needed. `useMap()` gives the MapLibre map for a
 - **App layout:** resizable panels are built in, so it does not need `react-resizable-panels`.
 - **Kanban and holo card:** Motion is not needed, so its props are not accepted.
 - **Emoji picker:** `EmojiPicker.Search`, `withSkinTone` and the emoji data are additions.
+- **Code block:** `theme` also takes one theme for light and one for dark pages, which is the default.
+- **Markdown:** `StreamMarkdown` is written for this package, with `isAnimating`, `animated` and `caret`, so `streamdown` is not needed. `repairMarkdown` is an addition.
+- **Chat tool:** input and output are plain text without colors, so that the main entry does not need Shiki.
+- **Prompt input:** the queue is dragged without Motion.
 - **Sidebar:** `side="left"` is the start side, so it is on the right in right-to-left pages.
 - **Data grid:** reordering nested rows needs `getChildren` to return a property of the row. A drop clears the sorting, unless you control it.
 - **Agenda:** touch scrolls and swipes instead of dragging events. `getMonthRowLayout` returns `{items, rowCount}`.

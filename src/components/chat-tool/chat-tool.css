@@ -1,0 +1,183 @@
+@layer components {
+  .chat-tool,
+  .chat-tool-group {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid var(--border);
+    border-radius: calc(var(--radius) * 1.5);
+    font-size: 0.8125rem;
+  }
+
+  .chat-tool--error {
+    border-color: color-mix(in oklab, var(--danger) 40%, transparent);
+  }
+
+  .chat-tool--requires-action {
+    border-color: color-mix(in oklab, var(--warning) 50%, transparent);
+  }
+
+  .chat-tool__heading {
+    margin: 0;
+    font: inherit;
+  }
+
+  .chat-tool__trigger,
+  .chat-tool-group__trigger {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 2.25rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: calc(var(--radius) * 1.5 - 1px);
+    line-height: 1.25rem;
+    text-align: start;
+    transition: background-color 150ms var(--ease-out);
+  }
+
+  .chat-tool__trigger[data-hovered],
+  .chat-tool-group__trigger[data-hovered] {
+    background: color-mix(in oklab, var(--default) 50%, transparent);
+  }
+
+  .chat-tool__trigger[data-focus-visible],
+  .chat-tool-group__trigger[data-focus-visible] {
+    box-shadow: none;
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+
+  .chat-tool__trigger-label,
+  .chat-tool__trigger-label .text-shimmer__text,
+  .chat-tool__trigger-label .text-shimmer__highlight > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .chat-tool__trigger-name {
+    overflow: hidden;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .chat-tool__status,
+  .chat-tool__status-icon {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .chat-tool__status-icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .chat-tool__status-icon--complete {
+    color: var(--success);
+  }
+
+  .chat-tool__status-icon--error {
+    color: var(--danger);
+  }
+
+  .chat-tool__status-icon--requires-action {
+    color: var(--warning);
+  }
+
+  .chat-tool__indicator,
+  .chat-tool-group__indicator {
+    color: var(--muted);
+  }
+
+  .chat-tool__content-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0.375rem 0.75rem 0.75rem;
+  }
+
+  .chat-tool__args-label,
+  .chat-tool__result-label,
+  .chat-tool__error-label {
+    margin-block-end: 0.375rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1rem;
+  }
+
+  .chat-tool__code {
+    /* Mixed with the text colour, so that they can be read on light and dark. */
+    --chat-tool-key: color-mix(in oklab, var(--accent) 65%, var(--foreground));
+    --chat-tool-string: color-mix(in oklab, var(--accent) 25%, var(--foreground));
+    --chat-tool-number: color-mix(in oklab, var(--danger) 60%, var(--foreground));
+
+    max-height: 16rem;
+    margin: 0;
+    overflow: auto;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius);
+    background: var(--default);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.75rem;
+    line-height: 1.125rem;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  .chat-tool__code > code {
+    font: inherit;
+  }
+
+  .chat-tool__code [data-token="key"] {
+    color: var(--chat-tool-key);
+  }
+
+  .chat-tool__code [data-token="string"] {
+    color: var(--chat-tool-string);
+  }
+
+  .chat-tool__code [data-token="number"],
+  .chat-tool__code [data-token="literal"] {
+    color: var(--chat-tool-number);
+  }
+
+  .chat-tool__error {
+    color: var(--danger-soft-foreground);
+    overflow-wrap: anywhere;
+  }
+
+  .chat-tool__approval-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+
+  .chat-tool__meta {
+    color: var(--muted);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.6875rem;
+    overflow-wrap: anywhere;
+  }
+
+  .chat-tool-group__trigger-label {
+    font-weight: 500;
+  }
+
+  .chat-tool-group__content-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.25rem 0.5rem 0.5rem;
+  }
+
+  @media (pointer: coarse) {
+    .chat-tool__trigger,
+    .chat-tool-group__trigger {
+      min-height: 2.75rem;
+    }
+  }
+}

@@ -1,0 +1,451 @@
+@layer components {
+  .prompt-input {
+    --prompt-input-radius: var(--radius-3xl);
+    --prompt-input-inset: 0.75rem;
+    --prompt-input-font-size: 0.875rem;
+    --prompt-input-line-height: 1.375rem;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .prompt-input--sm {
+    --prompt-input-radius: var(--radius-2xl);
+    --prompt-input-inset: 0.5rem;
+    --prompt-input-font-size: 0.8125rem;
+    --prompt-input-line-height: 1.25rem;
+  }
+
+  .prompt-input--lg {
+    --prompt-input-inset: 1rem;
+    --prompt-input-font-size: 1rem;
+    --prompt-input-line-height: 1.5rem;
+  }
+
+  .prompt-input__shell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: var(--prompt-input-inset);
+    border: 1px solid transparent;
+    border-radius: var(--prompt-input-radius);
+    cursor: text;
+    transition:
+      background-color 150ms var(--ease-out),
+      border-color 150ms var(--ease-out);
+  }
+
+  .prompt-input__shell--primary {
+    background: var(--surface);
+    box-shadow: var(--surface-shadow);
+  }
+
+  .prompt-input__shell--secondary {
+    background: var(--default);
+  }
+
+  /* The caret shows where the focus is. Keyboard users get a ring as well. */
+  .prompt-input__shell:has(
+      :is(.prompt-input__textarea, .prompt-input__token-input):focus-visible
+    ) {
+    border-color: color-mix(in oklab, var(--focus) 45%, transparent);
+  }
+
+  .prompt-input__shell[data-dragging] {
+    border: 1px dashed var(--accent);
+    background: color-mix(in oklab, var(--accent) 6%, var(--surface));
+  }
+
+  .prompt-input__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .prompt-input__attachments {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    /* Room for the remove buttons on the corners. */
+    padding-top: 0.125rem;
+    cursor: default;
+  }
+
+  /* Fields */
+
+  .textarea.prompt-input__textarea,
+  .prompt-input__token-input {
+    width: 100%;
+    min-height: calc(var(--prompt-input-line-height) * 2);
+    max-height: var(--prompt-input-max-height);
+    padding: 0;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: var(--foreground);
+    font-size: var(--prompt-input-font-size);
+    line-height: var(--prompt-input-line-height);
+    outline: none;
+    resize: none;
+    scrollbar-width: thin;
+  }
+
+  .textarea.prompt-input__textarea:is(:hover, :focus, :focus-visible, :disabled) {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    outline: none;
+  }
+
+  .textarea.prompt-input__textarea::placeholder {
+    color: var(--muted);
+  }
+
+  .prompt-input__token-field {
+    min-width: 0;
+    cursor: text;
+  }
+
+  .prompt-input__token-input {
+    overflow-wrap: anywhere;
+  }
+
+  .prompt-input__token-input[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  .prompt-input__token-input[data-empty]::before {
+    float: inline-start;
+    /* No height, so that the caret keeps its place in the line. */
+    height: 0;
+    color: var(--muted);
+    content: attr(data-placeholder);
+    pointer-events: none;
+  }
+
+  .prompt-input__token {
+    padding: 0.0625rem 0.25rem;
+    border-radius: var(--radius-md);
+    background: var(--accent-soft);
+    color: var(--accent-soft-foreground);
+    font-weight: 500;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+
+  .prompt-input__token[data-selected] {
+    background: var(--accent);
+    color: var(--accent-foreground);
+  }
+
+  .prompt-input__token-suggestions {
+    min-width: 12rem;
+    max-width: min(22rem, calc(100vw - 2rem));
+    overflow: auto;
+  }
+
+  .prompt-input__token-suggestions:not(:has([role="menuitem"], [role="option"])) {
+    display: none;
+  }
+
+  /* Toolbar */
+
+  .prompt-input__toolbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .prompt-input__toolbar-start,
+  .prompt-input__toolbar-end {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .prompt-input__toolbar-end {
+    margin-inline-start: auto;
+  }
+
+  .button.prompt-input__send,
+  .button.prompt-input__action {
+    flex-shrink: 0;
+  }
+
+  .prompt-input__shell--secondary .button.prompt-input__action:not([data-hovered]) {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+
+  .prompt-input__send-icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .prompt-input__footer {
+    padding-inline: 0.75rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    text-align: center;
+  }
+
+  /* One row: the start of the toolbar, the field, the end of the toolbar */
+
+  .prompt-input__shell:is(.prompt-input__shell--inline, .prompt-input__shell--compact):not(
+      [data-expanded]
+    ) {
+    flex-direction: row;
+    align-items: flex-end;
+    padding: 0.375rem;
+    border-radius: calc(var(--radius-3xl) + 0.125rem);
+  }
+
+  :is(.prompt-input__shell--inline, .prompt-input__shell--compact):not([data-expanded])
+    > .prompt-input__toolbar {
+    display: contents;
+  }
+
+  :is(.prompt-input__shell--inline, .prompt-input__shell--compact):not([data-expanded])
+    > .prompt-input__toolbar
+    > .prompt-input__toolbar-start {
+    order: -1;
+  }
+
+  :is(.prompt-input__shell--inline, .prompt-input__shell--compact):not([data-expanded])
+    :is(.textarea.prompt-input__textarea, .prompt-input__token-input) {
+    min-height: calc(var(--prompt-input-line-height) + 0.625rem);
+    padding-block: 0.3125rem;
+    padding-inline: 0.25rem;
+  }
+
+  :is(.prompt-input__shell--inline, .prompt-input__shell--compact):not([data-expanded])
+    .prompt-input__attachments {
+    padding: 0.375rem;
+  }
+
+  /* Queue */
+
+  .prompt-input__queue {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--prompt-input-radius);
+    background: var(--surface);
+    box-shadow: var(--surface-shadow);
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .prompt-input__queue:not(:has(.prompt-input__queue-item)) {
+    display: none;
+  }
+
+  .prompt-input__queue-list {
+    max-height: 10rem;
+  }
+
+  .prompt-input__queue-list-items {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .prompt-input__queue-list-items[data-axis="x"] {
+    flex-direction: row;
+  }
+
+  .prompt-input__queue-item {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 2.75rem;
+    padding: 0.375rem 0.5rem;
+  }
+
+  .prompt-input__queue-item:not(:last-child)::after {
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: var(--separator);
+    content: "";
+  }
+
+  [data-axis="x"] > .prompt-input__queue-item {
+    max-width: 16rem;
+  }
+
+  [data-axis="x"] > .prompt-input__queue-item:not(:last-child)::after {
+    inset: 0;
+    inset-inline-start: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  [data-dragging] > .prompt-input__queue-item:not([data-dragging]) {
+    transition: transform 200ms var(--ease-out);
+  }
+
+  .prompt-input__queue-item[data-dragging] {
+    z-index: 1;
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+    box-shadow: var(--overlay-shadow);
+  }
+
+  .prompt-input__queue-item[data-dragging]::after {
+    display: none;
+  }
+
+  .prompt-input__queue-item-handle-area {
+    display: inline-flex;
+    /* A finger on the handle moves the row, not the page. */
+    touch-action: none;
+  }
+
+  .button.prompt-input__queue-item-handle {
+    width: 1.5rem;
+    height: 1.75rem;
+    min-width: 0;
+    color: var(--muted);
+    cursor: grab;
+    touch-action: none;
+  }
+
+  [data-dragging] > .prompt-input__queue-item[data-dragging] .prompt-input__queue-item-handle {
+    cursor: grabbing;
+  }
+
+  .prompt-input__queue-icon,
+  .prompt-input__queue-steer-arrow {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  .prompt-input__queue-steer-arrow:dir(rtl) {
+    transform: scaleX(-1);
+  }
+
+  .prompt-input__queue-item-body {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 0.5rem;
+    row-gap: 0.25rem;
+    min-width: 0;
+  }
+
+  .prompt-input__queue-item-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+  }
+
+  .prompt-input__queue-item-content {
+    display: -webkit-box;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow-wrap: anywhere;
+  }
+
+  .prompt-input__queue-item-description,
+  .prompt-input__queue-item-attachments {
+    flex-basis: 100%;
+  }
+
+  .prompt-input__queue-item-description {
+    opacity: 0.8;
+  }
+
+  .prompt-input__queue-item-attachments {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem;
+  }
+
+  .prompt-input__queue-item-actions {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    transition: opacity 150ms var(--ease-out);
+  }
+
+  .button.prompt-input__queue-item-button {
+    height: 1.75rem;
+    min-width: 0;
+    gap: 0.25rem;
+    padding-inline: 0.5rem;
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+
+  .button.prompt-input__queue-item-button.button--icon-only {
+    width: 1.75rem;
+    padding: 0;
+  }
+
+  .button.prompt-input__queue-item-button:is([data-hovered], [data-focus-visible]) {
+    color: var(--foreground);
+  }
+
+  @media (hover: hover) {
+    [data-actions-visibility="hover"]
+      .prompt-input__queue-item:not(:hover, :focus-within, :has([aria-expanded="true"]))
+      .prompt-input__queue-item-actions {
+      opacity: 0;
+    }
+  }
+
+  .prompt-input__queue-announcer {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* iOS zooms into fields with smaller text. */
+  @media (pointer: coarse) {
+    .prompt-input {
+      --prompt-input-font-size: 1rem;
+      --prompt-input-line-height: 1.5rem;
+    }
+
+    .button.prompt-input__queue-item-button.button--icon-only,
+    .button.prompt-input__queue-item-handle {
+      width: 2.25rem;
+      height: 2.25rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .prompt-input__shell,
+    .prompt-input__queue-item-actions,
+    [data-dragging] > .prompt-input__queue-item:not([data-dragging]) {
+      transition: none;
+    }
+  }
+}

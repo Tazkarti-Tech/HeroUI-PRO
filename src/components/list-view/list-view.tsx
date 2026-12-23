@@ -14,6 +14,7 @@ import {
   Virtualizer,
   composeRenderProps,
 } from "react-aria-components";
+import {useIsSSR} from "react-aria/SSRProvider";
 
 import {composeClass, cx} from "../../utils/cx.ts";
 import {GripIcon} from "../../utils/icons.tsx";
@@ -41,18 +42,24 @@ export function ListViewRoot<T extends object>({
   virtualized = false,
   ...props
 }: ListViewRootProps<T>) {
+  // React Aria writes every row into the HTML of a server, also the ones out of view. For thousands
+  // of rows that takes seconds, so they wait for the browser.
+  const isWaiting = useIsSSR() && virtualized;
   const list = (
     <GridList<T>
       className={composeClass(className, "list-view", `list-view--${variant}`)}
       data-slot="list-view"
       data-virtualized={virtualized || undefined}
-      renderEmptyState={(state) => (
-        <div className="list-view__empty-state" data-slot="list-view-empty-state">
-          {renderEmptyState?.(state) ?? "No items"}
-        </div>
-      )}
+      renderEmptyState={(state) =>
+        isWaiting ? null : (
+          <div className="list-view__empty-state" data-slot="list-view-empty-state">
+            {renderEmptyState?.(state) ?? "No items"}
+          </div>
+        )
+      }
       selectionMode={selectionMode}
       {...props}
+      {...(isWaiting && {children: null, items: undefined})}
     />
   );
 

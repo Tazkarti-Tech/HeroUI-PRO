@@ -1,0 +1,108 @@
+@layer components {
+  .chat-conversation {
+    --chat-conversation-shadow-size: 32px;
+    --chat-conversation-scrollbar-mask-size: 10px;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+    outline: none;
+    overscroll-behavior: contain;
+    /* The content fades at an edge that has more behind it. The second layer keeps the scrollbar
+       clear of the fade. */
+    mask-image:
+      linear-gradient(
+        to bottom,
+        transparent,
+        #000 var(--chat-conversation-top),
+        #000 calc(100% - var(--chat-conversation-bottom)),
+        transparent
+      ),
+      linear-gradient(#000, #000);
+    mask-position:
+      0 0,
+      100% 0;
+    mask-repeat: no-repeat;
+    mask-size:
+      calc(100% - var(--chat-conversation-scrollbar-mask-size)) 100%,
+      var(--chat-conversation-scrollbar-mask-size) 100%;
+
+    --chat-conversation-top: var(--chat-conversation-shadow-size);
+    --chat-conversation-bottom: var(--chat-conversation-shadow-size);
+  }
+
+  .chat-conversation:dir(rtl) {
+    mask-position:
+      100% 0,
+      0 0;
+  }
+
+  .chat-conversation[data-at-top] {
+    --chat-conversation-top: 0px;
+  }
+
+  .chat-conversation[data-at-bottom] {
+    --chat-conversation-bottom: 0px;
+  }
+
+  .chat-conversation:focus-visible:not([data-quiet-focus]) {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+
+  .chat-conversation__content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    width: 100%;
+    margin-inline: auto;
+    padding: 1rem;
+  }
+
+  .chat-conversation__scroll-button-container {
+    position: sticky;
+    z-index: 1;
+    bottom: calc(var(--chat-conversation-shadow-size) * 0.75);
+    display: flex;
+    flex-shrink: 0;
+    align-items: flex-end;
+    justify-content: center;
+    /* Takes no space below the messages. */
+    height: 0;
+    pointer-events: none;
+    transform-origin: bottom;
+    transition:
+      opacity 150ms var(--ease-out),
+      transform 150ms var(--ease-out);
+  }
+
+  .chat-conversation__scroll-button-container[data-state="hidden"] {
+    opacity: 0;
+    /* Moving it down instead would make the content taller. */
+    transform: scale(0.9);
+  }
+
+  .button.chat-conversation__scroll-button {
+    flex-shrink: 0;
+    background: var(--overlay);
+    box-shadow: var(--overlay-shadow);
+    color: var(--overlay-foreground);
+    pointer-events: auto;
+  }
+
+  .button.chat-conversation__scroll-button[data-hovered] {
+    background: color-mix(in oklab, var(--overlay), var(--default) 60%);
+  }
+
+  [data-state="hidden"] > .button.chat-conversation__scroll-button {
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chat-conversation__scroll-button-container {
+      transition: none;
+    }
+  }
+}

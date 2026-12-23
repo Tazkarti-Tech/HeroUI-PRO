@@ -1,0 +1,119 @@
+@layer components {
+  .code-block {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xl);
+    background: var(--surface);
+    color: var(--foreground);
+    font-size: 0.8125rem;
+    line-height: 1.25rem;
+  }
+
+  .code-block__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.25rem 0.375rem;
+    padding-inline-start: 1rem;
+    border-bottom: 1px solid var(--separator);
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .code-block__code {
+    min-width: 0;
+    padding: 0.875rem 1rem;
+    overflow: auto;
+    border-radius: inherit;
+    scrollbar-width: thin;
+    text-align: left;
+  }
+
+  .code-block__header + .code-block__code {
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+  }
+
+  .code-block__code:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+
+  .code-block__code > pre {
+    width: max-content;
+    min-width: 100%;
+    margin: 0;
+    padding: 0;
+    background: none;
+    color: inherit;
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+    font-size: inherit;
+    line-height: inherit;
+    tab-size: 2;
+    white-space: pre;
+  }
+
+  .code-block__code code {
+    padding: 0;
+    background: none;
+    font: inherit;
+  }
+
+  .code-block__line > span {
+    color: var(--code-light);
+    font-style: var(--code-light-font-style, inherit);
+    font-weight: var(--code-light-font-weight, inherit);
+    text-decoration: var(--code-light-text-decoration, inherit);
+  }
+
+  :is(.dark, [data-theme="dark"]) .code-block__line > span {
+    color: var(--code-dark);
+    font-style: var(--code-dark-font-style, inherit);
+    font-weight: var(--code-dark-font-weight, inherit);
+    text-decoration: var(--code-dark-text-decoration, inherit);
+  }
+
+  .button.code-block__copy-button {
+    flex-shrink: 0;
+    color: var(--muted);
+  }
+
+  .button.code-block__copy-button:is([data-hovered], [data-focus-visible]) {
+    color: var(--foreground);
+  }
+
+  .button.code-block__copy-button[data-copied] {
+    color: var(--success-soft-foreground, var(--success));
+  }
+
+  /* Without a header, the button floats over the code. */
+  .code-block > .button.code-block__copy-button {
+    position: absolute;
+    z-index: 1;
+    top: 0.375rem;
+    right: 0.375rem;
+    background: var(--surface);
+  }
+
+  .code-block__copy-icon {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .code-block__announcer {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

@@ -70,9 +70,10 @@ export function HoverCardTrigger({children, className, ref, ...props}: Component
       {...mergeProps(props, focusableProps, {
         className: cx("hover-card__trigger", className),
         "data-slot": "hover-card-trigger",
-        role: ownsFocus ? "button" : undefined,
-        tabIndex: ownsFocus ? 0 : undefined,
       })}
+      // After the spread, because it already contains a tab stop.
+      role={ownsFocus ? "button" : undefined}
+      tabIndex={ownsFocus ? 0 : undefined}
       // React Aria skips focus events of descendants, so a focused inner link is passed on as ours.
       onFocus={(event) => {
         props.onFocus?.(event);

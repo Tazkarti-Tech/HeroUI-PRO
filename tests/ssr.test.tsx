@@ -1,4 +1,6 @@
 // @vitest-environment node
+import type {Demo} from "../playground/src/demo.ts";
+
 import {CalendarDateTime} from "@internationalized/date";
 import {
   ActionBar,
@@ -258,4 +260,13 @@ it("keeps the space of a chart free on the server", () => {
   );
 
   expect(renderToString(chart)).toContain('style="height:200px;width:100%"');
+});
+
+// One of these has a virtual list of 5000 rows. It would take a minute if all of them were drawn.
+const examples = import.meta.glob<{demos: Demo[]}>("../playground/src/demos/*.tsx", {eager: true});
+
+it.each(Object.entries(examples))("renders the examples of %s on a server", (_, {demos}) => {
+  for (const {component: Example} of demos) {
+    expect(renderToString(<Example />)).not.toBe("");
+  }
 });

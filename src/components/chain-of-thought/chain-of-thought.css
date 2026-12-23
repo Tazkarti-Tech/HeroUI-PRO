@@ -1,0 +1,160 @@
+@layer components {
+  .chain-of-thought {
+    --chain-of-thought-mark-size: calc(var(--spacing) * 5);
+    --chain-of-thought-line: color-mix(in oklab, var(--muted) 26%, transparent);
+    --chain-of-thought-line-pending: color-mix(in oklab, var(--muted) 45%, transparent);
+    --chain-of-thought-duration: 150ms;
+    --chain-of-thought-ease: var(--ease-out-quint);
+
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    font-size: 0.875rem;
+    list-style: none;
+  }
+
+  .chain-of-thought:empty {
+    display: none;
+  }
+
+  .chain-of-thought__step {
+    display: grid;
+    grid-template-columns: var(--chain-of-thought-mark-size) minmax(0, 1fr);
+    column-gap: 0.625rem;
+  }
+
+  .chain-of-thought__step-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    color: var(--muted);
+  }
+
+  .chain-of-thought__step-indicator > svg {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    margin-block: calc((var(--chain-of-thought-mark-size) - 1rem) / 2);
+  }
+
+  /* The line down to the next step. */
+  .chain-of-thought__step:not(:last-child) > .chain-of-thought__step-indicator::after {
+    flex: 1;
+    width: 0;
+    min-height: 0.25rem;
+    margin-block-end: 0.25rem;
+    border-inline-start: 1.5px solid var(--chain-of-thought-line);
+    content: "";
+    transition: border-color var(--chain-of-thought-duration) var(--chain-of-thought-ease);
+  }
+
+  .chain-of-thought__step-indicator[data-status="active"]::after,
+  .chain-of-thought__step-indicator[data-status="pending"]::after {
+    border-inline-start-color: var(--chain-of-thought-line-pending);
+    border-inline-start-style: dashed;
+  }
+
+  .chain-of-thought__step-mark {
+    position: relative;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--chain-of-thought-mark-size);
+    height: var(--chain-of-thought-mark-size);
+    border-radius: 999px;
+    animation: chain-of-thought-enter var(--chain-of-thought-duration)
+      var(--chain-of-thought-ease);
+  }
+
+  @keyframes chain-of-thought-enter {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .chain-of-thought__step-mark > svg {
+    width: 0.75rem;
+    height: 0.75rem;
+    stroke-width: 2;
+  }
+
+  /* A step without a status is a dot. */
+  .chain-of-thought__step-mark:not([data-status])::before {
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: inherit;
+    background: color-mix(in oklab, var(--muted) 60%, transparent);
+    content: "";
+  }
+
+  .chain-of-thought__step-mark[data-status="complete"],
+  .chain-of-thought__step-mark[data-status="interrupted"] {
+    background: var(--default);
+  }
+
+  .chain-of-thought__step-mark[data-status="error"] {
+    background: var(--danger-soft);
+    color: var(--danger);
+  }
+
+  .chain-of-thought__step-mark[data-status="pending"]::before {
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 1.5px dashed var(--chain-of-thought-line-pending);
+    border-radius: inherit;
+    content: "";
+  }
+
+  .chain-of-thought__step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+    padding-block-end: 0.75rem;
+  }
+
+  .chain-of-thought__step:last-child > .chain-of-thought__step-body {
+    padding-block-end: 0;
+  }
+
+  .chain-of-thought__step-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .chain-of-thought__step-title {
+    color: var(--muted);
+    line-height: var(--chain-of-thought-mark-size);
+    overflow-wrap: anywhere;
+    transition: color var(--chain-of-thought-duration) var(--chain-of-thought-ease);
+  }
+
+  [data-status="active"] > .chain-of-thought__step-body > .chain-of-thought__step-title {
+    color: var(--foreground);
+  }
+
+  .chain-of-thought__step-description {
+    color: color-mix(in oklab, var(--muted) 85%, transparent);
+    font-size: 0.75rem;
+    line-height: 1.125rem;
+    overflow-wrap: anywhere;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chain-of-thought__step-mark {
+      animation: none;
+    }
+
+    .chain-of-thought__step-title,
+    .chain-of-thought__step-indicator::after {
+      transition: none;
+    }
+  }
+}

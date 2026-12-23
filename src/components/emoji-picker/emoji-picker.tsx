@@ -35,6 +35,7 @@ import {
   Virtualizer,
   useFilter,
 } from "react-aria-components";
+import {useIsSSR} from "react-aria/SSRProvider";
 
 import {flattenChildren, isElementOf, textOf} from "../../utils/children.ts";
 import {composeClass, cx} from "../../utils/cx.ts";
@@ -261,6 +262,8 @@ export function EmojiPickerGrid<T extends object>({
   ...props
 }: EmojiPickerGridProps<T>) {
   const {size} = useContext(EmojiPickerContext);
+  // Otherwise the HTML of a server has all of the emoji, also the ones out of view.
+  const isWaiting = useIsSSR();
 
   return (
     <Virtualizer
@@ -279,12 +282,15 @@ export function EmojiPickerGrid<T extends object>({
         className={composeClass(className, "emoji-picker__grid")}
         data-slot="emoji-picker-grid"
         layout="grid"
-        renderEmptyState={(state) => (
-          <div className="emoji-picker__empty" data-slot="emoji-picker-empty">
-            {renderEmptyState?.(state) ?? "No emoji found"}
-          </div>
-        )}
+        renderEmptyState={(state) =>
+          isWaiting ? null : (
+            <div className="emoji-picker__empty" data-slot="emoji-picker-empty">
+              {renderEmptyState?.(state) ?? "No emoji found"}
+            </div>
+          )
+        }
         {...props}
+        {...(isWaiting && {children: null, items: undefined})}
       />
     </Virtualizer>
   );

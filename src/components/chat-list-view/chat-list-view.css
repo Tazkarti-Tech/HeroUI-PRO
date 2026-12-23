@@ -1,0 +1,63 @@
+@layer components {
+  .list-view--secondary .chat-list-view__item.chat-list-view__item[data-selected] {
+    background: var(--default);
+  }
+
+  .chat-list-view--compact .list-view__item.chat-list-view__item {
+    min-height: 2.25rem;
+    padding-block: 0.25rem;
+  }
+
+  .chat-list-view--compact .list-view__item-content {
+    gap: 0.5rem;
+  }
+
+  .chat-list-view__icon {
+    display: flex;
+    flex-shrink: 0;
+    color: var(--muted);
+  }
+
+  .chat-list-view__icon > svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .chat-list-view__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .chat-list-view__title,
+  .chat-list-view__preview {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .chat-list-view__title {
+    font-weight: 500;
+    line-height: 1.25rem;
+  }
+
+  .chat-list-view__preview {
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+
+  .chat-list-view__meta {
+    flex-shrink: 0;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (pointer: coarse) {
+    .chat-list-view--compact .list-view__item.chat-list-view__item {
+      min-height: 2.75rem;
+    }
+  }
+}

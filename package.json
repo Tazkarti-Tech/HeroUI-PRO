@@ -43,12 +43,16 @@
     "embla-carousel": "^8.6.0",
     "embla-carousel-react": "^8.6.0",
     "maplibre-gl": "^6.0.0",
+    "marked": "^18.0.0",
     "react": ">=19",
     "react-aria": "^3.54.0",
     "react-aria-components": "^1.23.0",
     "react-dom": ">=19",
+    "react-markdown": "^10.0.0",
     "react-resizable-panels": "^4.0.0",
     "recharts": "^3.11.0",
+    "remark-gfm": "^4.0.0",
+    "shiki": "^4.0.0",
     "tailwindcss": ">=4"
   },
   "peerDependenciesMeta": {
@@ -61,10 +65,22 @@
     "maplibre-gl": {
       "optional": true
     },
+    "marked": {
+      "optional": true
+    },
+    "react-markdown": {
+      "optional": true
+    },
     "react-resizable-panels": {
       "optional": true
     },
     "recharts": {
+      "optional": true
+    },
+    "remark-gfm": {
+      "optional": true
+    },
+    "shiki": {
       "optional": true
     }
   },
@@ -84,12 +100,16 @@
     "embla-carousel-react": "^8.6.0",
     "jsdom": "^31.3.0",
     "maplibre-gl": "^6.23.1",
+    "marked": "^18.4.4",
     "react": "^19.3.1",
     "react-aria": "^3.54.0",
     "react-aria-components": "^1.23.0",
     "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
     "react-resizable-panels": "^4.28.0",
     "recharts": "^3.11.3",
+    "remark-gfm": "^4.0.1",
+    "shiki": "^4.8.2",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.5",

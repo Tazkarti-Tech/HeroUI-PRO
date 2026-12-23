@@ -89,6 +89,26 @@ export const SECTIONS: {pages: Page[]; title: string}[] = [
   },
   {
     pages: [
+      page("chat-conversation", "Chat conversation", "Messages that follow new text until you scroll up."),
+      page("chat-message", "Chat message", "Bubbles, replies and cards."),
+      page("chat-message-actions", "Chat message actions", "Copy, rate and retry a reply."),
+      page("chat-list-view", "Chat list view", "Recent chats, for a sidebar."),
+      page("chat-attachment", "Chat attachment", "Files and pictures, with their upload."),
+      page("chat-source", "Chat source", "Links and files that an answer is based on."),
+      page("chat-tool", "Chat tool", "Tool calls with their input, result and approval."),
+      page("reasoning", "Reasoning", "What a model thinks, open while it streams."),
+      page("chain-of-thought", "Chain of thought", "The steps of an agent."),
+      page("approval-card", "Approval card", "Questions and approvals before an agent goes on."),
+      page("markdown", "Markdown", "Answers with lists, tables and code, also while they are being written."),
+      page("code-block", "Code block", "Code in colour, with a copy button."),
+      page("prompt-input", "Prompt input", "The field to write to a model, with files, mentions and a queue."),
+      page("model-selector", "Model selector", "Pick a model and how hard it should think."),
+      page("prompt-suggestion", "Prompt suggestion", "Starters for an empty chat."),
+    ],
+    title: "AI chat",
+  },
+  {
+    pages: [
       page("agent-progress", "Agent progress", "Live task list of an AI agent run."),
       page("text-shimmer", "Text shimmer", "A light that runs over a label while work goes on."),
       page("loader", "Loaders", "14 loader animations and chat skeletons."),

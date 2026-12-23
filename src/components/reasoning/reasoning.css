@@ -1,0 +1,113 @@
+@layer components {
+  .reasoning {
+    --reasoning-duration: 150ms;
+    --reasoning-ease: var(--ease-out-quint);
+    --reasoning-trigger-inset: calc(var(--spacing) * 2);
+    --reasoning-trigger-gap: calc(var(--spacing) * 2);
+
+    width: 100%;
+    min-width: 0;
+    font-size: 0.875rem;
+  }
+
+  .reasoning__heading {
+    display: flex;
+    margin: 0;
+    font: inherit;
+  }
+
+  .disclosure__trigger.reasoning__trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--reasoning-trigger-gap);
+    max-width: calc(100% + 2 * var(--reasoning-trigger-inset));
+    min-height: 1.75rem;
+    /* The text lines up with the trace below it, and the fill reaches past it. */
+    margin-inline: calc(var(--reasoning-trigger-inset) * -1);
+    padding-inline: var(--reasoning-trigger-inset);
+    border-radius: calc(var(--radius) * 1.25);
+    color: var(--muted);
+    font-weight: 500;
+    line-height: 1.25rem;
+    text-align: start;
+    transition:
+      background-color var(--reasoning-duration) var(--reasoning-ease),
+      color var(--reasoning-duration) var(--reasoning-ease);
+  }
+
+  .disclosure__trigger.reasoning__trigger[data-hovered] {
+    background: color-mix(in oklab, var(--default) 60%, transparent);
+    color: var(--foreground);
+  }
+
+  .disclosure__trigger.reasoning__trigger[data-pressed] {
+    background: var(--default);
+  }
+
+  .reasoning__loader {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .reasoning__loader[data-exiting] {
+    animation: reasoning-loader-exit var(--reasoning-duration) var(--reasoning-ease) both;
+  }
+
+  @keyframes reasoning-loader-exit {
+    to {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+  }
+
+  .reasoning__label {
+    min-width: 0;
+  }
+
+  .reasoning__label[data-changed] {
+    animation: reasoning-label-enter var(--reasoning-duration) var(--reasoning-ease);
+  }
+
+  @keyframes reasoning-label-enter {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .reasoning__duration {
+    color: var(--foreground);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .disclosure__indicator.reasoning__indicator {
+    margin-inline-start: 0;
+  }
+
+  .reasoning__body {
+    padding-block: 0.375rem 0.25rem;
+  }
+
+  .reasoning__text {
+    color: var(--muted);
+    line-height: 1.5rem;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  @media (pointer: coarse) {
+    .disclosure__trigger.reasoning__trigger {
+      min-height: 2.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .disclosure__trigger.reasoning__trigger {
+      transition: none;
+    }
+
+    .reasoning__loader[data-exiting],
+    .reasoning__label[data-changed] {
+      animation: none;
+    }
+  }
+}

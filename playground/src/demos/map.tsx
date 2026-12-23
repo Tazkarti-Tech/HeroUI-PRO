@@ -13,7 +13,7 @@ const styles = {
 };
 
 /** On a page with other examples, scrolling should not zoom the map under the pointer. */
-const isAlone = () => window.location.hash.split("/").length > 2;
+const isAlone = () => typeof window !== "undefined" && window.location.hash.split("/").length > 2;
 
 const Base = (props: MapProps) => (
   <Map

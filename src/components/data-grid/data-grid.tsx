@@ -17,6 +17,7 @@ import {useMemo, useRef, useState} from "react";
 import {mergeRefs} from "react-aria/mergeRefs";
 import {useCollator} from "react-aria/useCollator";
 import {Button, Collection, Virtualizer, useDragAndDrop, useLocale} from "react-aria-components";
+import {useIsSSR} from "react-aria/SSRProvider";
 
 import {cx} from "../../utils/cx.ts";
 import {ChevronRightIcon, ChevronUpIcon, GripIcon} from "../../utils/icons.tsx";
@@ -262,6 +263,9 @@ export function DataGrid<T extends object>({
     () => sortRows(data, clientDescriptor, columns, collator),
     [clientDescriptor, collator, columns, data],
   );
+  // React Aria writes every row into the HTML of a server, also the ones out of view. For thousands
+  // of rows that takes seconds, so they wait for the browser.
+  const isWaiting = useIsSSR() && virtualized;
 
   /* Dragging */
   const reorder = useDragAndDrop<T>({
@@ -504,7 +508,7 @@ export function DataGrid<T extends object>({
       </Table.Header>
       <Table.Body
         renderEmptyState={
-          renderEmptyState
+          renderEmptyState && !isWaiting
             ? () => (
                 <div className="data-grid__empty-state" data-slot="data-grid-empty-state">
                   {renderEmptyState()}
@@ -513,7 +517,7 @@ export function DataGrid<T extends object>({
             : undefined
         }
       >
-        <Collection dependencies={dependencies} items={rows}>
+        <Collection dependencies={dependencies} items={isWaiting ? [] : rows}>
           {renderRow}
         </Collection>
         {hasLoader ? (

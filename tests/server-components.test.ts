@@ -34,7 +34,9 @@ it("puts compound components together outside client files", () => {
 // Not every project installs these, so the main entry has to load without them.
 it("keeps optional packages out of the main entry", () => {
   const optional = files.filter(({code}) =>
-    /from "(?:recharts|maplibre-gl|embla-carousel(?:-react)?|react-resizable-panels)[/"]/.test(code),
+    /(?:from |import\()"(?:recharts|maplibre-gl|embla-carousel(?:-react)?|react-resizable-panels|shiki|react-markdown|remark-gfm|marked)[/"]/.test(
+      code,
+    ),
   );
   const folders = new Set(optional.map(({name}) => name.split("/").at(-2)!));
   const root = files.find(({name}) => name === "../src/index.ts")!.code;
@@ -43,5 +45,7 @@ it("keeps optional packages out of the main entry", () => {
   expect(folders).toContain("map");
   expect(folders).toContain("carousel");
   expect(folders).toContain("resizable");
+  expect(folders).toContain("code-block");
+  expect(folders).toContain("markdown");
   for (const folder of folders) expect(root).not.toContain(`components/${folder}/`);
 });
