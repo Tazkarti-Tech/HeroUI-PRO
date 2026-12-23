@@ -1,0 +1,113 @@
+@layer components {
+  .rating {
+    display: flex;
+    width: fit-content;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1px;
+    border-radius: var(--radius);
+  }
+
+  .rating--sm {
+    gap: 0;
+  }
+
+  .rating--lg {
+    gap: 2px;
+  }
+
+  /* A label or description takes its own line. Its width goes to the last column, so that it does
+     not push the items apart. */
+  .rating:has(> :not(.rating__item)) {
+    display: grid;
+    grid-template-columns: repeat(20, auto) 1fr;
+    column-gap: 0;
+  }
+
+  .rating > :not(.rating__item) {
+    grid-column: 1 / -1;
+  }
+
+  .rating__item {
+    --rating-size: 1.125rem;
+    position: relative;
+    display: flex;
+    padding: 1px;
+    border-radius: calc(var(--radius) * 0.5);
+    color: var(--rating-inactive-color, var(--surface-tertiary));
+    cursor: var(--cursor-interactive);
+    outline: none;
+    transition: color 150ms ease, scale 150ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .rating__item--sm {
+    --rating-size: 0.875rem;
+  }
+
+  .rating__item--lg {
+    --rating-size: 1.5rem;
+  }
+
+  .rating__item[data-active],
+  .rating__icon-partial {
+    color: var(--rating-active-color, var(--warning));
+  }
+
+  .rating__item[data-pressed]:not([data-readonly]) {
+    scale: 0.8;
+  }
+
+  .rating__item[data-focus-visible] {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+  }
+
+  .rating__item[data-readonly] {
+    cursor: default;
+  }
+
+  .rating[data-disabled] {
+    opacity: var(--disabled-opacity);
+  }
+
+  .rating__item[data-disabled] {
+    cursor: var(--cursor-disabled);
+  }
+
+  .rating:not([data-disabled]) > .rating__item[data-disabled] {
+    opacity: var(--disabled-opacity);
+  }
+
+  .rating__icon {
+    position: relative;
+    display: flex;
+  }
+
+  .rating__icon svg {
+    width: var(--rating-size);
+    height: var(--rating-size);
+    flex-shrink: 0;
+  }
+
+  .rating__icon-partial {
+    position: absolute;
+    display: flex;
+    overflow: hidden;
+    width: var(--rating-partial, 0%);
+    inset-block: 0;
+    inset-inline-start: 0;
+  }
+
+  @media (pointer: coarse) {
+    .rating__item:not([data-readonly]) {
+      padding: 0.375rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rating__item {
+      transition: none;
+    }
+  }
+}

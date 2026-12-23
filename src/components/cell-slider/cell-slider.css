@@ -1,0 +1,117 @@
+@layer components {
+  .cell-slider {
+    width: 100%;
+  }
+
+  .cell-slider__track {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    width: 100%;
+    height: calc(var(--spacing) * 9);
+    border-radius: calc(var(--radius) * 1.5);
+    background: var(--surface);
+    box-shadow: var(--surface-shadow);
+    cursor: ew-resize;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .cell-slider__track--secondary {
+    background: var(--fill, var(--default));
+    box-shadow: none;
+  }
+
+  .cell-slider__fill {
+    position: absolute;
+    background: color-mix(in oklab, var(--foreground) 7%, transparent);
+    inset-block: 0;
+    pointer-events: none;
+  }
+
+  .cell-slider__track--secondary > .cell-slider__fill {
+    background: color-mix(in oklab, var(--foreground) 11%, transparent);
+  }
+
+  .cell-slider__thumb {
+    top: 50%;
+    display: flex;
+    width: 1.5rem;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+  }
+
+  .cell-slider__thumb::after {
+    width: 3px;
+    height: 1rem;
+    border-radius: 3px;
+    background: color-mix(in oklab, var(--foreground) 45%, transparent);
+    content: "";
+    opacity: 0;
+    transition: opacity 150ms ease, scale 150ms ease;
+    translate: calc(var(--cell-slider-inset, 0) * 0.875rem) 0;
+  }
+
+  .cell-slider__track[data-hovered] .cell-slider__thumb::after,
+  .cell-slider__thumb:is([data-dragging], [data-focused])::after {
+    opacity: 1;
+  }
+
+  .cell-slider__thumb[data-dragging]::after {
+    scale: 1 1.25;
+  }
+
+  .cell-slider:has(.cell-slider__thumb[data-focus-visible]) > .cell-slider__track {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .cell-slider__label,
+  .cell-slider__output {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    font-size: 0.875rem;
+    inset-block: 0;
+    pointer-events: none;
+  }
+
+  .cell-slider__label {
+    font-weight: 500;
+    inset-inline-start: calc(var(--spacing) * 3);
+  }
+
+  .cell-slider__output {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    inset-inline-end: calc(var(--spacing) * 3);
+  }
+
+  .cell-slider[data-disabled] {
+    opacity: var(--disabled-opacity);
+  }
+
+  .cell-slider[data-disabled] > .cell-slider__track {
+    cursor: var(--cursor-disabled);
+  }
+
+  /* Without a pointer to hover with, the handle has to be visible from the start. */
+  @media (hover: none) {
+    .cell-slider:not([data-disabled]) .cell-slider__thumb::after {
+      opacity: 1;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .cell-slider__track {
+      height: calc(var(--spacing) * 11);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cell-slider__thumb::after {
+      transition: none;
+    }
+  }
+}

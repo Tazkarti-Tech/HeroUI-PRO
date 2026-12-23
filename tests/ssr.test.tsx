@@ -5,8 +5,11 @@ import {
   Agenda,
   AgentProgress,
   AppLayout,
+  CellSlider,
+  CellSwitch,
   DataGrid,
   DropZone,
+  EmptyState,
   FloatingToc,
   HoverCard,
   ItemCard,
@@ -15,8 +18,11 @@ import {
   KPIGroup,
   Loader,
   Navbar,
+  NumberStepper,
+  Rating,
   Sidebar,
   Stepper,
+  TextShimmer,
   Timeline,
   useAgenda,
   Widget,
@@ -69,6 +75,24 @@ const CASES = {
       Page
     </AppLayout>
   ),
+  CellSlider: (
+    <CellSlider defaultValue={3}>
+      <CellSlider.Track>
+        <CellSlider.Fill />
+        <CellSlider.Thumb />
+        <CellSlider.Label>Volume</CellSlider.Label>
+        <CellSlider.Output />
+      </CellSlider.Track>
+    </CellSlider>
+  ),
+  CellSwitch: (
+    <CellSwitch>
+      <CellSwitch.Trigger>
+        <CellSwitch.Label>Sound</CellSwitch.Label>
+        <CellSwitch.Control />
+      </CellSwitch.Trigger>
+    </CellSwitch>
+  ),
   DataGrid: (
     <DataGrid
       aria-label="Orders"
@@ -92,6 +116,11 @@ const CASES = {
         </DropZone.FileItem>
       </DropZone.FileList>
     </DropZone>
+  ),
+  EmptyState: (
+    <EmptyState>
+      <EmptyState.Title>Nothing yet</EmptyState.Title>
+    </EmptyState>
   ),
   FloatingToc: (
     <FloatingToc>
@@ -134,6 +163,16 @@ const CASES = {
       <PieChart.Pie data={rows} dataKey="sales" nameKey="month" />
     </PieChart>
   ),
+  NumberStepper: (
+    <NumberStepper aria-label="Tickets" defaultValue={2}>
+      <NumberStepper.Group>
+        <NumberStepper.DecrementButton />
+        <NumberStepper.Value />
+        <NumberStepper.IncrementButton />
+      </NumberStepper.Group>
+    </NumberStepper>
+  ),
+  Rating: <Rating aria-label="Match" defaultValue={3} />,
   Stepper: (
     <Stepper>
       <Stepper.Step>
@@ -143,6 +182,7 @@ const CASES = {
       </Stepper.Step>
     </Stepper>
   ),
+  TextShimmer: <TextShimmer>Thinking</TextShimmer>,
   Timeline: (
     <Timeline>
       <Timeline.Item>One</Timeline.Item>

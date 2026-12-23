@@ -1,0 +1,170 @@
+@layer components {
+  .number-stepper {
+    display: inline-flex;
+    width: fit-content;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 1);
+  }
+
+  .number-stepper__group {
+    --number-stepper-size: 2rem;
+    position: relative;
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    border-radius: 9999px;
+    background: var(--fill, var(--default));
+  }
+
+  .number-stepper__group--sm {
+    --number-stepper-size: 1.75rem;
+  }
+
+  .number-stepper__group--lg {
+    --number-stepper-size: 2.5rem;
+  }
+
+  .number-stepper__group[data-focus-visible] {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .number-stepper__decrement-button,
+  .number-stepper__increment-button {
+    position: relative;
+    display: flex;
+    width: var(--number-stepper-size);
+    height: var(--number-stepper-size);
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: var(--surface);
+    box-shadow: var(--surface-shadow);
+    color: var(--foreground);
+    cursor: var(--cursor-interactive);
+    outline: none;
+    touch-action: manipulation;
+    transition: background-color 150ms ease, scale 150ms ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :is(.number-stepper__decrement-button, .number-stepper__increment-button) > svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  :is(.number-stepper__decrement-button--sm, .number-stepper__increment-button--sm) > svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+
+  :is(.number-stepper__decrement-button, .number-stepper__increment-button)[data-hovered] {
+    background: var(--surface-hover);
+  }
+
+  :is(.number-stepper__decrement-button, .number-stepper__increment-button)[data-pressed] {
+    scale: 0.93;
+  }
+
+  :is(.number-stepper__decrement-button, .number-stepper__increment-button)[data-focus-visible] {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  :is(.number-stepper__decrement-button, .number-stepper__increment-button)[data-disabled] {
+    cursor: var(--cursor-disabled);
+  }
+
+  :is(.number-stepper__decrement-button, .number-stepper__increment-button)[data-disabled] > svg {
+    opacity: var(--disabled-opacity);
+  }
+
+  .number-stepper__value {
+    display: inline-flex;
+    min-width: calc(var(--number-stepper-size) * 0.9);
+    align-items: center;
+    justify-content: center;
+    gap: 0.25em;
+    padding-inline: calc(var(--spacing) * 1.5);
+    font-size: 0.875rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    user-select: none;
+    white-space: pre;
+  }
+
+  .number-stepper__value--sm {
+    font-size: 0.75rem;
+  }
+
+  .number-stepper__value--lg {
+    font-size: 1rem;
+  }
+
+  .number-stepper[data-disabled] .number-stepper__value {
+    opacity: var(--disabled-opacity);
+  }
+
+  .number-stepper__number,
+  .number-stepper__digits {
+    display: inline-flex;
+    line-height: 1.5;
+  }
+
+  .number-stepper__digit {
+    display: inline-block;
+    overflow: hidden;
+    height: 1.5em;
+  }
+
+  .number-stepper__digit-strip {
+    display: flex;
+    flex-direction: column;
+    transform: translateY(calc(var(--digit) * -10%));
+    transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .number-stepper__digit-strip > span {
+    height: 1.5em;
+    text-align: center;
+  }
+
+  /* A new digit rolls in from zero. */
+  @starting-style {
+    .number-stepper__digit-strip {
+      transform: translateY(0);
+    }
+  }
+
+  .number-stepper__input {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    border: 0;
+    clip-path: inset(50%);
+    inset-block-end: 0;
+    inset-inline-start: 50%;
+    white-space: nowrap;
+  }
+
+  @media (pointer: coarse) {
+    :is(.number-stepper__decrement-button, .number-stepper__increment-button)::after {
+      position: absolute;
+      content: "";
+      inset: min(0px, (var(--number-stepper-size) - 2.75rem) / 2);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .number-stepper__digit-strip,
+    .number-stepper__decrement-button,
+    .number-stepper__increment-button {
+      transition: none;
+    }
+  }
+}

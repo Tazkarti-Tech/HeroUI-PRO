@@ -1,0 +1,62 @@
+@layer components {
+  .cell-switch {
+    width: 100%;
+    align-items: stretch;
+  }
+
+  /* The track would disappear on the grey cell otherwise. */
+  .cell-switch--secondary {
+    --switch-control-bg: color-mix(in oklab, var(--foreground) 15%, transparent);
+  }
+
+  .cell-switch .cell-switch__trigger {
+    display: flex;
+    width: 100%;
+    min-height: calc(var(--spacing) * 9);
+    align-items: center;
+    justify-content: space-between;
+    gap: calc(var(--spacing) * 3);
+    padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3);
+    border-radius: calc(var(--radius) * 1.5);
+    background: var(--surface);
+    box-shadow: var(--surface-shadow);
+    transition: background-color 150ms ease;
+  }
+
+  .cell-switch .cell-switch__trigger--secondary {
+    background: var(--fill, var(--default));
+    box-shadow: none;
+  }
+
+  .cell-switch__label {
+    min-width: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .cell-switch > :is([data-slot="description"], [data-slot="field-error"]) {
+    padding-inline: calc(var(--spacing) * 3);
+  }
+
+  @media (hover: hover) {
+    .cell-switch .cell-switch__trigger[data-hovered] {
+      background: var(--surface-hover);
+    }
+
+    .cell-switch .cell-switch__trigger--secondary[data-hovered] {
+      background: var(--fill-hover, var(--default-hover));
+    }
+  }
+
+  @media (pointer: coarse) {
+    .cell-switch .cell-switch__trigger {
+      min-height: calc(var(--spacing) * 11);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cell-switch .cell-switch__trigger {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,66 @@
+@layer components {
+  .cell-select {
+    width: 100%;
+  }
+
+  .cell-select .cell-select__trigger {
+    display: flex;
+    width: 100%;
+    min-height: calc(var(--spacing) * 9);
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
+    padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3);
+    border: 0;
+    border-radius: calc(var(--radius) * 1.5);
+    background: var(--surface);
+    box-shadow: var(--surface-shadow);
+    color: var(--foreground);
+  }
+
+  .cell-select .cell-select__trigger--secondary {
+    background: var(--fill, var(--default));
+    box-shadow: none;
+  }
+
+  .cell-select__label {
+    flex-shrink: 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .cell-select .cell-select__value {
+    overflow: hidden;
+    min-width: 0;
+    flex: 1;
+    color: var(--muted);
+    font-size: 0.875rem;
+    text-align: end;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cell-select .cell-select__indicator {
+    position: static;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    color: var(--muted);
+    rotate: none;
+  }
+
+  @media (hover: hover) {
+    .cell-select .cell-select__trigger[data-hovered] {
+      background: var(--surface-hover);
+    }
+
+    .cell-select .cell-select__trigger--secondary[data-hovered] {
+      background: var(--fill-hover, var(--default-hover));
+    }
+  }
+
+  @media (pointer: coarse) {
+    .cell-select .cell-select__trigger {
+      min-height: calc(var(--spacing) * 11);
+    }
+  }
+}

@@ -1,0 +1,139 @@
+@layer components {
+  .native-select {
+    display: inline-flex;
+    width: fit-content;
+    min-width: 0;
+    max-width: 100%;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 1);
+  }
+
+  .native-select--full-width {
+    display: flex;
+    width: 100%;
+  }
+
+  .native-select > [data-slot="label"] {
+    width: fit-content;
+  }
+
+  .native-select > [data-slot="description"] {
+    padding-inline: calc(var(--spacing) * 1);
+  }
+
+  .native-select[data-invalid] > [data-slot="description"] {
+    display: none;
+  }
+
+  .native-select__trigger {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .native-select__trigger--full-width {
+    width: 100%;
+  }
+
+  .native-select__select {
+    width: 100%;
+    min-width: calc(var(--spacing) * 40);
+    height: calc(var(--spacing) * 9);
+    border: var(--field-border-width, 0px) solid var(--field-border);
+    border-radius: var(--field-radius, calc(var(--radius) * 1.5));
+    appearance: none;
+    background: var(--field-background);
+    box-shadow: var(--field-shadow);
+    color: var(--field-foreground);
+    cursor: var(--cursor-interactive);
+    /* Safari on iPhones zooms into fields with smaller text. */
+    font-size: 1rem;
+    outline: none;
+    padding-inline: calc(var(--spacing) * 3) calc(var(--spacing) * 8);
+    text-overflow: ellipsis;
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+
+  @media (width >= 40rem) {
+    .native-select__select {
+      font-size: 0.875rem;
+    }
+  }
+
+  /* An empty value is the placeholder. */
+  .native-select__select:has(option[value=""]:checked) {
+    color: var(--field-placeholder);
+  }
+
+  .native-select__select :is(option, optgroup) {
+    background: var(--overlay);
+    color: var(--overlay-foreground);
+  }
+
+  .native-select--secondary .native-select__select {
+    background: var(--fill, var(--default));
+    box-shadow: none;
+  }
+
+  @media (hover: hover) {
+    .native-select__select:hover {
+      border-color: var(--field-border-hover);
+      background: var(--field-hover);
+    }
+
+    .native-select--secondary .native-select__select:hover {
+      background: var(--fill-hover, var(--default-hover));
+    }
+  }
+
+  .native-select__select:focus-visible {
+    border-color: var(--field-border-focus);
+    outline: 2px solid var(--focus);
+    outline-offset: 0;
+  }
+
+  .native-select[data-invalid] .native-select__select {
+    outline: 1px solid var(--danger);
+    outline-offset: 0;
+  }
+
+  .native-select[data-invalid] .native-select__select:focus-visible {
+    outline-width: 2px;
+  }
+
+  .native-select__select:disabled {
+    cursor: var(--cursor-disabled);
+    opacity: var(--disabled-opacity);
+  }
+
+  .native-select__indicator {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    color: var(--field-placeholder);
+    inset-block: 0;
+    inset-inline-end: calc(var(--spacing) * 2.5);
+    pointer-events: none;
+  }
+
+  .native-select__select:disabled ~ .native-select__indicator {
+    opacity: var(--disabled-opacity);
+  }
+
+  .native-select__indicator > svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  @media (pointer: coarse) {
+    .native-select__select {
+      height: calc(var(--spacing) * 11);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .native-select__select {
+      transition: none;
+    }
+  }
+}

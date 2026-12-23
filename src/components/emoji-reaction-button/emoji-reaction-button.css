@@ -1,0 +1,125 @@
+@layer components {
+  .emoji-reaction-button {
+    position: relative;
+    display: inline-flex;
+    height: 1.75rem;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--spacing) * 1.5);
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    background: var(--fill, var(--default));
+    color: var(--muted);
+    cursor: var(--cursor-interactive);
+    font-size: 0.875rem;
+    outline: none;
+    padding-inline: calc(var(--spacing) * 2);
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      scale 150ms ease;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .emoji-reaction-button--sm {
+    height: 1.5rem;
+    gap: calc(var(--spacing) * 1);
+    font-size: 0.75rem;
+    padding-inline: calc(var(--spacing) * 1.5);
+  }
+
+  .emoji-reaction-button--lg {
+    height: 2.25rem;
+    gap: calc(var(--spacing) * 2);
+    font-size: 1rem;
+    padding-inline: calc(var(--spacing) * 3);
+  }
+
+  .emoji-reaction-button[data-hovered] {
+    background: var(--fill-hover, var(--default-hover));
+  }
+
+  .emoji-reaction-button[data-selected] {
+    border-color: color-mix(in oklab, var(--accent) 55%, transparent);
+    background: color-mix(in oklab, var(--accent) 14%, transparent);
+  }
+
+  .emoji-reaction-button[data-selected][data-hovered] {
+    background: color-mix(in oklab, var(--accent) 20%, transparent);
+  }
+
+  .emoji-reaction-button[data-pressed] {
+    scale: 0.94;
+  }
+
+  .emoji-reaction-button[data-focus-visible] {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .emoji-reaction-button[data-disabled] {
+    cursor: var(--cursor-disabled);
+    opacity: var(--disabled-opacity);
+  }
+
+  .emoji-reaction-button[data-readonly] {
+    cursor: default;
+    opacity: 1;
+  }
+
+  .emoji-reaction-button__emoji {
+    line-height: 1;
+  }
+
+  .emoji-reaction-button__emoji > img {
+    width: 1.15em;
+    height: 1.15em;
+  }
+
+  .emoji-reaction-button__count {
+    font-size: 0.875em;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+  }
+
+  .emoji-reaction-button[data-selected] > .emoji-reaction-button__count {
+    /* Darker than the accent itself, to stay readable on the tint. */
+    color: color-mix(in oklab, var(--accent) 80%, var(--foreground));
+  }
+
+  .emoji-reaction-button[data-selected]:not([data-readonly]) > .emoji-reaction-button__emoji {
+    animation: emoji-reaction-pop 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes emoji-reaction-pop {
+    0% {
+      rotate: 0deg;
+      scale: 0.7;
+    }
+
+    50% {
+      rotate: -12deg;
+      scale: 1.35;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .emoji-reaction-button:not([data-readonly])::after {
+      position: absolute;
+      content: "";
+      inset: -0.5rem 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .emoji-reaction-button {
+      transition: none;
+    }
+
+    .emoji-reaction-button > .emoji-reaction-button__emoji {
+      animation: none;
+    }
+  }
+}

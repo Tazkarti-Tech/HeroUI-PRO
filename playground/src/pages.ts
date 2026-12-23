@@ -57,17 +57,31 @@ export const SECTIONS: {pages: Page[]; title: string}[] = [
   },
   {
     pages: [
+      page("cells", "Settings cells", "Color picker, select, slider and switch as rows of a panel."),
+      page("button-groups", "Button groups", "Checkboxes and radios as large cards."),
+      page("selects", "Native and inline select", "The browser's own select, and one inside text."),
+      page("number-stepper", "Number stepper", "Plus and minus around a rolling number."),
+      page("rating", "Rating", "Stars or other icons, also for averages."),
+      page("emoji-reaction-button", "Emoji reaction button", "Reactions with a count."),
+      page("pressable-feedback", "Pressable feedback", "Ripple, highlight, hold and progress."),
+    ],
+    title: "Forms",
+  },
+  {
+    pages: [
       page("item-card", "Item card group", "Settings-style rows, as a list or a grid."),
       page("timeline", "Timeline", "Vertical events with a start or centered axis."),
       page("drop-zone", "Drop zone", "File upload by drag and drop, with progress."),
       page("hover-card", "Hover card", "Rich preview on hover and focus."),
       page("action-bar", "Action bar", "Floating bar for bulk actions."),
+      page("empty-state", "Empty state", "What a list shows before it has anything in it."),
     ],
     title: "Display",
   },
   {
     pages: [
       page("agent-progress", "Agent progress", "Live task list of an AI agent run."),
+      page("text-shimmer", "Text shimmer", "A light that runs over a label while work goes on."),
       page("loader", "Loaders", "14 loader animations and chat skeletons."),
     ],
     title: "Status",

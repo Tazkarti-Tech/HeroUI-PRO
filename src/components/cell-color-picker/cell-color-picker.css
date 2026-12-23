@@ -1,0 +1,63 @@
+@layer components {
+  .cell-color-picker {
+    display: flex;
+    width: 100%;
+  }
+
+  .cell-color-picker .cell-color-picker__trigger {
+    display: flex;
+    width: 100%;
+    min-height: calc(var(--spacing) * 9);
+    align-items: center;
+    gap: calc(var(--spacing) * 3);
+    padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3);
+    border-radius: calc(var(--radius) * 1.5);
+    background: var(--surface);
+    box-shadow: var(--surface-shadow);
+    color: var(--foreground);
+  }
+
+  .cell-color-picker .cell-color-picker__trigger--secondary {
+    background: var(--fill, var(--default));
+    box-shadow: none;
+  }
+
+  .cell-color-picker .cell-color-picker__trigger[data-focus-visible] {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .cell-color-picker__label {
+    min-width: 0;
+    flex: 1;
+    font-weight: 500;
+    text-align: start;
+  }
+
+  .cell-color-picker__value-display {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cell-color-picker .cell-color-picker__swatch {
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+  }
+
+  @media (hover: hover) {
+    .cell-color-picker .cell-color-picker__trigger[data-hovered] {
+      background: var(--surface-hover);
+    }
+
+    .cell-color-picker .cell-color-picker__trigger--secondary[data-hovered] {
+      background: var(--fill-hover, var(--default-hover));
+    }
+  }
+
+  @media (pointer: coarse) {
+    .cell-color-picker .cell-color-picker__trigger {
+      min-height: calc(var(--spacing) * 11);
+    }
+  }
+}

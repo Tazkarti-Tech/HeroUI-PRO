@@ -1,0 +1,78 @@
+@layer components {
+  .inline-select {
+    display: inline-flex;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .inline-select .inline-select__trigger {
+    display: inline-flex;
+    width: auto;
+    max-width: 100%;
+    min-height: 0;
+    align-items: center;
+    gap: calc(var(--spacing) * 1.5);
+    padding: calc(var(--spacing) * 0.5) calc(var(--spacing) * 1);
+    border: 0;
+    border-radius: calc(var(--radius) * 0.75);
+    background: transparent;
+    box-shadow: none;
+    color: var(--muted);
+    font-size: inherit;
+    transition: color 150ms ease;
+  }
+
+  .inline-select .inline-select__trigger:is([data-hovered], [data-pressed]) {
+    background: transparent;
+    color: var(--foreground);
+  }
+
+  .inline-select .inline-select__trigger[data-focus-visible] {
+    background: transparent;
+    box-shadow: none;
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+  }
+
+  .inline-select .inline-select__value {
+    overflow: hidden;
+    max-width: var(--inline-select-value-max-width, 12rem);
+    flex: 0 1 auto;
+    color: inherit;
+    font-size: inherit;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* An icon or avatar in the selected item stays next to its text. */
+  .inline-select .inline-select__value:has(> :is(svg, img, span, div)) {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+  }
+
+  .inline-select .inline-select__indicator {
+    position: static;
+    width: var(--inline-select-indicator-size, 0.75rem);
+    height: var(--inline-select-indicator-size, 0.75rem);
+    flex-shrink: 0;
+    margin: 0;
+    color: inherit;
+    rotate: none;
+  }
+
+  /* Makes the target taller for fingers without moving the text around it. */
+  @media (pointer: coarse) {
+    .inline-select .inline-select__trigger::after {
+      position: absolute;
+      content: "";
+      inset: -0.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .inline-select .inline-select__trigger {
+      transition: none;
+    }
+  }
+}

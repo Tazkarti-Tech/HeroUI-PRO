@@ -30,6 +30,10 @@ export const ChevronDownIcon = icon("ChevronDownIcon", <path d="m4 6.25 4 4 4-4"
 export const ChevronUpIcon = icon("ChevronUpIcon", <path d="m4 9.75 4-4 4 4" />);
 export const ChevronRightIcon = icon("ChevronRightIcon", <path d="m6.25 4 4 4-4 4" />);
 export const ChevronLeftIcon = icon("ChevronLeftIcon", <path d="m9.75 4-4 4 4 4" />);
+export const ChevronsUpDownIcon = icon(
+  "ChevronsUpDownIcon",
+  <path d="m5 6 3-3 3 3M5 10l3 3 3-3" />,
+);
 export const ArrowUpIcon = icon("ArrowUpIcon", <path d="M8 13V3.25M4.25 7 8 3.25 11.75 7" />);
 export const ArrowDownIcon = icon("ArrowDownIcon", <path d="M8 3v9.75M4.25 9 8 12.75 11.75 9" />);
 export const CheckIcon = icon("CheckIcon", <path d="m3.5 8.5 3 3 6-7" />);
@@ -93,4 +97,11 @@ export const RetryIcon = icon(
 export const TrashIcon = icon(
   "TrashIcon",
   <path d="M2.75 4.25h10.5M6 4.25v-1.5h4v1.5M4 4.25l.5 9h7l.5-9M6.75 7v3.5M9.25 7v3.5" />,
+);
+export const StarIcon = icon(
+  "StarIcon",
+  <path
+    d="M8.00 2.40L9.73 6.11L13.80 6.61L10.81 9.41L11.59 13.44L8.00 11.45L4.41 13.44L5.19 9.41L2.20 6.61L6.27 6.11Z"
+    fill="currentColor"
+  />,
 );

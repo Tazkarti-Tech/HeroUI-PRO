@@ -1,0 +1,157 @@
+@layer components {
+  .pressable-feedback {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    cursor: var(--cursor-interactive);
+    outline: none;
+    text-align: start;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .pressable-feedback:is(:focus-visible, [data-focus-visible="true"]) {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .pressable-feedback:is(:disabled, [aria-disabled="true"]) {
+    cursor: var(--cursor-disabled);
+    opacity: var(--disabled-opacity);
+    pointer-events: none;
+  }
+
+  /* All effects cover the button, keep its corners and let clicks through. */
+  .pressable-feedback__highlight,
+  .pressable-feedback__ripple,
+  .pressable-feedback__ripple-surface,
+  .pressable-feedback__hold-confirm,
+  .pressable-feedback__progress-feedback {
+    position: absolute;
+    border-radius: inherit;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .pressable-feedback__highlight {
+    background: var(--pressable-feedback-highlight-color, currentColor);
+    opacity: 0;
+    transition: opacity 150ms ease;
+  }
+
+  @media (hover: hover) {
+    :is(:hover, [data-hovered="true"]) > .pressable-feedback__highlight {
+      opacity: var(--pressable-feedback-highlight-opacity, 0.08);
+    }
+  }
+
+  :is(:active, [data-pressed="true"]) > .pressable-feedback__highlight {
+    opacity: var(--pressable-feedback-highlight-pressed-opacity, 0.12);
+  }
+
+  .pressable-feedback__ripple {
+    overflow: hidden;
+  }
+
+  .pressable-feedback__ripple[data-disabled] {
+    display: none;
+  }
+
+  .pressable-feedback__ripple-surface::before,
+  .pressable-feedback__ripple-surface::after {
+    position: absolute;
+    content: "";
+    opacity: 0;
+  }
+
+  .pressable-feedback__ripple-surface::before {
+    background: var(--pressable-feedback-ripple-color, currentColor);
+    inset: 0;
+    transition: opacity 150ms ease;
+  }
+
+  .pressable-feedback__ripple-surface::after {
+    top: var(--ripple-y, 50%);
+    left: var(--ripple-x, 50%);
+    width: var(--ripple-size, 0);
+    height: var(--ripple-size, 0);
+    background: radial-gradient(
+      closest-side,
+      var(--pressable-feedback-ripple-color, currentColor) 70%,
+      transparent
+    );
+    transition: opacity 375ms ease;
+    translate: -50% -50%;
+  }
+
+  @media (hover: hover) {
+    :is(:hover, [data-hovered="true"]) > .pressable-feedback__ripple > ::before {
+      opacity: var(--pressable-feedback-ripple-hover-opacity, 0.08);
+    }
+  }
+
+  .pressable-feedback__ripple-surface[data-pressed]::after {
+    opacity: var(--pressable-feedback-ripple-pressed-opacity, 0.12);
+    transition-duration: 75ms;
+  }
+
+  .pressable-feedback__hold-confirm,
+  .pressable-feedback__progress-feedback {
+    --sweep-from: inset(0 100% 0 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: inherit;
+    clip-path: var(--sweep-from);
+    transition: clip-path var(--sweep-release) ease-out;
+  }
+
+  .pressable-feedback__hold-confirm {
+    --sweep-duration: var(--pressable-feedback-hold-confirm-duration, 2000ms);
+    --sweep-release: var(--pressable-feedback-hold-confirm-release-duration, 200ms);
+  }
+
+  .pressable-feedback__progress-feedback {
+    --sweep-duration: var(--pressable-feedback-progress-feedback-duration, 2000ms);
+    --sweep-release: var(--pressable-feedback-progress-feedback-release-duration, 300ms);
+  }
+
+  :is(.pressable-feedback__hold-confirm, .pressable-feedback__progress-feedback)[data-sweep="left"] {
+    --sweep-from: inset(0 0 0 100%);
+  }
+
+  :is(.pressable-feedback__hold-confirm, .pressable-feedback__progress-feedback)[data-sweep="down"] {
+    --sweep-from: inset(0 0 100% 0);
+  }
+
+  :is(.pressable-feedback__hold-confirm, .pressable-feedback__progress-feedback)[data-sweep="up"] {
+    --sweep-from: inset(100% 0 0 0);
+  }
+
+  :is(.pressable-feedback__hold-confirm, .pressable-feedback__progress-feedback):is(
+      [data-holding],
+      [data-progressing]
+    ) {
+    clip-path: inset(0);
+    transition: clip-path var(--sweep-duration) linear;
+  }
+
+  :is(.pressable-feedback__hold-confirm, .pressable-feedback__progress-feedback)[data-complete] {
+    clip-path: inset(0);
+    transition: none;
+  }
+
+  /* A long press on a touch screen would open the menu or select the text of the button. */
+  :has(> .pressable-feedback__hold-confirm) {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pressable-feedback__highlight,
+    .pressable-feedback__ripple-surface::before,
+    .pressable-feedback__ripple-surface::after {
+      transition: none;
+    }
+  }
+}

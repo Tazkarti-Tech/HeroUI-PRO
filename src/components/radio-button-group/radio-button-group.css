@@ -1,0 +1,133 @@
+@layer components {
+  .radio-button-group {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--spacing) * 3);
+  }
+
+  .radio-button-group--grid {
+    display: grid;
+  }
+
+  /* The label and the help text of the group span all columns. */
+  .radio-button-group--grid > :not(.radio-button-group__item) {
+    grid-column: 1 / -1;
+  }
+
+  .radio-button-group .radio-button-group__item {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: calc(var(--spacing) * 3);
+    margin: 0;
+    padding: calc(var(--spacing) * 4);
+    border-radius: var(--radio-button-group-item-radius, calc(var(--radius) * 2));
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--border);
+    transition: box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  .radio-button-group .radio-button-group__item[data-selected] {
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
+
+  .radio-button-group .radio-button-group__item[data-invalid] {
+    box-shadow: inset 0 0 0 1px var(--danger);
+  }
+
+  .radio-button-group__item:has([data-slot="radio-content"][data-focus-visible]) {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  /* The item shows the focus ring, so the radio dot does not need a second one. */
+  .radio-button-group .radio__control {
+    outline: none;
+    box-shadow: none;
+    --tw-ring-shadow: 0 0 #0000;
+    --tw-ring-offset-shadow: 0 0 #0000;
+  }
+
+  /* An empty box in the colour of the field would vanish on the item. */
+  .radio-button-group__item:not([data-selected], [data-invalid]) .radio__control {
+    background: var(--default);
+  }
+
+  .radio-button-group__item:not([data-selected]) .radio__indicator::before {
+    opacity: 0;
+  }
+
+  .radio-button-group__item[data-disabled] {
+    opacity: var(--disabled-opacity);
+  }
+
+  .radio-button-group .radio-button-group__item-content {
+    position: static;
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--spacing) * 0.5);
+  }
+
+  .radio-button-group .radio-button-group__item-content::after {
+    position: absolute;
+    border-radius: inherit;
+    content: "";
+    inset: 0;
+  }
+
+  .radio-button-group__item-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+  }
+
+  .radio-button-group__item-icon > svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .radio-button-group__indicator {
+    position: absolute;
+    display: flex;
+    color: var(--accent);
+    inset-block-start: calc(var(--spacing) * 3);
+    inset-inline-end: calc(var(--spacing) * 3);
+    pointer-events: none;
+  }
+
+  .radio-button-group__indicator > svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .radio-button-group__indicator[data-custom] {
+    opacity: 0;
+    scale: 0.8;
+    transition: opacity 150ms ease, scale 150ms ease;
+  }
+
+  .radio-button-group__item[data-selected] .radio-button-group__indicator[data-custom] {
+    opacity: 1;
+    scale: 1;
+  }
+
+  @media (hover: hover) {
+    .radio-button-group .radio-button-group__item:not([data-selected], [data-disabled]):hover {
+      box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 25%, transparent);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .radio-button-group .radio-button-group__item,
+    .radio-button-group__indicator[data-custom] {
+      transition: none;
+    }
+  }
+}

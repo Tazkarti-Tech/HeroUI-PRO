@@ -56,6 +56,15 @@ Compound parts such as `Sidebar.MenuItem` also work in Next.js server components
 | `Stepper`, `useStepperStep` | Steps in a row or a column, clickable or for display only |
 | `Timeline` | Vertical events with a start or centered axis |
 | `Widget` | Dashboard panel with a header, legend and footer |
+| `CellColorPicker`, `CellSelect`, `CellSlider`, `CellSwitch` | Controls as rows of a settings panel |
+| `CheckboxButtonGroup`, `RadioButtonGroup` | Checkboxes and radios as large cards |
+| `NativeSelect`, `InlineSelect` | The browser's own select, and a select inside text |
+| `NumberStepper` | Plus and minus around a rolling number |
+| `Rating` | Stars or other icons, also for averages such as 3.7 |
+| `EmojiReactionButton` | Reactions with a count |
+| `PressableFeedback` | Ripple, highlight, hold to confirm and progress for any button or card |
+| `EmptyState` | What a list shows before it has anything in it |
+| `TextShimmer` | A light that runs over a label while work goes on |
 | `AgentProgress` | Live task list of an AI agent run |
 | `Loader`, `ChatLoader` | 14 loader animations, and chat skeletons |
 | `AppLayout`, `Navbar` | Page shell with a navbar, sidebar, aside and mobile sheets |

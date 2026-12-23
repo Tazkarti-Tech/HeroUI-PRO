@@ -1,0 +1,112 @@
+@layer components {
+  /* HeroUI has a small `.empty-state` of its own for lists. The size class keeps the two apart. */
+  .empty-state:is(.empty-state--sm, .empty-state--md, .empty-state--lg) {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--spacing) * 5);
+    padding: calc(var(--spacing) * 8);
+    text-align: center;
+  }
+
+  .empty-state.empty-state--sm {
+    gap: calc(var(--spacing) * 3);
+    padding: calc(var(--spacing) * 6);
+  }
+
+  .empty-state.empty-state--lg {
+    gap: calc(var(--spacing) * 6);
+    padding: calc(var(--spacing) * 12);
+  }
+
+  .empty-state__header {
+    display: flex;
+    max-width: 24rem;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--spacing) * 2);
+  }
+
+  .empty-state--sm > .empty-state__header {
+    gap: calc(var(--spacing) * 1.5);
+  }
+
+  .empty-state__media {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    margin-block-end: calc(var(--spacing) * 1);
+  }
+
+  .empty-state__media[data-variant="icon"] {
+    width: calc(var(--spacing) * 12);
+    height: calc(var(--spacing) * 12);
+    border-radius: 9999px;
+    background: var(--fill, var(--default));
+    color: var(--foreground);
+  }
+
+  .empty-state__media[data-variant="icon"] > svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
+  .empty-state--sm .empty-state__media[data-variant="icon"] {
+    width: calc(var(--spacing) * 10);
+    height: calc(var(--spacing) * 10);
+  }
+
+  .empty-state--sm .empty-state__media[data-variant="icon"] > svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .empty-state--lg .empty-state__media[data-variant="icon"] {
+    width: calc(var(--spacing) * 14);
+    height: calc(var(--spacing) * 14);
+  }
+
+  .empty-state--lg .empty-state__media[data-variant="icon"] > svg {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .empty-state__title {
+    color: var(--foreground);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  .empty-state--sm .empty-state__title {
+    font-size: 0.875rem;
+  }
+
+  .empty-state--lg .empty-state__title {
+    font-size: 1.125rem;
+  }
+
+  .empty-state__description {
+    color: var(--muted);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .empty-state--sm .empty-state__description {
+    font-size: 0.75rem;
+  }
+
+  .empty-state__content {
+    display: flex;
+    max-width: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--spacing) * 2);
+  }
+}
