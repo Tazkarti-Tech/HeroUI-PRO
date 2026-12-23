@@ -5,6 +5,9 @@ import {defineConfig} from "vite";
 const src = decodeURIComponent(new URL("../src", import.meta.url).pathname);
 
 export default defineConfig({
+  // Relative, so that the build works in any folder, such as the one of GitHub Pages.
+  base: "./",
+  build: {chunkSizeWarningLimit: 1200},
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: [

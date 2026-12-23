@@ -6,4 +6,6 @@ export interface Demo {
   component: ComponentType;
   /** Fills the viewport instead of sitting in a padded preview. */
   isFullPage?: boolean;
+  /** Is shown in a frame of its own, as it is placed against the viewport. */
+  isFramed?: boolean;
 }

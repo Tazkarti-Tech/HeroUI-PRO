@@ -4,6 +4,7 @@ import type {Demo} from "../demo.ts";
 import {ChartColumn, Envelope, House, Magnifier, Persons} from "@gravity-ui/icons";
 import {Button} from "@heroui/react";
 import {AppLayout, KPI, Navbar, Sidebar} from "@tazkarti-tech/ui";
+import {useState} from "react";
 
 const PAGES = [
   {icon: <House />, id: "home", label: "Home"},
@@ -12,7 +13,12 @@ const PAGES = [
   {icon: <ChartColumn />, id: "reports", label: "Reports"},
 ];
 
-function Nav() {
+interface NavProps {
+  current: string;
+  onNavigate: (id: string) => void;
+}
+
+function Nav({current, onNavigate}: NavProps) {
   return (
     <>
       <Sidebar.Header>
@@ -21,7 +27,12 @@ function Nav() {
       <Sidebar.Content>
         <Sidebar.Menu aria-label="Main">
           {PAGES.map(({icon, id, label}) => (
-            <Sidebar.MenuItem key={id} href={`#/app-layout/${id}`} id={id} isCurrent={id === "home"}>
+            <Sidebar.MenuItem
+              key={id}
+              id={id}
+              isCurrent={id === current}
+              onAction={() => onNavigate(id)}
+            >
               <Sidebar.MenuIcon>{icon}</Sidebar.MenuIcon>
               <Sidebar.MenuLabel>{label}</Sidebar.MenuLabel>
             </Sidebar.MenuItem>
@@ -47,6 +58,9 @@ function Details() {
 }
 
 function Layout(props: AppLayoutProps) {
+  const [current, setCurrent] = useState("home");
+  const nav = <Nav current={current} onNavigate={setCurrent} />;
+
   return (
     <AppLayout
       navbar={
@@ -54,7 +68,9 @@ function Layout(props: AppLayoutProps) {
           <Navbar.Header>
             <AppLayout.MenuToggle />
             <Sidebar.Trigger />
-            <span className="text-sm font-medium">Overview</span>
+            <span className="text-sm font-medium">
+              {PAGES.find(({id}) => id === current)?.label}
+            </span>
             <Navbar.Spacer />
             <Navbar.Content>
               <Button isIconOnly aria-label="Search" size="sm" variant="ghost">
@@ -70,12 +86,10 @@ function Layout(props: AppLayoutProps) {
       sidebar={
         <>
           <Sidebar>
-            <Nav />
+            {nav}
             {props.sidebarResizable ? null : <Sidebar.Rail />}
           </Sidebar>
-          <Sidebar.Mobile>
-            <Nav />
-          </Sidebar.Mobile>
+          <Sidebar.Mobile>{nav}</Sidebar.Mobile>
         </>
       }
       {...props}

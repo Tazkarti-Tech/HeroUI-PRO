@@ -12,10 +12,14 @@ const styles = {
   light: "https://tiles.openfreemap.org/styles/positron",
 };
 
+/** On a page with other examples, scrolling should not zoom the map under the pointer. */
+const isAlone = () => window.location.hash.split("/").length > 2;
+
 const Base = (props: MapProps) => (
   <Map
     className="h-[480px] rounded-2xl border border-separator"
     styles={styles}
+    cooperativeGestures={!isAlone()}
     workerUrl={workerUrl}
     {...props}
   />

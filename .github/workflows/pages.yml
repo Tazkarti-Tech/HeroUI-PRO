@@ -1,0 +1,45 @@
+# Publishes the playground. Needs Settings > Pages > Source to be "GitHub Actions".
+name: Showcase
+
+on:
+  push:
+    branches: [main, claude/admiring-faraday-feucdf]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          cache: npm
+          node-version: 22
+      # Also builds the package, through its "prepare" script.
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build:playground
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: playground/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      pages: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

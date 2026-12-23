@@ -57,6 +57,8 @@ Compound parts such as `Sidebar.MenuItem` also work in Next.js server components
 
 `npm run dev` opens a playground with examples of all of them. Their source is in `playground/src/demos`.
 
+Every push also publishes the playground to GitHub Pages, at <https://tazkarti-tech.github.io/HeroUI-PRO/>. This needs **Settings > Pages > Source** to be set to **GitHub Actions** once.
+
 ## Examples
 
 ### Agenda

@@ -5,7 +5,8 @@
   "description": "Application components for HeroUI v3: agenda, data grid, map, sidebar, app layout and more.",
   "type": "module",
   "sideEffects": [
-    "**/*.css"
+    "**/*.css",
+    "./playground/src/component-styles.ts"
   ],
   "files": [
     "dist",
